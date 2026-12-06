@@ -1,0 +1,1437 @@
+{
+  "base_model": "/Users/uni/Documents/GitHub/LLM_IBM_TechSupport/IBMTechSupport/models/bge-small-en-v1.5",
+  "checkpoint": "/Users/uni/Documents/GitHub/LLM_IBM_TechSupport/IBMTechSupport/SearchRanking/models/bge_mnrl",
+  "device": "cpu",
+  "scope": "unique matched positive pairs; known conflicts excluded; unlabelled false negatives possible",
+  "full_pairs": 62,
+  "pairs": 62,
+  "conflicting_pair_combinations": 1,
+  "settings": {
+    "loss": "MNRL query-to-document",
+    "epochs": 3,
+    "batch_size": 4,
+    "scale": 20.0,
+    "lr": 2e-05,
+    "seed": 42,
+    "max_length": 512,
+    "threads": 1,
+    "weight_decay": 0.01,
+    "gradient_clip_norm": 1.0,
+    "query_prefix": ""
+  },
+  "data_sha256": {
+    "train_hard_triplets.jsonl": "842d09070e6996c56d71ea850a75fb2c420261794825d417c5e773a4756ffa84",
+    "train_random_matched_triplets.jsonl": "c7f5fcb094cead90d54288a11ba5594fc12ed8c74f95852eb2a179c00649832b",
+    "train_random_matched_reviewed.jsonl": "1cc7325b209c05ff28f5e8e4928f96dfca960fb777e2573d2a3830063f060531",
+    "train_hard_semantic_reviewed.jsonl": "838bf59111bf87f4b8f243779de7db1ebfe7978f36d393d4beee23f7beba2f54",
+    "train_positive_pairs.jsonl": "0a174a8db10899af8f0a41fd95bf737d1a5ff4ec8b3ffbbdf09c9fdc51d73cde",
+    "train_evidence.jsonl": "e36ffbf04f6d17a4df23ce2838f1e4f964655e89bd5c409bf0b9c7288dd8affb",
+    "val_evidence.jsonl": "5ae0d544971e074232a014831be3935417f12b2ceb2b7740ab7275b9e497c272"
+  },
+  "torch_version": "2.10.0",
+  "token_lengths": {
+    "anchor": {
+      "count": 62,
+      "max_tokens": 245,
+      "over_max_length": 0
+    },
+    "positive": {
+      "count": 62,
+      "max_tokens": 476,
+      "over_max_length": 0
+    }
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "pairs": 62,
+      "loss": 0.05390630980893489,
+      "in_batch_accuracy": 1.0
+    },
+    {
+      "epoch": 2,
+      "pairs": 62,
+      "loss": 0.023032202896091244,
+      "in_batch_accuracy": 0.9838709677419355
+    },
+    {
+      "epoch": 3,
+      "pairs": 62,
+      "loss": 0.017395222463810277,
+      "in_batch_accuracy": 1.0
+    }
+  ],
+  "steps": [
+    {
+      "epoch": 1,
+      "step": 1,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "TRAIN_Q554",
+          "doc_13669_chunk_0002"
+        ],
+        [
+          "TRAIN_Q053",
+          "doc_15042_chunk_0001"
+        ],
+        [
+          "TRAIN_Q030",
+          "doc_13052_chunk_0000"
+        ],
+        [
+          "TRAIN_Q001",
+          "doc_19558_chunk_0000"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.06131535768508911,
+      "positive_cosine_mean": 0.7872777581214905,
+      "negative_cosine_mean": 0.5413935780525208,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 2.4009244441986084
+    },
+    {
+      "epoch": 1,
+      "step": 2,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "TRAIN_Q018",
+          "doc_17042_chunk_0000"
+        ],
+        [
+          "DEV_Q208",
+          "doc_20429_chunk_0005"
+        ],
+        [
+          "TRAIN_Q320",
+          "doc_21451_chunk_0000"
+        ],
+        [
+          "TRAIN_Q355",
+          "doc_15816_chunk_0000"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.10610819607973099,
+      "positive_cosine_mean": 0.8102596402168274,
+      "negative_cosine_mean": 0.5775766968727112,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 4.02791166305542
+    },
+    {
+      "epoch": 1,
+      "step": 3,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "TRAIN_Q575",
+          "doc_23748_chunk_0000"
+        ],
+        [
+          "TRAIN_Q587",
+          "doc_20260_chunk_0000"
+        ],
+        [
+          "TRAIN_Q043",
+          "doc_18724_chunk_0000"
+        ],
+        [
+          "DEV_Q164",
+          "doc_18348_chunk_0000"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.051693543791770935,
+      "positive_cosine_mean": 0.7702433466911316,
+      "negative_cosine_mean": 0.5330719947814941,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 1.7163575887680054
+    },
+    {
+      "epoch": 1,
+      "step": 4,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "TRAIN_Q128",
+          "doc_19820_chunk_0000"
+        ],
+        [
+          "TRAIN_Q490",
+          "doc_21991_chunk_0000"
+        ],
+        [
+          "TRAIN_Q416",
+          "doc_23569_chunk_0000"
+        ],
+        [
+          "TRAIN_Q383",
+          "doc_19381_chunk_0000"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.10609478503465652,
+      "positive_cosine_mean": 0.7876388430595398,
+      "negative_cosine_mean": 0.5432433485984802,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 3.8226234912872314
+    },
+    {
+      "epoch": 1,
+      "step": 5,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "TRAIN_Q461",
+          "doc_18741_chunk_0003"
+        ],
+        [
+          "DEV_Q106",
+          "doc_13583_chunk_0000"
+        ],
+        [
+          "TRAIN_Q278",
+          "doc_21622_chunk_0000"
+        ],
+        [
+          "TRAIN_Q540",
+          "doc_28264_chunk_0012"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.03713983669877052,
+      "positive_cosine_mean": 0.7715805768966675,
+      "negative_cosine_mean": 0.5178443789482117,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 1.3365190029144287
+    },
+    {
+      "epoch": 1,
+      "step": 6,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "DEV_Q112",
+          "doc_19366_chunk_0000"
+        ],
+        [
+          "TRAIN_Q548",
+          "doc_23444_chunk_0000"
+        ],
+        [
+          "DEV_Q187",
+          "doc_25377_chunk_0002"
+        ],
+        [
+          "TRAIN_Q440",
+          "doc_23534_chunk_0000"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.07157127559185028,
+      "positive_cosine_mean": 0.8081082105636597,
+      "negative_cosine_mean": 0.560916006565094,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 3.4300060272216797
+    },
+    {
+      "epoch": 1,
+      "step": 7,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "TRAIN_Q062",
+          "doc_18742_chunk_0000"
+        ],
+        [
+          "TRAIN_Q501",
+          "doc_18669_chunk_0000"
+        ],
+        [
+          "TRAIN_Q318",
+          "doc_22696_chunk_0001"
+        ],
+        [
+          "TRAIN_Q129",
+          "doc_23400_chunk_0000"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.12018971145153046,
+      "positive_cosine_mean": 0.755666196346283,
+      "negative_cosine_mean": 0.500040590763092,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 5.09287691116333
+    },
+    {
+      "epoch": 1,
+      "step": 8,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "DEV_Q023",
+          "doc_13621_chunk_0000"
+        ],
+        [
+          "TRAIN_Q462",
+          "doc_25085_chunk_0000"
+        ],
+        [
+          "TRAIN_Q188",
+          "doc_22850_chunk_0000"
+        ],
+        [
+          "TRAIN_Q557",
+          "doc_10973_chunk_0001"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.023631736636161804,
+      "positive_cosine_mean": 0.8077031970024109,
+      "negative_cosine_mean": 0.5104709267616272,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 0.994795560836792
+    },
+    {
+      "epoch": 1,
+      "step": 9,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "TRAIN_Q274",
+          "doc_18435_chunk_0001"
+        ],
+        [
+          "TRAIN_Q438",
+          "doc_27885_chunk_0000"
+        ],
+        [
+          "TRAIN_Q203",
+          "doc_11539_chunk_0001"
+        ],
+        [
+          "TRAIN_Q483",
+          "doc_19852_chunk_0002"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.039991237223148346,
+      "positive_cosine_mean": 0.7333191633224487,
+      "negative_cosine_mean": 0.48560425639152527,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 1.6540372371673584
+    },
+    {
+      "epoch": 1,
+      "step": 10,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "DEV_Q258",
+          "doc_18584_chunk_0002"
+        ],
+        [
+          "TRAIN_Q371",
+          "doc_27909_chunk_0000"
+        ],
+        [
+          "TRAIN_Q449",
+          "doc_23536_chunk_0000"
+        ],
+        [
+          "TRAIN_Q399",
+          "doc_26714_chunk_0000"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.09080523252487183,
+      "positive_cosine_mean": 0.6929641962051392,
+      "negative_cosine_mean": 0.46997860074043274,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 3.0791287422180176
+    },
+    {
+      "epoch": 1,
+      "step": 11,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "TRAIN_Q341",
+          "doc_10745_chunk_0008"
+        ],
+        [
+          "TRAIN_Q552",
+          "doc_12856_chunk_0001"
+        ],
+        [
+          "DEV_Q263",
+          "doc_19576_chunk_0000"
+        ],
+        [
+          "TRAIN_Q477",
+          "doc_16800_chunk_0000"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.03001207858324051,
+      "positive_cosine_mean": 0.7471171021461487,
+      "negative_cosine_mean": 0.48532453179359436,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 1.0779057741165161
+    },
+    {
+      "epoch": 1,
+      "step": 12,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "TRAIN_Q573",
+          "doc_23748_chunk_0000"
+        ],
+        [
+          "DEV_Q050",
+          "doc_24160_chunk_0000"
+        ],
+        [
+          "TRAIN_Q215",
+          "doc_25016_chunk_0000"
+        ],
+        [
+          "TRAIN_Q384",
+          "doc_23075_chunk_0000"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.01570649817585945,
+      "positive_cosine_mean": 0.7609715461730957,
+      "negative_cosine_mean": 0.45862317085266113,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 0.6074028611183167
+    },
+    {
+      "epoch": 1,
+      "step": 13,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "DEV_Q119",
+          "doc_24514_chunk_0000"
+        ],
+        [
+          "TRAIN_Q363",
+          "doc_28122_chunk_0000"
+        ],
+        [
+          "TRAIN_Q545",
+          "doc_16161_chunk_0001"
+        ],
+        [
+          "TRAIN_Q448",
+          "doc_18434_chunk_0000"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.01095505990087986,
+      "positive_cosine_mean": 0.7610902190208435,
+      "negative_cosine_mean": 0.4705188274383545,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 0.36715400218963623
+    },
+    {
+      "epoch": 1,
+      "step": 14,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "DEV_Q140",
+          "doc_23125_chunk_0000"
+        ],
+        [
+          "TRAIN_Q560",
+          "doc_22157_chunk_0000"
+        ],
+        [
+          "DEV_Q153",
+          "doc_13103_chunk_0002"
+        ],
+        [
+          "DEV_Q277",
+          "doc_19004_chunk_0002"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.058211881667375565,
+      "positive_cosine_mean": 0.7182350158691406,
+      "negative_cosine_mean": 0.46326255798339844,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 2.1250369548797607
+    },
+    {
+      "epoch": 1,
+      "step": 15,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "DEV_Q304",
+          "doc_17091_chunk_0001"
+        ],
+        [
+          "TRAIN_Q013",
+          "doc_17332_chunk_0000"
+        ],
+        [
+          "TRAIN_Q471",
+          "doc_27159_chunk_0000"
+        ],
+        [
+          "DEV_Q046",
+          "doc_24974_chunk_0000"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.010452390648424625,
+      "positive_cosine_mean": 0.7287192344665527,
+      "negative_cosine_mean": 0.37495753169059753,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 0.5085322856903076
+    },
+    {
+      "epoch": 1,
+      "step": 16,
+      "pairs": 2,
+      "pair_ids": [
+        [
+          "DEV_Q149",
+          "doc_22655_chunk_0000"
+        ],
+        [
+          "TRAIN_Q424",
+          "doc_24125_chunk_0000"
+        ]
+      ],
+      "in_batch_negatives_per_query": 1,
+      "loss": 0.0033379606902599335,
+      "positive_cosine_mean": 0.6665000915527344,
+      "negative_cosine_mean": 0.3690323829650879,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 0.2213471531867981
+    },
+    {
+      "epoch": 2,
+      "step": 17,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "DEV_Q023",
+          "doc_13621_chunk_0000"
+        ],
+        [
+          "TRAIN_Q540",
+          "doc_28264_chunk_0012"
+        ],
+        [
+          "TRAIN_Q501",
+          "doc_18669_chunk_0000"
+        ],
+        [
+          "TRAIN_Q545",
+          "doc_16161_chunk_0001"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.005780941341072321,
+      "positive_cosine_mean": 0.7370206117630005,
+      "negative_cosine_mean": 0.3961499035358429,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 0.21890173852443695
+    },
+    {
+      "epoch": 2,
+      "step": 18,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "DEV_Q164",
+          "doc_18348_chunk_0000"
+        ],
+        [
+          "DEV_Q208",
+          "doc_20429_chunk_0005"
+        ],
+        [
+          "TRAIN_Q188",
+          "doc_22850_chunk_0000"
+        ],
+        [
+          "TRAIN_Q416",
+          "doc_23569_chunk_0000"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.0017347311368212104,
+      "positive_cosine_mean": 0.7947309017181396,
+      "negative_cosine_mean": 0.3814784586429596,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 0.08401226252317429
+    },
+    {
+      "epoch": 2,
+      "step": 19,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "TRAIN_Q215",
+          "doc_25016_chunk_0000"
+        ],
+        [
+          "TRAIN_Q030",
+          "doc_13052_chunk_0000"
+        ],
+        [
+          "TRAIN_Q438",
+          "doc_27885_chunk_0000"
+        ],
+        [
+          "TRAIN_Q001",
+          "doc_19558_chunk_0000"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.017576731741428375,
+      "positive_cosine_mean": 0.7204170227050781,
+      "negative_cosine_mean": 0.3784315586090088,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 0.8145349025726318
+    },
+    {
+      "epoch": 2,
+      "step": 20,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "TRAIN_Q274",
+          "doc_18435_chunk_0001"
+        ],
+        [
+          "TRAIN_Q371",
+          "doc_27909_chunk_0000"
+        ],
+        [
+          "DEV_Q106",
+          "doc_13583_chunk_0000"
+        ],
+        [
+          "TRAIN_Q318",
+          "doc_22696_chunk_0001"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.03669996187090874,
+      "positive_cosine_mean": 0.7159109115600586,
+      "negative_cosine_mean": 0.4223402440547943,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 1.395729899406433
+    },
+    {
+      "epoch": 2,
+      "step": 21,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "TRAIN_Q490",
+          "doc_21991_chunk_0000"
+        ],
+        [
+          "TRAIN_Q557",
+          "doc_10973_chunk_0001"
+        ],
+        [
+          "DEV_Q153",
+          "doc_13103_chunk_0002"
+        ],
+        [
+          "TRAIN_Q575",
+          "doc_23748_chunk_0000"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.03787928819656372,
+      "positive_cosine_mean": 0.6857513189315796,
+      "negative_cosine_mean": 0.3688249886035919,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 1.712357521057129
+    },
+    {
+      "epoch": 2,
+      "step": 22,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "TRAIN_Q341",
+          "doc_10745_chunk_0008"
+        ],
+        [
+          "TRAIN_Q448",
+          "doc_18434_chunk_0000"
+        ],
+        [
+          "TRAIN_Q203",
+          "doc_11539_chunk_0001"
+        ],
+        [
+          "DEV_Q046",
+          "doc_24974_chunk_0000"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.005684322211891413,
+      "positive_cosine_mean": 0.7533603310585022,
+      "negative_cosine_mean": 0.3614543378353119,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 0.33024176955223083
+    },
+    {
+      "epoch": 2,
+      "step": 23,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "TRAIN_Q587",
+          "doc_20260_chunk_0000"
+        ],
+        [
+          "TRAIN_Q053",
+          "doc_15042_chunk_0001"
+        ],
+        [
+          "DEV_Q149",
+          "doc_22655_chunk_0000"
+        ],
+        [
+          "TRAIN_Q320",
+          "doc_21451_chunk_0000"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.21456721425056458,
+      "positive_cosine_mean": 0.7263089418411255,
+      "negative_cosine_mean": 0.3956540822982788,
+      "batch_accuracy": 0.75,
+      "gradient_norm": 10.619796752929688
+    },
+    {
+      "epoch": 2,
+      "step": 24,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "TRAIN_Q554",
+          "doc_13669_chunk_0002"
+        ],
+        [
+          "TRAIN_Q043",
+          "doc_18724_chunk_0000"
+        ],
+        [
+          "TRAIN_Q355",
+          "doc_15816_chunk_0000"
+        ],
+        [
+          "TRAIN_Q462",
+          "doc_25085_chunk_0000"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.002507380675524473,
+      "positive_cosine_mean": 0.7598402500152588,
+      "negative_cosine_mean": 0.3628145456314087,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 0.11894448846578598
+    },
+    {
+      "epoch": 2,
+      "step": 25,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "TRAIN_Q548",
+          "doc_23444_chunk_0000"
+        ],
+        [
+          "TRAIN_Q471",
+          "doc_27159_chunk_0000"
+        ],
+        [
+          "TRAIN_Q384",
+          "doc_23075_chunk_0000"
+        ],
+        [
+          "DEV_Q304",
+          "doc_17091_chunk_0001"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.011875678785145283,
+      "positive_cosine_mean": 0.715141773223877,
+      "negative_cosine_mean": 0.3781745433807373,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 0.640662431716919
+    },
+    {
+      "epoch": 2,
+      "step": 26,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "TRAIN_Q363",
+          "doc_28122_chunk_0000"
+        ],
+        [
+          "TRAIN_Q449",
+          "doc_23536_chunk_0000"
+        ],
+        [
+          "TRAIN_Q399",
+          "doc_26714_chunk_0000"
+        ],
+        [
+          "TRAIN_Q560",
+          "doc_22157_chunk_0000"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.007002845872193575,
+      "positive_cosine_mean": 0.7169450521469116,
+      "negative_cosine_mean": 0.34063971042633057,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 0.32291460037231445
+    },
+    {
+      "epoch": 2,
+      "step": 27,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "TRAIN_Q477",
+          "doc_16800_chunk_0000"
+        ],
+        [
+          "DEV_Q263",
+          "doc_19576_chunk_0000"
+        ],
+        [
+          "TRAIN_Q062",
+          "doc_18742_chunk_0000"
+        ],
+        [
+          "TRAIN_Q573",
+          "doc_23748_chunk_0000"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.001208593719638884,
+      "positive_cosine_mean": 0.7487840056419373,
+      "negative_cosine_mean": 0.34531959891319275,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 0.046875324100255966
+    },
+    {
+      "epoch": 2,
+      "step": 28,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "DEV_Q187",
+          "doc_25377_chunk_0002"
+        ],
+        [
+          "TRAIN_Q128",
+          "doc_19820_chunk_0000"
+        ],
+        [
+          "TRAIN_Q424",
+          "doc_24125_chunk_0000"
+        ],
+        [
+          "TRAIN_Q278",
+          "doc_21622_chunk_0000"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.005614898167550564,
+      "positive_cosine_mean": 0.686418890953064,
+      "negative_cosine_mean": 0.3513702154159546,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 0.22336739301681519
+    },
+    {
+      "epoch": 2,
+      "step": 29,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "TRAIN_Q013",
+          "doc_17332_chunk_0000"
+        ],
+        [
+          "TRAIN_Q129",
+          "doc_23400_chunk_0000"
+        ],
+        [
+          "DEV_Q140",
+          "doc_23125_chunk_0000"
+        ],
+        [
+          "TRAIN_Q552",
+          "doc_12856_chunk_0001"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.004176711663603783,
+      "positive_cosine_mean": 0.7427093982696533,
+      "negative_cosine_mean": 0.32662537693977356,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 0.3115767240524292
+    },
+    {
+      "epoch": 2,
+      "step": 30,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "DEV_Q119",
+          "doc_24514_chunk_0000"
+        ],
+        [
+          "TRAIN_Q018",
+          "doc_17042_chunk_0000"
+        ],
+        [
+          "TRAIN_Q483",
+          "doc_19852_chunk_0002"
+        ],
+        [
+          "DEV_Q277",
+          "doc_19004_chunk_0002"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.0027056466788053513,
+      "positive_cosine_mean": 0.7512593269348145,
+      "negative_cosine_mean": 0.34618696570396423,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 0.15192386507987976
+    },
+    {
+      "epoch": 2,
+      "step": 31,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "TRAIN_Q440",
+          "doc_23534_chunk_0000"
+        ],
+        [
+          "DEV_Q050",
+          "doc_24160_chunk_0000"
+        ],
+        [
+          "DEV_Q112",
+          "doc_19366_chunk_0000"
+        ],
+        [
+          "TRAIN_Q461",
+          "doc_18741_chunk_0003"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.001407322008162737,
+      "positive_cosine_mean": 0.7926566004753113,
+      "negative_cosine_mean": 0.3708771765232086,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 0.06841469556093216
+    },
+    {
+      "epoch": 2,
+      "step": 32,
+      "pairs": 2,
+      "pair_ids": [
+        [
+          "DEV_Q258",
+          "doc_18584_chunk_0002"
+        ],
+        [
+          "TRAIN_Q383",
+          "doc_19381_chunk_0000"
+        ]
+      ],
+      "in_batch_negatives_per_query": 1,
+      "loss": 0.001153753139078617,
+      "positive_cosine_mean": 0.7010310888290405,
+      "negative_cosine_mean": 0.30517899990081787,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 0.09333901852369308
+    },
+    {
+      "epoch": 3,
+      "step": 33,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "DEV_Q046",
+          "doc_24974_chunk_0000"
+        ],
+        [
+          "TRAIN_Q030",
+          "doc_13052_chunk_0000"
+        ],
+        [
+          "TRAIN_Q471",
+          "doc_27159_chunk_0000"
+        ],
+        [
+          "DEV_Q304",
+          "doc_17091_chunk_0001"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.032386451959609985,
+      "positive_cosine_mean": 0.7055710554122925,
+      "negative_cosine_mean": 0.3086182177066803,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 2.4023656845092773
+    },
+    {
+      "epoch": 3,
+      "step": 34,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "TRAIN_Q416",
+          "doc_23569_chunk_0000"
+        ],
+        [
+          "TRAIN_Q540",
+          "doc_28264_chunk_0012"
+        ],
+        [
+          "TRAIN_Q018",
+          "doc_17042_chunk_0000"
+        ],
+        [
+          "TRAIN_Q548",
+          "doc_23444_chunk_0000"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.0030101896263659,
+      "positive_cosine_mean": 0.7826600074768066,
+      "negative_cosine_mean": 0.33866775035858154,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 0.2015480250120163
+    },
+    {
+      "epoch": 3,
+      "step": 35,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "TRAIN_Q461",
+          "doc_18741_chunk_0003"
+        ],
+        [
+          "TRAIN_Q203",
+          "doc_11539_chunk_0001"
+        ],
+        [
+          "DEV_Q208",
+          "doc_20429_chunk_0005"
+        ],
+        [
+          "TRAIN_Q438",
+          "doc_27885_chunk_0000"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.0020379703491926193,
+      "positive_cosine_mean": 0.7051399350166321,
+      "negative_cosine_mean": 0.3197347819805145,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 0.08567778766155243
+    },
+    {
+      "epoch": 3,
+      "step": 36,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "DEV_Q050",
+          "doc_24160_chunk_0000"
+        ],
+        [
+          "DEV_Q258",
+          "doc_18584_chunk_0002"
+        ],
+        [
+          "TRAIN_Q552",
+          "doc_12856_chunk_0001"
+        ],
+        [
+          "TRAIN_Q462",
+          "doc_25085_chunk_0000"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.0016165761044248939,
+      "positive_cosine_mean": 0.7294379472732544,
+      "negative_cosine_mean": 0.3043018579483032,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 0.07922405749559402
+    },
+    {
+      "epoch": 3,
+      "step": 37,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "DEV_Q140",
+          "doc_23125_chunk_0000"
+        ],
+        [
+          "TRAIN_Q043",
+          "doc_18724_chunk_0000"
+        ],
+        [
+          "TRAIN_Q318",
+          "doc_22696_chunk_0001"
+        ],
+        [
+          "TRAIN_Q501",
+          "doc_18669_chunk_0000"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.016096793115139008,
+      "positive_cosine_mean": 0.6675234436988831,
+      "negative_cosine_mean": 0.3115465044975281,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 1.0415403842926025
+    },
+    {
+      "epoch": 3,
+      "step": 38,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "TRAIN_Q062",
+          "doc_18742_chunk_0000"
+        ],
+        [
+          "TRAIN_Q274",
+          "doc_18435_chunk_0001"
+        ],
+        [
+          "TRAIN_Q575",
+          "doc_23748_chunk_0000"
+        ],
+        [
+          "TRAIN_Q554",
+          "doc_13669_chunk_0002"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.002351545263081789,
+      "positive_cosine_mean": 0.7826921939849854,
+      "negative_cosine_mean": 0.31647971272468567,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 0.10792762041091919
+    },
+    {
+      "epoch": 3,
+      "step": 39,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "TRAIN_Q573",
+          "doc_23748_chunk_0000"
+        ],
+        [
+          "TRAIN_Q560",
+          "doc_22157_chunk_0000"
+        ],
+        [
+          "TRAIN_Q383",
+          "doc_19381_chunk_0000"
+        ],
+        [
+          "TRAIN_Q587",
+          "doc_20260_chunk_0000"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.008651302196085453,
+      "positive_cosine_mean": 0.6968474984169006,
+      "negative_cosine_mean": 0.2868310511112213,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 0.5243770480155945
+    },
+    {
+      "epoch": 3,
+      "step": 40,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "TRAIN_Q545",
+          "doc_16161_chunk_0001"
+        ],
+        [
+          "DEV_Q263",
+          "doc_19576_chunk_0000"
+        ],
+        [
+          "TRAIN_Q483",
+          "doc_19852_chunk_0002"
+        ],
+        [
+          "TRAIN_Q363",
+          "doc_28122_chunk_0000"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.0013271686621010303,
+      "positive_cosine_mean": 0.7515422105789185,
+      "negative_cosine_mean": 0.34511327743530273,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 0.05284961685538292
+    },
+    {
+      "epoch": 3,
+      "step": 41,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "TRAIN_Q053",
+          "doc_15042_chunk_0001"
+        ],
+        [
+          "TRAIN_Q013",
+          "doc_17332_chunk_0000"
+        ],
+        [
+          "TRAIN_Q490",
+          "doc_21991_chunk_0000"
+        ],
+        [
+          "DEV_Q023",
+          "doc_13621_chunk_0000"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.001571791828610003,
+      "positive_cosine_mean": 0.7275102138519287,
+      "negative_cosine_mean": 0.28588688373565674,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 0.09168810397386551
+    },
+    {
+      "epoch": 3,
+      "step": 42,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "TRAIN_Q371",
+          "doc_27909_chunk_0000"
+        ],
+        [
+          "TRAIN_Q001",
+          "doc_19558_chunk_0000"
+        ],
+        [
+          "TRAIN_Q355",
+          "doc_15816_chunk_0000"
+        ],
+        [
+          "TRAIN_Q278",
+          "doc_21622_chunk_0000"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.002213752130046487,
+      "positive_cosine_mean": 0.7395306825637817,
+      "negative_cosine_mean": 0.28446853160858154,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 0.1106313169002533
+    },
+    {
+      "epoch": 3,
+      "step": 43,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "TRAIN_Q449",
+          "doc_23536_chunk_0000"
+        ],
+        [
+          "TRAIN_Q440",
+          "doc_23534_chunk_0000"
+        ],
+        [
+          "TRAIN_Q129",
+          "doc_23400_chunk_0000"
+        ],
+        [
+          "DEV_Q112",
+          "doc_19366_chunk_0000"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.0010322239249944687,
+      "positive_cosine_mean": 0.7985575795173645,
+      "negative_cosine_mean": 0.33705249428749084,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 0.04844322428107262
+    },
+    {
+      "epoch": 3,
+      "step": 44,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "TRAIN_Q399",
+          "doc_26714_chunk_0000"
+        ],
+        [
+          "TRAIN_Q215",
+          "doc_25016_chunk_0000"
+        ],
+        [
+          "TRAIN_Q448",
+          "doc_18434_chunk_0000"
+        ],
+        [
+          "DEV_Q187",
+          "doc_25377_chunk_0002"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.17710848152637482,
+      "positive_cosine_mean": 0.6500692367553711,
+      "negative_cosine_mean": 0.37243595719337463,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 6.4056396484375
+    },
+    {
+      "epoch": 3,
+      "step": 45,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "TRAIN_Q424",
+          "doc_24125_chunk_0000"
+        ],
+        [
+          "DEV_Q164",
+          "doc_18348_chunk_0000"
+        ],
+        [
+          "DEV_Q149",
+          "doc_22655_chunk_0000"
+        ],
+        [
+          "DEV_Q106",
+          "doc_13583_chunk_0000"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.018237171694636345,
+      "positive_cosine_mean": 0.7285230159759521,
+      "negative_cosine_mean": 0.35404983162879944,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 1.396026849746704
+    },
+    {
+      "epoch": 3,
+      "step": 46,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "TRAIN_Q477",
+          "doc_16800_chunk_0000"
+        ],
+        [
+          "DEV_Q119",
+          "doc_24514_chunk_0000"
+        ],
+        [
+          "TRAIN_Q320",
+          "doc_21451_chunk_0000"
+        ],
+        [
+          "TRAIN_Q341",
+          "doc_10745_chunk_0008"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.0010622282279655337,
+      "positive_cosine_mean": 0.7534729838371277,
+      "negative_cosine_mean": 0.3196907341480255,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 0.05324568226933479
+    },
+    {
+      "epoch": 3,
+      "step": 47,
+      "pairs": 4,
+      "pair_ids": [
+        [
+          "DEV_Q153",
+          "doc_13103_chunk_0002"
+        ],
+        [
+          "DEV_Q277",
+          "doc_19004_chunk_0002"
+        ],
+        [
+          "TRAIN_Q128",
+          "doc_19820_chunk_0000"
+        ],
+        [
+          "TRAIN_Q188",
+          "doc_22850_chunk_0000"
+        ]
+      ],
+      "in_batch_negatives_per_query": 3,
+      "loss": 0.0008886856958270073,
+      "positive_cosine_mean": 0.6770073175430298,
+      "negative_cosine_mean": 0.25444066524505615,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 0.038161423057317734
+    },
+    {
+      "epoch": 3,
+      "step": 48,
+      "pairs": 2,
+      "pair_ids": [
+        [
+          "TRAIN_Q384",
+          "doc_23075_chunk_0000"
+        ],
+        [
+          "TRAIN_Q557",
+          "doc_10973_chunk_0001"
+        ]
+      ],
+      "in_batch_negatives_per_query": 1,
+      "loss": 6.7231769207865e-05,
+      "positive_cosine_mean": 0.7409460544586182,
+      "negative_cosine_mean": 0.2604687213897705,
+      "batch_accuracy": 1.0,
+      "gradient_norm": 0.004299846477806568
+    }
+  ],
+  "parameter_update_verified": true,
+  "reload_max_abs_diff": 0.0,
+  "seconds": 77.6438983750013
+}

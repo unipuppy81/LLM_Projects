@@ -1,0 +1,22 @@
+{
+  "model": "random",
+  "checkpoint_sha256": "69b9910b4c84adb57e36f1f911b8f8f6dcd5fc6fb594d8b8bbcf235f4fa731b8",
+  "corpus_sha256": "136b106caf7d076f676efb99e7ba601aa55e9ca3b09259586a3128f0126ba4be",
+  "row_chunk_ids_sha256": "87cbba6dc51c65a82cee15d735823e4d7fb975ef3926b981c4e96a57c66c23a8",
+  "index_sha256": "db2e5bd2144101c32e4600430f7855c3cfe5d7ec32f9fd30af232a889e51a1e4",
+  "index_filename": "corpus_bge_random_flat384.index",
+  "index_bytes": 170531373,
+  "vectors": 111023,
+  "dimension": 384,
+  "index_type": "FlatIP",
+  "normalize_embeddings": true,
+  "prompt": "",
+  "max_seq_length": 512,
+  "device": "mps",
+  "threads": 1,
+  "encode_batch_size": 8,
+  "limit": null,
+  "encoding_seconds": 3372.0011519580003,
+  "reload_max_abs_diff_first_last": 0.0,
+  "scope": "full corpus"
+}

@@ -1,0 +1,57 @@
+{
+  "model": "random",
+  "source_index": {
+    "model": "random",
+    "checkpoint_sha256": "69b9910b4c84adb57e36f1f911b8f8f6dcd5fc6fb594d8b8bbcf235f4fa731b8",
+    "corpus_sha256": "136b106caf7d076f676efb99e7ba601aa55e9ca3b09259586a3128f0126ba4be",
+    "row_chunk_ids_sha256": "87cbba6dc51c65a82cee15d735823e4d7fb975ef3926b981c4e96a57c66c23a8",
+    "index_sha256": "db2e5bd2144101c32e4600430f7855c3cfe5d7ec32f9fd30af232a889e51a1e4",
+    "index_filename": "corpus_bge_random_flat384.index",
+    "index_bytes": 170531373,
+    "vectors": 111023,
+    "dimension": 384,
+    "index_type": "FlatIP",
+    "normalize_embeddings": true,
+    "prompt": "",
+    "max_seq_length": 512,
+    "limit": null
+  },
+  "assets": {
+    "corpus_sha256": "136b106caf7d076f676efb99e7ba601aa55e9ca3b09259586a3128f0126ba4be",
+    "dataset_sha256": "51740842406b7f8e6814dc5a57c57d09da4b72fc0c94e62b430e8cf8ccfb45ae",
+    "evidence_sha256": "5ae0d544971e074232a014831be3935417f12b2ceb2b7740ab7275b9e497c272",
+    "baseline_sha256": "09e392f391d78b594cb1f162ea63fae50c49d4f42a1a97a71eceb7530dbbed4c",
+    "row_chunk_ids_sha256": "87cbba6dc51c65a82cee15d735823e4d7fb975ef3926b981c4e96a57c66c23a8"
+  },
+  "limit": null,
+  "vectors": 111023,
+  "dimension": 192,
+  "normalize_embeddings": true,
+  "pca_method": "full covariance eigendecomposition",
+  "explained_variance_ratio": 0.8679846120525072,
+  "hnsw": {
+    "m": 32,
+    "efConstruction": 80,
+    "efSearch": 128
+  },
+  "threads": 1,
+  "fit_seconds": 0.15959362499779672,
+  "build_seconds": 8.752788875000988,
+  "files": {
+    "transform": {
+      "filename": "corpus_bge_random_pca192_transform.npz",
+      "bytes": 296962,
+      "sha256": "386a700c7e362c4243ec8c5c880c5b7e3245b95c5f721eac8eaa598b3ddddeb4"
+    },
+    "flat": {
+      "filename": "corpus_bge_random_pca192_flat.index",
+      "bytes": 85265709,
+      "sha256": "346aa3693fad2d8d4141fcff9a7780516e495ece2b91e8a415c36d7b8214deab"
+    },
+    "hnsw_m32": {
+      "filename": "corpus_bge_random_pca192_hnsw_m32.index",
+      "bytes": 115490326,
+      "sha256": "43fe8905aaebbaf5d664666884dd7b57e671e2d1892f2e9067f9c254218177fe"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "model": "mnrl",
+  "checkpoint_sha256": "5a73cf8c2825a7b80ddd693a118332336e943a8b30d9dbdf5071b7444928f64d",
+  "corpus_sha256": "136b106caf7d076f676efb99e7ba601aa55e9ca3b09259586a3128f0126ba4be",
+  "row_chunk_ids_sha256": "87cbba6dc51c65a82cee15d735823e4d7fb975ef3926b981c4e96a57c66c23a8",
+  "index_sha256": "e6fb4d426081d2367dce2ef8a6860d5322cbd13f9f7908aa7b8af3390dbc8399",
+  "index_filename": "corpus_bge_mnrl_flat384.index",
+  "index_bytes": 170531373,
+  "vectors": 111023,
+  "dimension": 384,
+  "index_type": "FlatIP",
+  "normalize_embeddings": true,
+  "prompt": "",
+  "max_seq_length": 512,
+  "device": "mps",
+  "threads": 1,
+  "encode_batch_size": 8,
+  "limit": null,
+  "encoding_seconds": 3163.7993744580017,
+  "reload_max_abs_diff_first_last": 0.0,
+  "scope": "full corpus"
+}
