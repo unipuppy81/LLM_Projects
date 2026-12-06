@@ -1,0 +1,189 @@
+{
+  "scope": "verified training rows only; frozen base BGE and base CrossEncoder; no answer/label-derived features",
+  "input_sha256": {
+    "train_ranking_candidates.jsonl": "adb843a0f32b048679d5d097fb8bd072ca8d2a4b6eb88a993f40336ffba7cd28",
+    "train_ranking_labeled.jsonl": "87bb3c18e0312363b8067a54bb92cb2e24eb9936b7aca4aef4b4a7f0d131e2fb",
+    "ranking_dataset_audit.json": "407ffabb332e48303ea7b8632e91ab90e5dd03db1bf351c07e8c31cc42152108"
+  },
+  "base_crossencoder_sha256": {
+    ".cache/huggingface/.gitignore": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1",
+    ".cache/huggingface/CACHEDIR.TAG": "f6572428f6d5e1575e73a1502895a8731f10757dfbb634909c6e154b849af91d",
+    ".cache/huggingface/download/.gitattributes.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".cache/huggingface/download/.gitattributes.metadata": "8ad4064b08f97855b58c81de15035338c2da2e91ffa81f3f942c8352abddb8d3",
+    ".cache/huggingface/download/README.md.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".cache/huggingface/download/README.md.metadata": "3f7c53cb5d4cf6d4861ed4c3e1bbdb6969ca8a7bedca3fff0125d578d1602c83",
+    ".cache/huggingface/download/config.json.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".cache/huggingface/download/config.json.metadata": "ca5883deb3c70f8ad7e1c4ffb7ff1b40f6be91a243491245ef05710d71c29e29",
+    ".cache/huggingface/download/flax_model.msgpack.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".cache/huggingface/download/flax_model.msgpack.metadata": "ad190b2ab6fc0d804b5b9a0c333874d1a19afe97583dec6594efa01f3fe9aed3",
+    ".cache/huggingface/download/model.safetensors.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".cache/huggingface/download/model.safetensors.metadata": "46e214c2a28d8236117136ba0d4657b5a9c9ce262b154bd009d05372a68c2765",
+    ".cache/huggingface/download/pytorch_model.bin.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".cache/huggingface/download/pytorch_model.bin.metadata": "11f55dd994da935144841a9643a553179480d4d0b509af3662f40be42c8bce17",
+    ".cache/huggingface/download/special_tokens_map.json.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".cache/huggingface/download/special_tokens_map.json.metadata": "ef20af5c390e999342d0d2a44a19b40014697ccb66677f62b739014402650657",
+    ".cache/huggingface/download/tokenizer.json.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".cache/huggingface/download/tokenizer.json.metadata": "f2bbf0f224097c3409ba568cb7469a63dbac7f04435b514d9c5cc57fc46a3c7a",
+    ".cache/huggingface/download/tokenizer_config.json.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".cache/huggingface/download/tokenizer_config.json.metadata": "5eaf4e098d8623f4e01132aaa5e3d8fe1f5abdd5397d1de7540c03f1f399c99f",
+    ".cache/huggingface/download/vocab.txt.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".cache/huggingface/download/vocab.txt.metadata": "920fcbf667f05037a212ccc1b6272cb282f9df5efe18d1a0259f1239d1e61656",
+    ".cache/huggingface/trees/233902d25c440f23af6f7d6e94d2946bac0bee0a.json": "ed2af7859b2f5d8488e909e3c4758ce2c49b598a7f3df7d23942b560d3c885da",
+    ".gitattributes": "63e367f7468466447415f35c52584a3c3f397fe638e2f985b25ec29ac25bde14",
+    "README.md": "7c0ec39941d0d1d766ccde671f592971d82fe45b7eea550a80d1ea864ebc3baa",
+    "config.json": "380e02c93f431831be65d99a4e7e5f67c133985bf2e77d9d4eba46847190bacc",
+    "flax_model.msgpack": "bc6033077e458cf98490d51883382806373325919e7b5dd12f4dd694dcd667cd",
+    "model.safetensors": "821d1aa69520101d6e0737f78a042ae25b19e5cb9160701909d10434f4aeb0ae",
+    "pytorch_model.bin": "3ae17b87eda3d184502a821fddff43d82feb7c206f665a851c491ec715b497ed",
+    "special_tokens_map.json": "3c3507f36dff57bce437223db3b3081d1e2b52ec3e56ee55438193ecb2c94dd6",
+    "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+    "tokenizer_config.json": "a5c2e5a7b1a29a0702cd28c08a399b5ecc110c263009d17f7e3b415f25905fd8",
+    "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+  },
+  "feature_names": [
+    "bm25_score",
+    "bm25_rank",
+    "dense_score",
+    "dense_rank",
+    "rrf_score",
+    "hybrid_rank",
+    "crossencoder_logit",
+    "product_match",
+    "version_match",
+    "error_code_match"
+  ],
+  "feature_stats": {
+    "bm25_score": {
+      "missing": 16,
+      "distinct_nonmissing": 62
+    },
+    "bm25_rank": {
+      "missing": 16,
+      "distinct_nonmissing": 23
+    },
+    "dense_score": {
+      "missing": 1,
+      "distinct_nonmissing": 77
+    },
+    "dense_rank": {
+      "missing": 1,
+      "distinct_nonmissing": 21
+    },
+    "rrf_score": {
+      "missing": 0,
+      "distinct_nonmissing": 47
+    },
+    "hybrid_rank": {
+      "missing": 0,
+      "distinct_nonmissing": 10
+    },
+    "crossencoder_logit": {
+      "missing": 0,
+      "distinct_nonmissing": 78
+    },
+    "product_match": {
+      "missing": 0,
+      "distinct_nonmissing": 2
+    },
+    "version_match": {
+      "missing": 0,
+      "distinct_nonmissing": 2
+    },
+    "error_code_match": {
+      "missing": 0,
+      "distinct_nonmissing": 2
+    }
+  },
+  "groups": 37,
+  "group_sizes": [
+    2,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    2,
+    2,
+    2,
+    2,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "group_query_ids": [
+    "DEV_Q023",
+    "DEV_Q046",
+    "DEV_Q050",
+    "DEV_Q112",
+    "DEV_Q119",
+    "DEV_Q153",
+    "DEV_Q263",
+    "DEV_Q277",
+    "TRAIN_Q001",
+    "TRAIN_Q013",
+    "TRAIN_Q018",
+    "TRAIN_Q053",
+    "TRAIN_Q062",
+    "TRAIN_Q129",
+    "TRAIN_Q188",
+    "TRAIN_Q203",
+    "TRAIN_Q278",
+    "TRAIN_Q320",
+    "TRAIN_Q341",
+    "TRAIN_Q355",
+    "TRAIN_Q363",
+    "TRAIN_Q371",
+    "TRAIN_Q399",
+    "TRAIN_Q424",
+    "TRAIN_Q440",
+    "TRAIN_Q448",
+    "TRAIN_Q449",
+    "TRAIN_Q461",
+    "TRAIN_Q462",
+    "TRAIN_Q477",
+    "TRAIN_Q490",
+    "TRAIN_Q501",
+    "TRAIN_Q548",
+    "TRAIN_Q554",
+    "TRAIN_Q573",
+    "TRAIN_Q575",
+    "TRAIN_Q587"
+  ],
+  "rows": 78,
+  "labels": {
+    "1": 37,
+    "0": 41
+  },
+  "device": "mps",
+  "max_length": 512,
+  "batch_size": 8,
+  "output_sha256": "7cd038ecad85feb1dbf058857b22ff85f2c75fac9d080d029deee9bef119e360",
+  "limitations": [
+    "Missing channel scores/ranks represent absence from top 50; not zero.",
+    "Identifier features are heuristic exact matches and may miss aliases or mistake numeric strings for versions."
+  ]
+}

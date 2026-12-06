@@ -1,0 +1,36 @@
+{
+  "scope": "fixed base BM25/BGE hybrid top10; verified labels only; not feature matrix",
+  "groups": {
+    "total": 339,
+    "positive_hit": 174,
+    "negative_hit": 55,
+    "trainable": 37,
+    "positive_without_negative": 137
+  },
+  "labels": {
+    "not_verified": 3139,
+    "verified_positive": 174,
+    "approved_negative": 62,
+    "validation_reference_excluded": 15
+  },
+  "skipped": {
+    "held_out_query": 1
+  },
+  "candidate_rows": 3390,
+  "labeled_training_rows": 78,
+  "review_queue_rows": 1514,
+  "input_sha256": {
+    "train_hard_candidates.jsonl": "6fc3adab149d3f10ae3b0811972585b805f2997c94ced5e5a4578e30796b00f6",
+    "train_hard_semantic_reviewed.jsonl": "838bf59111bf87f4b8f243779de7db1ebfe7978f36d393d4beee23f7beba2f54",
+    "train_evidence.jsonl": "e36ffbf04f6d17a4df23ce2838f1e4f964655e89bd5c409bf0b9c7288dd8affb",
+    "val_evidence.jsonl": "5ae0d544971e074232a014831be3935417f12b2ceb2b7740ab7275b9e497c272",
+    "train_positive_pairs.jsonl": "0a174a8db10899af8f0a41fd95bf737d1a5ff4ec8b3ffbbdf09c9fdc51d73cde",
+    "baseline.json": "09e392f391d78b594cb1f162ea63fae50c49d4f42a1a97a71eceb7530dbbed4c"
+  },
+  "corpus_sha256": "136b106caf7d076f676efb99e7ba601aa55e9ca3b09259586a3128f0126ba4be",
+  "output_sha256": {
+    "train_ranking_candidates.jsonl": "adb843a0f32b048679d5d097fb8bd072ca8d2a4b6eb88a993f40336ffba7cd28",
+    "train_ranking_labeled.jsonl": "87bb3c18e0312363b8067a54bb92cb2e24eb9936b7aca4aef4b4a7f0d131e2fb",
+    "train_ranking_review_queue.jsonl": "3a11b6ec10973378627ce667362c59c26d8965e62a3ebe452e04b0881bb4f2fb"
+  }
+}
