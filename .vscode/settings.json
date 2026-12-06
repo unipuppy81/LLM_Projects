@@ -1,5 +1,7 @@
 {
     "python.analysis.extraPaths": [
         "${workspaceFolder}/IBMTechSupport/scripts"
-    ]
+    ],
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venvmac/bin/python",
+    "python.terminal.activateEnvironment": true
 }
