@@ -1,0 +1,74 @@
+{
+  "base_model": "/Users/uni/Documents/GitHub/LLM_IBM_TechSupport/IBMTechSupport/models/ms-marco-MiniLM-L6-v2",
+  "checkpoint": "/Users/uni/Documents/GitHub/LLM_IBM_TechSupport/IBMTechSupport/SearchRanking/models/reranker_bce",
+  "device": "mps",
+  "torch_version": "2.10.0",
+  "dataset_hashes": {
+    "train_hard_triplets.jsonl": "842d09070e6996c56d71ea850a75fb2c420261794825d417c5e773a4756ffa84",
+    "train_random_matched_triplets.jsonl": "c7f5fcb094cead90d54288a11ba5594fc12ed8c74f95852eb2a179c00649832b",
+    "train_random_matched_reviewed.jsonl": "1cc7325b209c05ff28f5e8e4928f96dfca960fb777e2573d2a3830063f060531",
+    "train_hard_semantic_reviewed.jsonl": "838bf59111bf87f4b8f243779de7db1ebfe7978f36d393d4beee23f7beba2f54",
+    "train_positive_pairs.jsonl": "0a174a8db10899af8f0a41fd95bf737d1a5ff4ec8b3ffbbdf09c9fdc51d73cde",
+    "train_evidence.jsonl": "e36ffbf04f6d17a4df23ce2838f1e4f964655e89bd5c409bf0b9c7288dd8affb",
+    "val_evidence.jsonl": "5ae0d544971e074232a014831be3935417f12b2ceb2b7740ab7275b9e497c272",
+    "train_reranker_pairs.jsonl": "c2f04e5dc8c2a226a93df29c433e95e6f94a6275630632360b731a2b02a2b173"
+  },
+  "questions": 62,
+  "pairs": 204,
+  "pair_counts": {
+    "positive": 62,
+    "hard": 71,
+    "random": 71
+  },
+  "trainable_parameters": 22713601,
+  "config": {
+    "epochs": 2,
+    "batch_size": 2,
+    "gradient_accumulation": 4,
+    "learning_rate": 2e-05,
+    "seed": 42,
+    "max_length": 512,
+    "optimizer": "AdamW",
+    "weight_decay": 0.01,
+    "gradient_clip": 1.0,
+    "loss": "BCEWithLogitsLoss",
+    "class_weighting": "none"
+  },
+  "token_length_stats": {
+    "positive": {
+      "pairs": 62,
+      "max_tokens": 601,
+      "truncated_pairs": 3
+    },
+    "hard": {
+      "pairs": 71,
+      "max_tokens": 625,
+      "truncated_pairs": 4
+    },
+    "random": {
+      "pairs": 71,
+      "max_tokens": 755,
+      "truncated_pairs": 5
+    }
+  },
+  "before_train_set_eval_loss": 0.510813523882854,
+  "after_train_set_eval_loss": 0.25849064382240544,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.476618871028026,
+      "optimizer_steps": 26,
+      "training_seconds": 16.47035408300144
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.31599832329426564,
+      "optimizer_steps": 26,
+      "training_seconds": 13.938310249999631
+    }
+  ],
+  "total_optimizer_steps": 52,
+  "classifier_max_weight_change": 0.0003585685044527054,
+  "checkpoint_reload_match": true,
+  "evaluation_scope": "training_pairs_only"
+}
