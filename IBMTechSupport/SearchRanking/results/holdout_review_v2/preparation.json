@@ -1,0 +1,52 @@
+{
+  "status": "REVIEW_REQUIRED_NOT_EVALUATION_DATA",
+  "seed": 20261207,
+  "corpus_files": 28481,
+  "eligible_faq_documents": 1452,
+  "historical_questions": 1544,
+  "historical_documents": 1104,
+  "historical_hashes": {
+    "data/raw/train.json": "69d97231509482ed6bd5ec1c4bc0607acb82a88d11169eb8383592d0ca8b93c7",
+    "data/processed/qa_clean.json": "ed4eb8794c0f6fe9d5616aa078212a7885e242b595f07002fee2e2795439def6",
+    "data/processed/qa_dedup.json": "a1c07c72a7314e3a0ee4a7724364f7100c0025bf2f0898260878a04adb1948df",
+    "data/processed/train.json": "16c7b4b147df1277751e4ab795fa5fad9f3ccdb074b72c9150d82207cf152c97",
+    "data/processed/val.json": "6115de5ec91a9c9ede568ef04e2cc58635047449802059225582db90b4b0b9bb",
+    "data/processed/test.json": "26696cebb947858d084a83de2d8d11d9312adf00b670a0a9334410067cab83d2",
+    "data/processed/train_clean.json": "65710876d32a4ea47a62481c14e2fbe12a2d30d1f7a18dfd6771cd024fd97335",
+    "data/processed/train_clean_ver2.json": "e219212d32442ed13c0847b2c0712b19dcb3f360d1c38eb8c35e13178f792aba",
+    "data/processed/val_clean.json": "9d6c5fd79d1188fb29f7362d51a5b4953d7516f097cba2b37ed6182978a483e7",
+    "data/processed/val_106.json": "51740842406b7f8e6814dc5a57c57d09da4b72fc0c94e62b430e8cf8ccfb45ae",
+    "data/processed/test_clean.json": "40854124e7ca9a6fc953543034221317d6cc2010e1fb6823c300cf167a2213f4",
+    "data/processed/test_fresh_120.json": "b8258ce0fede666ac1b7714c6c3b2c83a41950e29bc8ca7215bcd560bf76ab34",
+    "evaluate_results/fresh_test_v1/draft.json": "2cb7b2fac91db053ebb7cf3b487bf73b95709ec52f4bffc72c9512c0eccd306d"
+  },
+  "corpus_sha256": "c06aa287dcc1abf8db6b49b8495df095db73342d729f6451ac330785245d10be",
+  "draft_sha256": "e033cc9f60d046bfa206a3590116f7899a09acf7b531d57c2297e165a69a608a",
+  "script_sha256": "fb7e7281c91e320af3bf104fdd552c2f09bf4f80dcdfa51d2c636a1c4a10bbde",
+  "helper_sha256": "84d67b54f517de8c97d6ba6d816bae25113a6b23a9cd0e8b2d96790891384b26",
+  "duplicate_cosine_reject": 0.9,
+  "previous_draft_included": true,
+  "previous_searchranking_draft_sha256": "205ddb635e8dbf1638a45338f6fa60410a5d5ea66071cc46c1779743a00be995",
+  "negative_screening": "Qwen source + independent TF-IDF top passages; preliminary only",
+  "rejected_counts": {
+    "source_answer_or_uncertain": 331,
+    "invalid_or_duplicate_question": 31,
+    "corpus_answer_or_uncertain": 29
+  },
+  "negative_attempt_limit": 500,
+  "reused_positive_candidates": 157,
+  "reviewable": {
+    "answerable_candidate": 157,
+    "negative_candidate": 109
+  },
+  "target_answerable": 80,
+  "target_impossible": 40,
+  "notes": [
+    "No target retrieval or answer scores were used for candidate selection.",
+    "Synthetic negatives are not established corpus-unanswerable labels.",
+    "Incident-specific questions change benchmark composition; report separately from ordinary FAQ questions.",
+    "TF-IDF search covers corpus passages, but top results and model verdicts cannot prove absence of evidence.",
+    "Historical overlap screening is heuristic; human review required.",
+    "New question holdout, not an unseen document corpus."
+  ]
+}

@@ -1,4 +1,4 @@
-"""LambdaMART 입력 검증, 소규모 검증 및 전체 학습."""
+"""LambdaMART 입력 검증, 소규모/전체 학습 및 No-CE 모델 저장."""
 import argparse
 import json
 import math
@@ -223,13 +223,138 @@ def train_model(X, y, sizes, qids, audit, setup_hash, *, smoke):
     print(f'{mode_name} Training: OK')
 
 
+def export_no_ce(X, y, sizes, qids, audit, setup_hash):
+    """6-1: 5-7의 CE 제거 실험을 재현하고 별도 체크포인트로 보존한다."""
+    import numpy as np
+    import lightgbm as lgb
+    # 기존 ablation 학습 및 평가 함수를 재사용한다. 지연 import로 순환 참조를 방지한다.
+    from analyze_lambdamart_features import fit_ablation, evaluate, cached_matrix
+    from evaluate_reranker import load_candidates, read_json
+
+    target = ROOT / 'models' / 'lambdamart_no_ce' / 'lambdamart.txt'
+    report_path = RESULTS / 'lambdamart_no_ce_training.json'
+    require(not target.exists() and not report_path.exists(),
+            'No-CE output already exists; archive before rerun')
+    training_path = RESULTS / 'lambdamart_training.json'
+    comparison_path = RESULTS / 'lambdamart_comparison.json'
+    analysis_path = RESULTS / 'lambdamart_feature_analysis.json'
+    training, comparison, analysis = map(read_json, (training_path, comparison_path, analysis_path))
+    full_model = ROOT / 'models' / 'lambdamart' / 'lambdamart.txt'
+    require(sha256(full_model) == training['model_sha256'] == comparison['model_sha256'] == analysis['model_sha256'],
+            'Full model hash mismatch')
+    require(sha256(training_path) == comparison['training_sha256'] == analysis['training_sha256'] and
+            sha256(comparison_path) == analysis['comparison_sha256'], 'Stage 5 result hash mismatch')
+    require(sha256(RESULTS / 'ranking_feature_audit.json') == comparison['feature_audit_sha256'],
+            'Feature audit hash mismatch')
+    require(training['setup_sha256'] == setup_hash and training['feature_sha256'] == audit['output_sha256'] and
+            training['group_query_ids'] == qids and training['group_sizes'] == sizes and
+            training['rows'] == analysis['train_rows'] == len(y) and analysis['train_groups'] == len(sizes),
+            'Training data mismatch')
+    require(training['params'] == analysis['params'] == PARAMS and
+            training['requested_rounds'] == analysis['requested_rounds'] == NUM_BOOST_ROUND,
+            'Training parameters changed')
+    require(training['lightgbm_version'] == comparison['lightgbm_version'] == analysis['lightgbm_version'] == lgb.__version__,
+            'LightGBM version mismatch')
+    require(training['feature_names'] == comparison['feature_names'] == analysis['feature_names'] == list(FEATURE_NAMES)
+            and comparison['config']['limit'] is None, 'Full comparison required')
+    names = [k for k in FEATURE_NAMES if k != 'crossencoder_logit']
+    indices = [FEATURE_NAMES.index(k) for k in names]
+    experiment = analysis['ablations']['drop_crossencoder_logit']
+    require(experiment['removed'] == ['crossencoder_logit'] and experiment['kept'] == names,
+            'No-CE ablation mismatch')
+    questions, hashes = load_candidates(None)
+    require(hashes == comparison['assets'] and len(questions) == analysis['validation_questions'],
+            'Validation assets changed')
+    cached = {r['id']: r for r in comparison['per_question']}
+    previous = {r['id']: r['models']['model'] for r in experiment['per_question']}
+    expected = {q['id'] for q in questions}
+    require(len(expected) == len(questions) == len(cached) == len(previous) ==
+            len(comparison['per_question']) == len(experiment['per_question']) and
+            set(cached) == set(previous) == expected and not expected.intersection(qids),
+            'Validation query mismatch or overlap')
+    matrices = [cached_matrix(q, cached[q['id']]) for q in questions]
+    print('[No-CE LambdaMART Export]', flush=True)
+    print('Training Assets: OK')
+    print('Rows:', len(y), '| Features:', len(names), '| Groups:', len(sizes))
+    print('Removed Feature: crossencoder_logit')
+    started = time.perf_counter()
+    model = fit_ablation(X, y, sizes, names, indices)
+    elapsed = time.perf_counter() - started
+    require(model.feature_name() == names and model.num_trees() == experiment['actual_trees'],
+            'Model feature/tree mismatch')
+    splits = int(model.feature_importance(importance_type='split').sum())
+    require(splits > 0, 'Model has no splits')
+    train_scores = model.predict(X[:, indices], num_threads=PARAMS['num_threads'])
+    train_metrics = ranking_metrics(train_scores, y, sizes)
+
+    def verify_ablation(booster):
+        summary, details = evaluate(booster, indices, questions, matrices)
+        max_diff = 0.0
+        for detail in details:
+            actual = detail['models']['model']
+            old = previous[detail['id']]
+            require(actual['ranked_ids'] == old['ranked_ids'] and actual['metrics'] == old['metrics'],
+                    f'Ablation rank/metric mismatch: {detail["id"]}')
+            require(np.allclose(actual['candidate_scores'], old['candidate_scores'], rtol=0, atol=1e-10),
+                    f'Ablation score mismatch: {detail["id"]}')
+            max_diff = max(max_diff, float(np.max(np.abs(np.asarray(actual['candidate_scores']) - old['candidate_scores']))))
+        require(summary == experiment['summary'], 'Ablation summary mismatch')
+        return summary, max_diff
+
+    summary, max_diff = verify_ablation(model)
+    print(f'Ablation Exact Rank Match: {len(questions)}/{len(questions)}')
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=target.parent) as tmp:
+        temporary = Path(tmp) / 'lambdamart.txt'
+        model.save_model(str(temporary))
+        loaded = lgb.Booster(model_file=str(temporary))
+        require(loaded.feature_name() == names and loaded.num_trees() == model.num_trees(),
+                'Reload feature/tree mismatch')
+        reloaded = loaded.predict(X[:, indices], num_threads=PARAMS['num_threads'])
+        require(np.allclose(train_scores, reloaded, rtol=0, atol=1e-12), 'Reload training prediction mismatch')
+        _, reload_diff = verify_ablation(loaded)
+        report = {'scope': 'Reproduction of selected development ablation; not independent final evaluation',
+                  'feature_names': names, 'removed_features': ['crossencoder_logit'],
+                  'params': PARAMS, 'requested_rounds': NUM_BOOST_ROUND, 'actual_trees': model.num_trees(),
+                  'total_splits': splits, 'lightgbm_version': lgb.__version__, 'rows': len(y),
+                  'groups': len(sizes), 'group_sizes': sizes, 'group_query_ids': qids,
+                  'feature_sha256': audit['output_sha256'], 'setup_sha256': setup_hash,
+                  'training_sha256': sha256(training_path), 'comparison_sha256': sha256(comparison_path),
+                  'feature_analysis_sha256': sha256(analysis_path), 'validation_assets': hashes,
+                  'model_sha256': sha256(temporary), 'validation_questions': len(questions),
+                  'ablation_exact_rank_match': len(questions), 'reload_exact_rank_match': len(questions),
+                  'ablation_max_abs_difference': max_diff, 'reload_ablation_max_abs_difference': reload_diff,
+                  'reload_train_max_abs_difference': float(np.max(np.abs(train_scores-reloaded))),
+                  'train_metrics': train_metrics, 'validation_summary': summary, 'training_seconds': elapsed,
+                  'limitations': ['Validation was used for exploratory model selection.',
+                                  'Cached base embedding candidates only; no live retrieval latency measured.',
+                                  'No CE model is loaded or invoked by this export mode.']}
+        payload = json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + '\n'
+        temporary.replace(target)
+        report_path.write_text(payload, encoding='utf-8')
+    print('Actual Trees:', model.num_trees(), '| Total Splits:', splits)
+    print('Train NDCG:', train_metrics)
+    for scope in ('document', 'evidence'):
+        if scope in summary:
+            metrics = summary[scope]['metrics']
+            print(scope, '| ' + ' | '.join(f'{k}: {metrics[k]:.6f}' for k in ('Hit@5', 'MRR@10', 'NDCG@5')))
+    print(f'Reload Exact Rank Match: {len(questions)}/{len(questions)}')
+    print('CrossEncoder Inference: Not executed')
+    print('Output:', target)
+    print('Results:', report_path)
+    print('No-CE Export: OK')
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--mode', choices=('setup', 'smoke', 'train'), default='setup')
+    parser.add_argument('--mode', choices=('setup', 'smoke', 'train', 'no-ce'), default='setup')
     args = parser.parse_args()
     import lightgbm as lgb
     rows, audit = load_features()
     X, y, sizes, qids = make_matrix(rows, audit)
+    if args.mode == 'no-ce':
+        setup_hash = verify_setup(audit, y, sizes, qids, lgb.__version__)
+        return export_no_ce(X, y, sizes, qids, audit, setup_hash)
     if args.mode in ('smoke', 'train'):
         setup_hash = verify_setup(audit, y, sizes, qids, lgb.__version__)
         train_model(X, y, sizes, qids, audit, setup_hash, smoke=args.mode == 'smoke')
