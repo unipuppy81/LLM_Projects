@@ -25,6 +25,11 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from itertools import combinations
 
+if __package__:
+    from .generation_timing import GenerationTiming, new_trace_id
+else:
+    from generation_timing import GenerationTiming, new_trace_id
+
 ABSTAIN = "INSUFFICIENT_INFORMATION"
 NLI_THRESHOLD = 0.0003734179772436619
 APP_THRESHOLD = 0.29709747433662415
@@ -347,6 +352,10 @@ class LocalModels:
     def plan(self, data):
         from transformers import LogitsProcessor, LogitsProcessorList
 
+        # 계측용 내부 식별자를 모델 입력에 포함하지 않는다.
+        timing_metadata = data.get("_generation_timing")
+        if timing_metadata is not None:
+            data = {key: value for key, value in data.items() if key != "_generation_timing"}
         fields = []
         eos_id = self.tokenizer.eos_token_id
         if eos_id is None:
@@ -386,12 +395,22 @@ class LocalModels:
                 kwargs["logits_processor"] = LogitsProcessorList([FiniteChoiceConstraint()])
             if count + limit > self.model.config.max_position_embeddings:
                 raise ValueError("Controller context limit exceeded")
+            # 활성화된 경우에만 생성 토큰의 CPU 수신 시각을 기록한다.
+            timing = GenerationTiming.create(field, count, timing_metadata)
+            if timing is not None:
+                kwargs["streamer"] = timing
             with torch.inference_mode():
+                if timing is not None:
+                    timing.start()
                 output = self.model.generate(
                     **inputs, max_new_tokens=limit, do_sample=False, num_beams=1,
                     pad_token_id=self.tokenizer.pad_token_id, eos_token_id=eos_id, **kwargs,
                 )
+                if timing is not None:
+                    timing.stop()
             tokens = output[0, count:].tolist()
+            if timing is not None:
+                timing.save(tokens, eos_id)
             stopped = bool(tokens) and tokens[-1] == eos_id
             content = tokens[:-1] if stopped else tokens
             raw = self.tokenizer.decode(content, skip_special_tokens=True).strip()
@@ -549,6 +568,7 @@ class Harness:
         """Optional observer receives only public, non-answer progress metadata."""
         question = text_arg(question, "question", 6000)
         started = time.monotonic()
+        timing_trace_id = new_trace_id()
         history, trace, evidence, found, seen = [], [], {}, {}, set()
         stats = Counter()
         final_answer, final_ids, reason = ABSTAIN, [], "step_limit"
@@ -579,12 +599,17 @@ class Harness:
                     state = optimized_action_state(found, evidence, state["remaining_tool_calls"],
                                                    seen, self.limits.max_evidence_chars)
                 event["state"] = state
-                response = invoke("plan", {
+                plan_data = {
                     "original_question": question,
                     "tools": [tool for tool in TOOLS if tool["name"] in state["allowed_actions"]],
                     "state": state, "history": history,
                     "remaining_tool_calls": state["remaining_tool_calls"],
-                })
+                }
+                if timing_trace_id is not None:
+                    plan_data["_generation_timing"] = {
+                        "trace_id": timing_trace_id, "controller_step": step,
+                    }
+                response = invoke("plan", plan_data)
                 stats["controller_calls"] += 1
                 event["controller"] = response
                 try:

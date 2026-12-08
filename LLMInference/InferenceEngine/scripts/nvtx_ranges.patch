@@ -7,7 +7,7 @@
 -            scheduler_output)
 +        import torch
 +        num_tokens = scheduler_output.total_num_scheduled_tokens
-+        # Valid only for the single-request six-token prompt experiment.
++        # 단일 요청 및 6토큰 프롬프트 실험에서만 유효하다.
 +        if num_tokens > 1:
 +            phase = "Prefill"
 +        elif num_tokens == 1:

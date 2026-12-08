@@ -1,4 +1,4 @@
-"""Minimal GPU activity capture validation, independent of vLLM."""
+"""vLLM과 독립적으로 GPU 활동이 수집되는지 확인하는 최소 검증 코드."""
 import torch
 
 if __name__ == "__main__":

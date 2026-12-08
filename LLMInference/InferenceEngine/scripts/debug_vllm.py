@@ -1,4 +1,4 @@
-"""Single-request vLLM V1 debugging experiment."""
+"""vLLM V1의 단일 요청 추론 경로를 디버깅하는 실험 코드."""
 import os
 
 os.environ["VLLM_ENABLE_V1_MULTIPROCESSING"] = "0"
