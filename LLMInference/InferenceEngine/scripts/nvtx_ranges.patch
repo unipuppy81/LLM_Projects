@@ -1,0 +1,22 @@
+--- a/vllm/v1/engine/core.py
++++ b/vllm/v1/engine/core.py
+@@ -291,6 +291,16 @@
+         scheduler_output = self.scheduler.schedule()
+-        model_output = self.execute_model_with_error_logging(
+-            self.model_executor.execute_model,  # type: ignore
+-            scheduler_output)
++        import torch
++        num_tokens = scheduler_output.total_num_scheduled_tokens
++        # Valid only for the single-request six-token prompt experiment.
++        if num_tokens > 1:
++            phase = "Prefill"
++        elif num_tokens == 1:
++            phase = "Decode"
++        else:
++            phase = "NoForward"
++        with torch.cuda.nvtx.range(phase):
++            model_output = self.execute_model_with_error_logging(
++                self.model_executor.execute_model,  # type: ignore
++                scheduler_output)
+         engine_core_outputs = self.scheduler.update_from_output(
+             scheduler_output, model_output)  # type: ignore
