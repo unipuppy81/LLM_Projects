@@ -334,7 +334,396 @@ TPOT = (1,277.3722 − 135.7274) / (38 − 1) = 30.855265 ms/token.
 
 계측 요청의 전체 응답 시간 중 `generate()`가 차지한 비중은 약 93.74%였다. 중복 도구 요청은 실행 단계에서 차단되었으나, 해당 결정을 생성하는 모델 호출 12회는 실제 발생하였다. 중복 관련 시간 전체를 제거할 수 있다는 가정은 실측되지 않은 최적화 시나리오이며 실제 성능 개선으로 해석하지 않는다.
 
-## 8. 기술적 결론 및 측정 한계
+## 8. Continuous Batching
+
+### 8.1 구현 원리
+
+Static Batching은 한 배치의 요청들이 종료될 때까지 배치 구성원을 유지하는 방식이다. 반면 Continuous Batching은 추론 iteration마다 실행 대상과 처리할 토큰 수를 갱신한다. 완료된 요청의 자원을 반환하고 신규 요청을 편입할 수 있어, 요청별 입력 길이와 생성 길이가 다른 경우에도 GPU 작업을 계속 공급할 수 있다.
+
+여러 요청을 함께 처리하면 모델 Weight를 여러 토큰의 연산에 활용할 수 있고, 행렬 연산의 병렬성을 높일 수 있다. 다만 동시 요청이 늘면 iteration당 작업량과 대기 시간이 증가할 수 있으므로 전체 처리량과 개별 요청 지연시간 사이에 trade-off가 존재한다.
+
+### 8.2 Scheduler 코드
+
+파일: `vllm/v1/core/sched/scheduler.py` — `schedule()`
+
+스케줄러는 Prefill과 Decode를 별개의 고정된 배치로 관리하는 대신, 요청별 계산 완료 토큰 수와 처리해야 할 토큰 수의 차이를 기준으로 iteration을 구성한다.
+
+```python
+# 핵심 코드 발췌
+token_budget = self.max_num_scheduled_tokens
+```
+
+```python
+num_new_tokens = (request.num_tokens_with_spec +
+                  request.num_output_placeholders -
+                  request.num_computed_tokens)
+num_new_tokens = min(num_new_tokens, token_budget)
+```
+
+실행 흐름:
+
+1. iteration의 토큰 예산을 초기화한다.
+2. RUNNING 요청을 우선 순회하여 아직 계산되지 않은 토큰 수를 구하고 남은 토큰 예산 및 모델 길이 제한을 적용한다.
+3. `kv_cache_manager.allocate_slots()`로 필요한 KV Cache 공간을 확보한다. 실패한 경우 실행 중인 요청을 preempt하여 공간을 반환하는 경로가 존재한다.
+4. 배정된 토큰 수를 예산에서 차감한다.
+5. preemption이 없고 예산 및 실행 요청 수 제한에 여유가 있으면 WAITING 요청을 편입한다. 긴 Prefill은 Chunked Prefill을 통해 여러 iteration에 나누어 실행할 수 있다.
+6. 요청별 스케줄링 토큰 수, 블록 ID 및 종료 요청 ID 등을 `SchedulerOutput`으로 반환한다. 실제 GPU 모델 연산은 스케줄러 외부에서 실행된다.
+
+```mermaid
+flowchart TD
+    A[Initialize token budget] --> B[Schedule RUNNING requests]
+    B --> C[Check KV allocation and preemption]
+    C --> D{Budget remains and no preemption?}
+    D -- Yes --> E[Schedule WAITING requests within limits]
+    D -- No --> F[SchedulerOutput]
+    E --> F
+    F --> G[GPU Model Runner]
+```
+
+`num_requests_running`은 RUNNING 상태의 요청 수이며, 매 iteration에서 실제 연산에 포함된 요청 수와 반드시 일치하지 않는다.
+
+### 8.3 동시 요청 수 실험
+
+입력 목표 1,024 tokens, 출력 128 tokens, 조건별 요청 128개, seed 42, EOS 무시. 서버 구성은 [ENVIRONMENT.md](ENVIRONMENT.md)의 동시 요청 설정을 사용한다. 기존 6토큰 입력·30회 순차 기준선과 다른 워크로드다. `--request-rate inf`로 제출 가능한 요청을 즉시 제출하고 `--max-concurrency`로 클라이언트의 동시 진행 요청 수를 제한했다. 이는 실제 사용자 수나 서버의 최대 배치 크기를 설정하는 옵션이 아니다.
+
+```bash
+for C in 1 2 4 8 16 32; do
+    vllm bench serve --backend vllm \
+        --model Qwen/Qwen2.5-1.5B-Instruct \
+        --dataset-name random --random-input-len 1024 \
+        --random-output-len 128 --random-range-ratio 0 \
+        --num-prompts 128 --request-rate inf --max-concurrency "$C" \
+        --ignore-eos --seed 42 --metric-percentiles 50,95,99 \
+        --save-result --result-dir data \
+        --result-filename "vllm_concurrency_${C}.json"
+done
+```
+
+모든 조건에서 128/128 요청 성공, 총 입력 130,885 tokens(요청당 평균 1,022.54), 총 출력 16,384 tokens.
+
+| 동시 요청 상한 | 시간(s) | Output tok/s | 평균 TTFT(ms) | P95 TTFT(ms) | 평균 TPOT(ms) | P95 TPOT(ms) |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 174.79 | 93.74 | 80.98 | 85.68 | 10.11 | 10.90 |
+| 2 | 99.60 | 164.50 | 125.55 | 167.82 | 11.26 | 12.16 |
+| 4 | 58.60 | 279.59 | 165.76 | 255.54 | 13.11 | 16.28 |
+| 8 | 31.95 | 512.81 | 198.77 | 369.81 | 14.14 | 15.70 |
+| 16 | 21.03 | 779.20 | 343.87 | 729.98 | 17.93 | 20.01 |
+| 32 | 16.17 | 1,013.44 | 612.77 | 2,024.92 | 26.81 | 30.16 |
+
+![동시 요청 상한별 출력 처리량](figures/concurrency_throughput.png)
+
+![동시 요청 상한별 평균 및 P95 TTFT](figures/concurrency_ttft.png)
+
+![동시 요청 상한별 평균 및 P95 TPOT](figures/concurrency_tpot.png)
+
+TTFT(Time to First Token)는 요청부터 첫 출력 토큰 수신까지의 시간이며, TPOT(Time per Output Token)는 첫 토큰을 제외한 출력 토큰당 평균 생성 시간이다. Output Throughput은 모든 요청의 출력 토큰 수를 전체 측정 시간으로 나눈 시스템 처리량이다.
+
+동시 요청 1→32에서 출력 처리량은 10.81배 증가하고 전체 실행 시간은 약 90.75% 감소했다. 반면 평균 TTFT는 7.57배, 평균 TPOT는 2.65배, P95 TTFT는 23.63배 증가했다. 시스템 전체의 처리 효율은 개선되었지만 각 요청의 응답 지연은 증가했다. GPU 프로파일링이나 Static Batching 대조 실험은 수행하지 않았으므로, 처리량 개선분 전체를 Continuous Batching에만 귀속하거나 정확한 하드웨어 병목을 단정할 수 없다.
+
+### 8.4 요청 상태와 KV Cache 사용률
+
+동일한 동시 요청 조건에서 `/metrics`의 `num_requests_running`, `num_requests_waiting`, `kv_cache_usage_perc`를 주기적으로 샘플링한 별도 실행의 요약값이다. 각 지표의 최대값은 서로 다른 시점에 발생할 수 있다.
+
+| 동시 요청 상한 | 최대 Running | 최대 Waiting | 최대 KV 사용률 | 역산 사용 블록 | 이론 최대 블록 |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 1 | 0 | 0.75% | 72 | 72 |
+| 2 | 2 | 0 | 1.50% | 144 | 144 |
+| 4 | 4 | 0 | 3.00% | 288 | 288 |
+| 8 | 8 | 4 | 6.00% | 576 | 576 |
+| 16 | 16 | 13 | 11.99% | 1,152 | 1,152 |
+| 32 | 32 | 28 | 23.79% | 2,285 | 2,304 |
+
+![동시 요청 상한별 최대 Running 및 Waiting](figures/concurrency_request_states.png)
+
+![동시 요청 상한별 사용 블록 역산값과 이론 상한](figures/concurrency_kv_blocks.png)
+
+이론 최대치는 요청당 목표 토큰 예산 1,152 / 16 = 72블록을 모든 동시 요청에 적용한 상한이다. 실제 입력 길이와 요청별 진행 상태, 샘플링 시점 때문에 실측 역산값은 이론 상한보다 작을 수 있다.
+
+동시 요청 8부터 Waiting이 관측되었다. 동시 요청 32의 종료 직전 샘플에서는 Running과 KV 사용률이 함께 감소하고 마지막에 0으로 돌아갔다. 이 관측은 요청 종료 시 Block 반환 구조와 일치한다. 동시 요청 32에서도 KV Cache의 최대 사용률은 약 24%에 불과했다. 따라서 KV Pool 전체 부족이 대기의 원인이라는 증거는 없다. `max_num_batched_tokens=2048`에 의한 iteration당 토큰 예산 및 Chunked Prefill의 스케줄링 제약이 가능한 원인이다. 실제 iteration별 배치 크기와 대기의 인과관계는 이 지표만으로 확정할 수 없다.
+
+## 9. PagedAttention 및 KV Cache
+
+### 9.1 KV 데이터 구조와 메모리 용량
+
+KV Cache는 Hash Table이나 Dictionary가 아니다. 각 Transformer Layer에서 계산된 이전 토큰의 Key와 Value 벡터를 GPU 메모리에 저장하여 이후 Decode에서 재사용한다. Query는 현재 연산에 사용되며 일반적인 KV Cache의 저장 대상은 아니다.
+
+Qwen2.5-1.5B는 GQA를 사용한다. Query Head 12개를 유지하고 6개씩 하나의 KV Head 쌍을 공유한다. Query 벡터를 합치는 것이 아니라 K와 V만 공유하는 구조다. 동일한 12개 Query Head를 가진 MHA 대비 KV 저장량은 1/6이다.
+
+```text
+Layer당 토큰 하나: [K/V=2][KV Head=2][Head Dimension=128]
+원소 수: 2 × 2 × 128 = 512
+FP16: 512 × 2 bytes = 1,024 bytes / Layer
+전체 28 Layers: 28,672 bytes = 28 KiB / token
+Block: 16 × 28 KiB = 448 KiB
+전체 Pool: 9,606 × 448 KiB ≈ 4.10 GiB
+```
+
+일반적인 full-attention 모델에서 토큰당 이론 KV 용량은 `2 × Layers × KV Heads × Head Dimension × bytes_per_element`로 계산한다.
+
+### 9.2 Block Pool과 할당
+
+생성 길이는 종료 조건에 도달하기 전까지 확정할 수 없다. 요청마다 최대 컨텍스트 전체를 별도로 예약하면 사용하지 않는 공간이 커진다. vLLM은 서버 시작 시 KV Cache Pool을 확보하고 고정 크기 블록을 요청별로 배정하거나 반환한다.
+
+파일: `vllm/v1/core/kv_cache_manager.py` — `allocate_slots()`
+
+요청마다 전체 계산 진행 토큰 수와 블록 목록을 관리한다. 블록마다 별도의 채움 인덱스를 저장하는 방식이 아니라, 요청의 토큰 진행 상태를 기준으로 필요한 총 블록 수와 추가 블록 수를 계산한다.
+
+```text
+필요 토큰 수 = min(계산 완료 토큰 + 이번에 계산할 토큰 + lookahead, max_model_len)
+필요 블록 수 = ceil(필요 토큰 수 / block_size)
+추가 블록 수 = max(0, 필요한 블록 수 - 이미 확보한 블록 수)
+```
+
+위 식은 prefix 공유, sliding window, 외부 KV 전송 등이 없는 본 실험의 단순화된 full-attention 조건이다. 실제 `allocate_slots()`는 cache coordinator에 필요한 추가 블록 수 계산 및 할당을 위임하며, 여유 블록이 부족하면 `None`을 반환한다. 요청이 완료되면 사용 블록을 Pool로 반환한다.
+
+마지막으로 생성된 토큰은 다음 iteration에서 모델 입력으로 처리될 때 K, V가 계산되므로, 출력 토큰 수와 실제 계산 완료 토큰 수는 순간적으로 다를 수 있다.
+
+### 9.3 Block Table 및 Slot Mapping
+
+파일: `vllm/v1/worker/block_table.py` — `compute_slot_mapping()`
+
+Block Table은 요청별 논리 블록 번호를 KV Cache Pool의 물리 블록 ID로 연결한다. 물리 블록이 연속될 필요는 없다. Slot Mapping은 이번 iteration에서 계산된 각 토큰을 KV Cache 어디에 저장할지 나타낸다.
+
+예: 요청 A의 Block Table이 `[4, 1, 5]`, 토큰 위치가 35(0-based), 블록 크기가 16인 경우.
+
+```text
+논리 블록 = 35 // 16 = 2
+물리 블록 = block_table[2] = 5
+블록 내부 offset = 35 % 16 = 3
+slot index = 5 × 16 + 3 = 83
+```
+
+![Block Table에서 물리 블록 및 Slot Index를 찾는 예시](figures/kv_slot_mapping.png)
+
+Slot Index는 요청의 토큰 수 또는 여러 요청의 토큰 수 합계가 아니라 KV Cache Pool에서의 평탄화된 저장 위치다. 그림은 주소 매핑을 설명하기 위한 개념도이며 실제 요청의 블록 배치를 캡처한 것이 아니다. NHD/HND의 실제 바이트 주소는 stride에 따라 달라진다.
+
+### 9.4 KV Cache 쓰기 및 Attention 읽기
+
+파일: `vllm/v1/attention/backends/flash_attn.py` — `FlashAttentionImpl.forward()`
+
+Layer별 KV Cache의 논리적 shape는 다음과 같다.
+
+```python
+(2, num_blocks, block_size, num_kv_heads, head_size)
+# 본 실험: (2, 9606, 16, 2, 128)
+```
+
+```python
+key_cache, value_cache = kv_cache.unbind(0)
+reshape_and_cache_flash(
+    key, value, key_cache, value_cache,
+    attn_metadata.slot_mapping,
+    self.kv_cache_dtype, layer._k_scale, layer._v_scale,
+)
+```
+
+GPU에서 이미 계산된 새 K, V를 Slot Mapping으로 지정한 위치에 저장한다. CPU에서 계산된 KV를 전송하는 작업이 아니라 GPU 메모리 내 K/V 저장 작업이다. 캐시 dtype에 따라 변환이 포함될 수 있으며, 여기서는 FP16을 사용한다.
+
+```python
+# 핵심 인자만 발췌
+flash_attn_varlen_func(
+    q=query[:num_actual_tokens],
+    k=key_cache, v=value_cache,
+    cu_seqlens_q=attn_metadata.query_start_loc,
+    seqused_k=attn_metadata.seq_lens,
+    block_table=attn_metadata.block_table,
+    # 기타 인자 생략
+)
+```
+
+Block Table과 요청별 유효 길이를 Attention 연산에 전달하여 분산된 물리 블록을 참조한다. Python 호출부에서는 전체 KV를 연속 배열로 재배치하는 작업이 없다. Attention 커널 내부의 상세 메모리 접근 및 타일링은 분석 범위에 포함하지 않았다.
+
+### 9.5 CUDA 저장 커널
+
+파일: `csrc/cache_kernels.cu` — `reshape_and_cache_flash_kernel()`
+
+```cpp
+const int64_t token_idx = blockIdx.x;
+const int64_t slot_idx = slot_mapping[token_idx];
+if (slot_idx < 0) return;
+const int64_t block_idx = slot_idx / block_size;
+const int64_t block_offset = slot_idx % block_size;
+```
+
+CUDA Block은 스레드 실행 그룹이며, KV Cache Block은 메모리 공간이다. 이 커널에서는 CUDA Block 하나가 이번 iteration의 토큰 하나를 담당한다. Slot Index에서 물리 블록 및 offset을 복원하고 stride를 적용하여 원본과 목적지 주소를 계산한다.
+
+```cpp
+key_dst = key_cache + block_idx * block_stride
+                    + block_offset * page_stride;
+```
+
+| Layout | 물리 저장 순서 | 복사 방식 |
+|---|---|---|
+| NHD | `[Block][Token][Head][Dimension]` | 한 토큰의 Head 데이터가 연속되어 Thread에 분배 |
+| HND | `[Block][Head][Token][Dimension]` | Head별 주소를 계산하고 Warp 단위로 작업 분배 |
+
+NVIDIA GPU는 Block을 SM에 배정하며 Block 내부 스레드를 32개씩 Warp로 구성한다. HND 경로는 `threadIdx.x & 31`로 Warp 내부 lane을, `threadIdx.x >> 5`로 Warp ID를 구해 Head별 복사를 분배한다. 같은 Warp에 동일한 복사 명령을 수행하는 작업을 배정하여 서로 다른 데이터에 병렬 접근하도록 구현한다.
+
+FP16에서 `VEC_SIZE = 8`이므로 정렬 조건을 만족하는 구간은 8개 원소(16 bytes)씩 벡터화하여 복사할 수 있다. 이는 여러 Thread에 작업을 분배하는 병렬화와 구별된다. 실제 런치의 Thread 수, 활성 Layout, 메모리 트랜잭션 및 GPU 자원 활용률은 별도로 측정하지 않았다.
+
+## 10. Long Context 성능 실험
+
+### 10.1 측정 방법
+
+동시 요청 수를 1로 고정하고 입력 길이만 증가시켰다. [ENVIRONMENT.md](ENVIRONMENT.md)의 32,768 최대 길이 서버 설정을 사용한다. 최대 컨텍스트 예산에서 출력 128 tokens를 뺀 값을 목표 입력 길이로 설정했다. 조건별 요청 16개, seed 42, EOS 무시. 최대 모델 길이 32,768, iteration당 토큰 예산 2,048로 설정했다.
+
+```bash
+for L in 2048 4096 8192 16384 32768; do
+    vllm bench serve --backend vllm \
+        --model Qwen/Qwen2.5-1.5B-Instruct \
+        --dataset-name random --random-input-len "$((L - 128))" \
+        --random-output-len 128 --random-range-ratio 0 \
+        --num-prompts 16 --request-rate inf --max-concurrency 1 \
+        --ignore-eos --seed 42 --metric-percentiles 50,95,99 \
+        --save-result --result-dir data \
+        --result-filename "vllm_context_${L}.json"
+done
+```
+
+### 10.2 측정 결과
+
+5개 조건에서 각각 16/16 요청 성공, 총 80/80 요청 성공. 각 조건의 총 출력은 2,048 tokens.
+
+| Context 예산 | 총 실제 입력 | 시간(s) | Output tok/s | 평균 TTFT(ms) | P95 TTFT(ms) | 평균 TPOT(ms) | P95 TPOT(ms) |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2,048 | 30,671 | 23.34 | 87.74 | 149.84 | 157.07 | 10.31 | 10.90 |
+| 4,096 | 63,324 | 25.77 | 79.48 | 319.42 | 333.52 | 10.16 | 10.50 |
+| 8,192 | 128,942 | 31.73 | 64.54 | 710.24 | 719.89 | 10.02 | 10.35 |
+| 16,384 | 260,096 | 48.12 | 42.56 | 1,723.06 | 1,746.57 | 10.11 | 10.22 |
+| 32,768 | 522,240 | 97.16 | 21.08 | 4,668.14 | 4,739.97 | 11.06 | 11.18 |
+
+![컨텍스트 예산별 평균 및 P95 TTFT](figures/context_ttft.png)
+
+![컨텍스트 예산별 평균 및 P95 TPOT](figures/context_tpot.png)
+
+![컨텍스트 예산별 출력 처리량](figures/context_throughput.png)
+
+### 10.3 분석
+
+Context 예산 2K→32K에서 평균 TTFT는 149.84→4,668.14 ms(31.15배), 평균 TPOT는 10.31→11.06 ms(약 7.3% 증가)로 변화했다. 출력 처리량은 87.74→21.08 tok/s(약 76.0% 감소)였다.
+
+표준 Full Attention에서 Prefill의 Attention 연산량은 입력 길이 N에 대해 O(N²), KV Cache 저장량은 O(N)이다. Decode에서는 이전 토큰의 K, V를 재계산하지 않지만, 현재 Query가 기존 K, V를 참조하는 비용은 문맥 길이와 함께 증가한다. 따라서 KV Cache가 Decode의 문맥 길이 의존성을 제거하는 것은 아니다.
+
+이번 측정에서는 입력 길이 증가의 영향이 주로 TTFT에 나타났다. 32K의 목표 입력 32,640 tokens는 2,048 token budget보다 크므로, 단일 요청이라도 Prefill이 여러 iteration에 나뉘는 구성이다. TPOT 변화가 상대적으로 작았던 정확한 이유는 GPU 프로파일링을 하지 않았으므로 특정 연산이나 메모리 대역폭에 귀속할 수 없다. TTFT에는 순수 Prefill 연산 외의 스케줄링 및 클라이언트 응답 수신 비용도 포함된다.
+
+## 11. Long Context 메모리 실험
+
+### 11.1 측정 방법
+
+위 성능 실험과 동일한 조건으로 별도 실행하면서 `/metrics` 및 `nvidia-smi`를 수집했다. 각 측정 반복에서 0.2초 대기하도록 구성했으며 명령 실행 시간 때문에 실제 샘플 간격은 더 길 수 있다.
+
+```bash
+curl -fsS http://127.0.0.1:8000/metrics
+nvidia-smi -i 0 --query-gpu=memory.used --format=csv,noheader,nounits
+```
+
+KV Cache 사용률은 `vllm:kv_cache_usage_perc`에서 읽는다. 사용 블록 수는 `round(사용률 × (9606 - 1))`로 역산하고, 사용 용량은 블록 수에 448 KiB를 곱해 계산한다. 예약된 Null Block 하나는 사용 가능한 블록에서 제외한다.
+
+### 11.2 KV Cache와 VRAM 측정 결과
+
+| Context 예산 | 샘플 수 | 최대 KV 사용률 | 역산 Block | 이론 Block | 역산 KV(MiB) | VRAM 최소(MiB) | VRAM 최대(MiB) | 변동(MiB) |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2,048 | 135 | 1.333% | 128 | 128 | 56 | 10,827 | 10,865 | 38 |
+| 4,096 | 136 | 2.665% | 256 | 256 | 112 | 10,825 | 10,827 | 2 |
+| 8,192 | 166 | 5.331% | 512 | 512 | 224 | 10,825 | 10,825 | 0 |
+| 16,384 | 234 | 10.661% | 1,024 | 1,024 | 448 | 10,820 | 10,857 | 37 |
+| 32,768 | 437 | 21.322% | 2,048 | 2,048 | 896 | 10,817 | 10,823 | 6 |
+
+모든 조건의 최대 Running은 1, 최대 Waiting은 0이었다.
+
+![컨텍스트 예산별 최대 KV Pool 사용률](figures/context_kv_usage.png)
+
+![사용 중인 KV Cache와 전체 GPU VRAM 비교](figures/context_vram_vs_kv.png)
+
+동일한 MiB 축을 사용했다. 전체 GPU VRAM은 샘플의 최대값이며, KV 사용량은 해당 조건의 사용률 기반 역산값이다. 두 값은 별도로 합산할 수 있는 메모리 항목이 아니다.
+
+### 11.3 모니터링 동시 실행 시 성능
+
+| Context | 시간(s) | Output tok/s | 평균 TTFT(ms) | P95 TTFT(ms) | 평균 TPOT(ms) | P95 TPOT(ms) |
+|---:|---:|---:|---:|---:|---:|---:|
+| 2K | 22.95 | 89.25 | 147.45 | 151.77 | 10.13 | 10.37 |
+| 4K | 26.46 | 77.41 | 321.37 | 329.41 | 10.49 | 10.73 |
+| 8K | 33.61 | 60.93 | 713.13 | 724.37 | 10.93 | 11.64 |
+| 16K | 49.75 | 41.16 | 1,741.48 | 1,772.58 | 10.77 | 11.52 |
+| 32K | 98.87 | 20.71 | 4,750.71 | 4,823.76 | 11.25 | 11.37 |
+
+모든 조건에서 16/16 요청 성공. 두 번의 독립 실행에서 TTFT 증가와 출력 처리량 감소 경향이 반복되었다. 모니터링으로 인한 오버헤드만을 분리한 실험은 아니다.
+
+### 11.4 분석
+
+역산된 최대 사용 블록 수는 모든 조건에서 이론 상한과 일치했다. Context 예산 2K→32K에서 KV Pool 내부 사용량은 56→896 MiB(16배) 증가했지만 GPU 전체 점유량의 관측 범위는 10,817~10,865 MiB로, 차이는 48 MiB였다.
+
+이는 서버 시작 시 KV Pool을 사전 할당하고 요청마다 그 내부의 블록만 재배정하는 코드 구조와 일치한다. 개별 요청이 종료될 때 반환되는 것은 KV Pool 내부의 사용 권한이며, Pool 자체가 GPU 메모리에서 매번 해제되는 것은 아니다.
+
+`nvidia-smi`는 vLLM 프로세스만이 아니라 GPU 전체 메모리 점유량을 측정한다. KV 블록 수 또한 직접 계수한 값이 아니라 샘플링된 사용률에서 역산한 값이므로 측정 범위를 구분해야 한다.
+
+## 12. Needle-in-a-Haystack 정보 회상 실험
+
+### 12.1 구현 및 측정 방법
+
+합성 배경 문서에 하나의 정답 근거를 삽입하고 문서 마지막에 질문을 배치했다. 근거는 `The access code for Project Orion is 583729.`와 같은 형식이며 숫자 코드는 반복 번호마다 변경한다. 배경 문서 및 정답 코드는 동일 trial에서 길이와 위치 조건 간에 재사용한다.
+
+| 조건 | 설정 |
+|---|---|
+| Context 예산 | 2K, 4K, 8K, 16K, 32K |
+| 실제 입력 토큰 | 각각 1,920 / 3,968 / 8,064 / 16,256 / 32,640 |
+| 근거 위치 | 배경 토큰 기준 10%, 50%, 90% |
+| 반복 | 조건별 5회, 총 75회 |
+| 출력 한도 | 128 tokens (EOS 허용) |
+| Temperature / Seed | 0 / 42 |
+| 동시 요청 | 1 |
+| 채점 | 출력 양끝 공백 제거 후 정답 문자열과 Exact Match |
+
+실제 로컬 실행 코드: `~/llm-workspace/scripts/needle_test.py` (원본 스크립트는 이 압축본에 미포함)
+
+```python
+filler_length = length - MAX_OUTPUT - len(prefix_ids) - len(suffix_ids) - len(needle_ids)
+start = int(filler_length * position)
+filler = filler_ids[:filler_length]
+prompt = prefix_ids + filler[:start] + needle_ids + filler[start:] + suffix_ids
+assert len(prompt) == length - MAX_OUTPUT
+```
+
+모델의 Chat Template을 적용한 입력을 Token ID 배열로 구성하고 `/v1/completions`의 Streaming API에 전달한다. 응답의 `usage.prompt_tokens`와 입력 배열 길이의 일치 여부를 검사한다. 첫 번째 비어 있지 않은 출력 수신 시점을 TTFT로 기록한다.
+
+```python
+correct = int(result["response"] == answer)
+```
+
+### 12.2 측정 결과
+
+| Context | 실제 입력 | 10% 정답 | 50% 정답 | 90% 정답 | 전체 정답률 |
+|---:|---:|---:|---:|---:|---:|
+| 2K | 1,920 | 5/5 | 5/5 | 5/5 | 100% |
+| 4K | 3,968 | 5/5 | 5/5 | 5/5 | 100% |
+| 8K | 8,064 | 5/5 | 5/5 | 5/5 | 100% |
+| 16K | 16,256 | 5/5 | 5/5 | 5/5 | 100% |
+| 32K | 32,640 | 5/5 | 5/5 | 5/5 | 100% |
+| 전체 | — | 25/25 | 25/25 | 25/25 | 75/75 (100%) |
+
+![컨텍스트 예산 및 정답 위치별 Exact Match](figures/needle_accuracy.png)
+
+| Context | 10% TTFT(ms) | 50% TTFT(ms) | 90% TTFT(ms) | 전체 평균(ms) |
+|---:|---:|---:|---:|---:|
+| 2K | 184.34 | 156.13 | 154.36 | 164.94 |
+| 4K | 371.48 | 369.32 | 363.07 | 367.96 |
+| 8K | 902.18 | 910.13 | 903.03 | 905.11 |
+| 16K | 2,503.88 | 2,515.85 | 2,508.85 | 2,509.53 |
+| 32K | 7,721.94 | 7,663.34 | 7,614.16 | 7,666.48 |
+
+![정답 삽입 위치별 평균 TTFT](figures/needle_ttft.png)
+
+![Random Token Benchmark와 Needle Test의 평균 TTFT](figures/context_workload_ttft.png)
+
+### 12.3 분석
+
+32K까지 모든 위치에서 정답을 반환했다. 본 실험에서는 길이 증가에 따른 회상 정확도 저하나 중간 위치에서의 정확도 저하(Lost in the Middle)가 관측되지 않았다.
+
+다만 정답과 유사한 혼동 정보가 없고, 단일 문장에서 6자리 숫자를 추출하는 문제이며 반복도 조건당 5회에 불과하다. 이 결과는 해당 합성 데이터에서의 단일 정보 회상 능력을 보여주며, 일반적인 장문 이해·추론 능력이나 위치 편향이 없음을 입증하지 않는다.
+
+평균 TTFT는 2K에서 약 0.165초, 32K에서 약 7.666초로 증가했다. 각 길이에서의 위치별 차이보다 길이 간 차이가 크게 나타났다. 32K의 Needle Test TTFT는 Random Token Benchmark의 4.668초보다 약 64.2% 높다. 입력 토큰 배열 및 클라이언트 측정 구현이 다르고 별도 실행이므로 그 차이의 원인을 특정 연산에 귀속할 수 없다. 첫 요청의 초기 실행 비용도 별도로 분리하지 않았다.
+
+## 13. 기술적 결론 및 측정 한계
 
 - GPU Kernel 누적 시간, GPU Projection, 온라인 TTFT·TPOT, 서비스 E2E는 서로 다른 계층의 시간 지표다.
 - vLLM 단일 요청의 반복 기준선에서 TTFT 16.390ms, TPOT 11.006ms/token, 전체 출력 처리량 90.499 tokens/s를 확보하였다.
@@ -345,6 +734,17 @@ TPOT = (1,277.3722 − 135.7274) / (38 − 1) = 30.855265 ms/token.
 - 내부 계측 실행의 E2E가 기준선보다 짧았으나 계측 패치의 가속 효과로 해석하지 않는다. 전력 제한·클럭·백그라운드 부하·표본 수가 통제된 전후 비교가 아니다.
 - 온라인 서빙 두 기준선은 워크로드 및 실행 환경이 서로 다르며, 동시 요청 1개로 고정하였다. 관측된 요청 처리량은 최대 서버 용량이나 배칭 효과를 나타내지 않는다.
 - GPU 사용량은 전체 장치의 샘플링 기반 최대이며 모델 전용 메모리 또는 실제 연속 시간 최대가 아니다. 실제 샘플링 간격은 설정값보다 길었다.
+
+### 동시 요청, KV Cache 및 장문 처리
+
+| 관측 결과 | 코드 및 이론에 따른 판단 |
+|---|---|
+| 동시 요청 1→32에서 출력 처리량 10.81배 증가 | 여러 요청의 토큰을 함께 처리하는 batching 구조와 일치하며, 개별 응답 지연과의 trade-off가 존재한다. |
+| 동시 요청 증가 시 Waiting 발생 | KV Pool 사용률이 낮은 상태에서도 대기가 관측되었다. 토큰 예산 등 스케줄링 제약이 가능한 원인이지만 인과는 확정되지 않았다. |
+| Context 증가에 따라 KV 사용 블록이 선형 증가 | 토큰당 KV 크기가 고정되어 있고, 요청별 진행 토큰 수에 따라 블록을 할당하는 구조와 일치한다. |
+| KV 사용량 16배 증가에도 VRAM 변동 폭 48 MiB | 사전 확보된 KV Pool 내부에서 블록을 재사용하는 구조와 일치한다. |
+| Context 2K→32K에서 TTFT 31.15배, TPOT 약 7.3% 증가 | 장문 비용이 이번 워크로드에서는 첫 토큰 지연에 집중되었다. Full Attention의 Prefill 비용 증가 및 KV 재사용 특성과 일치한다. |
+| Needle Test 75/75 성공 | 최대 32K 예산에서 단일 명시 정보 회상을 검증했다. 일반 장문 추론이나 모델 간 품질 우위를 검증한 결과는 아니다. |
 
 ## 측정 원본
 
@@ -357,3 +757,23 @@ TPOT = (1,277.3722 − 135.7274) / (38 − 1) = 30.855265 ms/token.
 | [ibm_generation_summary.json](data/ibm_generation_summary.json) | 내부 생성 통계 집계 |
 
 5토큰 예비 반복 측정 및 서버 초기화 설정은 제공된 터미널 출력에 근거한다. 오프라인 결과는 기존 저장소의 `RESULTS.md`에 기록된 `vllm_inference.nsys-rep`, `cuda_test.nsys-rep`, `cuda_test_new.nsys-rep`, `vllm_inference_new.nsys-rep`, `inference_only.nsys-rep`, `prefill_decode.nsys-rep`의 `nsys stats` 요약에 근거한다. 해당 `.nsys-rep` 파일은 이 결과 묶음에 포함되지 않는다.
+
+### 동시 요청 및 Long Context의 추가 측정 자료
+
+아래는 실제 실행 명령에서 사용한 `~/llm-workspace/` 기준 경로다. 이 압축본에는 해당 원본이 없으므로 존재하지 않는 로컬 링크를 만들지 않는다. 수치는 제공된 실행 로그 및 집계 출력의 정밀도를 유지하였다.
+
+| 로컬 경로 | 내용 |
+|---|---|
+| `data/vllm_concurrency_{1,2,4,8,16,32}.json` | 동시 요청별 성능 결과 |
+| `data/vllm_concurrency_*_metrics.csv` | 동시 요청별 Running/Waiting 및 KV 사용률 |
+| `data/vllm_concurrency_*_metrics_run.json` | 동시 요청 모니터링 실행 결과 |
+| `data/vllm_context_{2048,4096,8192,16384,32768}.json` | 입력 길이별 성능 결과 |
+| `data/vllm_context_*_metrics.csv` | KV 사용률, VRAM 및 요청 상태 |
+| `data/vllm_context_*_metrics_run.json` | 입력 길이별 모니터링 실행 결과 |
+| `data/vllm_context_server_metrics.txt` | 서버 KV Cache 설정 |
+| `scripts/needle_test.py` | 로컬 정보 회상 실험 코드 |
+| `data/needle_results.csv` | 정보 회상 요청별 결과 |
+
+동시 요청 성능과 장문 성능은 벤치마크 출력, 동시 요청 상태 및 KV 사용률은 기록된 집계값, 장문 메모리는 샘플 집계 출력, Needle은 75개 응답 및 위치별 집계 로그에 근거한다. 블록 용량은 모델 구조를 바탕으로 계산하였으며 블록 수는 사용률 기반 역산값이다. 해당 원본 CSV·JSON을 전수 재집계하거나 GPU 실험을 재실행한 것은 아니다.
+
+추가 그래프는 [scripts/plot_batching_context.py](scripts/plot_batching_context.py)의 기록된 수치로 재생성할 수 있다. NumPy와 Matplotlib을 사용하는 시각화 스크립트로, 모델 추론이나 원본 데이터 재집계를 수행하지 않는다. Slot Mapping 그림은 실제 GPU 주소 캡처가 아닌 계산 예제에 따른 구조도이며 [Graphviz 원본](figures/kv_slot_mapping.dot)을 함께 보존한다.

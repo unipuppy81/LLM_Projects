@@ -179,3 +179,45 @@ for ($i = 1; $i -le 2; $i++) {
 ```
 
 단위 테스트 7개 통과. 계측은 CPU Streamer 수신 시각 기준이며 출력 EOS를 포함한다. 검증 분류 모델, 검색 및 토크나이징은 계측 범위 밖이다. 실험 로그상 GPU 전력 제한은 vLLM 초기 350W, 이후 200W로 다르게 관측되었다. 측정 전체 기간의 전력·클럭·백그라운드 부하는 고정되었다고 확인할 수 없다.
+
+## 동시 요청 및 Long Context 서빙 설정
+
+기존 RTX 3080 Ti / WSL2 / vLLM 0.10.2 V1 환경에서 동일 FP16 Qwen2.5-1.5B-Instruct 모델을 사용하였다. 아래 구성은 기존 단일 요청 서빙 기준선 및 오프라인 프로파일링과 구분한다.
+
+| 항목 | 동시 요청 실험 | Long Context / Needle |
+|---|---|---|
+| 최대 모델 길이 | 2,048 | 32,768 |
+| Max Num Batched Tokens | 2,048 (서버 로그) | 2,048 (명시 설정) |
+| 클라이언트 동시 요청 상한 | 1, 2, 4, 8, 16, 32 | 1 |
+| 목표 입력 토큰 | 1,024 | 1,920 / 3,968 / 8,064 / 16,256 / 32,640 |
+| Random Benchmark 출력 토큰 / EOS | 128 / 무시 | 128 / 무시 |
+| Random Benchmark 요청 수 | 조건별 128 | 조건별 16 |
+| Dataset / Seed / Range Ratio | random / 42 / 0 | random / 42 / 0 |
+| Request Rate | inf | inf |
+| Needle 설정 | 해당 없음 | 10%, 50%, 90% 위치, 각 5회, temperature 0, 출력 한도 128, EOS 허용 |
+| GPU Memory Utilization | 0.7 | 0.7 |
+| Chunked Prefill / Prefix Cache | 활성 / 비활성 | 활성 / 비활성 |
+| 실행 모드 | Eager | Eager |
+| KV Cache Block Size / Block Count | 16 / 9,606 | 16 / 9,606 |
+| Query Heads / KV Heads / Head Dimension | 12 / 2 / 128 | 동일 |
+| Layer 수 / KV dtype | 28 / FP16 | 동일 |
+
+토큰당 KV Cache는 28 KiB, Block당 448 KiB이다. 전체 9,606개 Block의 데이터 공간은 약 4.10 GiB이며, Null Block 하나를 제외한 사용 가능 Block 수는 9,605개다. `gpu-memory-utilization=0.7`은 vLLM 인스턴스의 메모리 예산이며 GPU 전체 점유율 제한이 아니다.
+
+### 재현 서버 명령
+
+WSL `~/llm-workspace`의 기존 가상환경에서 실행한다. 동시 요청 조건에서는 `L=2048`, Long Context 및 Needle에서는 `L=32768`을 사용한다. 기존 `scripts/serve_vllm.sh`에는 `--max-num-seqs 1`, `--max-num-batched-tokens 8192`가 명시되어 있으므로 아래 실험과 동일한 서버 설정이 아니다. 해당 기존 스크립트는 변경하지 않았다.
+
+```bash
+cd ~/llm-workspace
+source .venv/bin/activate
+L=32768  # 동시 요청 실험에서는 2048
+VLLM_USE_V1=1 vllm serve Qwen/Qwen2.5-1.5B-Instruct \
+  --host 127.0.0.1 --port 8000 --dtype float16 \
+  --max-model-len "$L" --max-num-batched-tokens 2048 \
+  --gpu-memory-utilization 0.7 --no-enable-prefix-caching --enforce-eager
+```
+
+### 측정 범위
+
+`vllm bench serve`의 HTTP/SSE 지연 및 전체 실행 시간 통계를 사용하였다. 실제 입력 토큰 수는 벤치마크에서 보고된 값을 기록한다. 모니터링은 `/metrics` 및 `nvidia-smi -i 0 --query-gpu=memory.used --format=csv,noheader,nounits`를 사용하였고, 0.2초 대기 및 명령 실행 비용이 포함된다. 순간 최대값은 놓칠 수 있다. Needle Test는 Token ID 배열을 직접 전송하고 서버 `usage.prompt_tokens`와 비교하며 첫 비어 있지 않은 SSE 텍스트 수신을 TTFT로 정의한다. 기존 30회 기준선의 Token ID 수신 시각 계측과 완전히 동일하지 않다.

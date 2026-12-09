@@ -1,0 +1,380 @@
+diff --git a/IBMTechSupport/scripts/agent/agent_tool_calling.py b/IBMTechSupport/scripts/agent/agent_tool_calling.py
+--- a/IBMTechSupport/scripts/agent/agent_tool_calling.py
++++ b/IBMTechSupport/scripts/agent/agent_tool_calling.py
+@@ -25,6 +25,11 @@
+ from pathlib import Path
+ from itertools import combinations
+ 
++if __package__:
++    from .generation_timing import GenerationTiming, new_trace_id
++else:
++    from generation_timing import GenerationTiming, new_trace_id
++
+ ABSTAIN = "INSUFFICIENT_INFORMATION"
+ NLI_THRESHOLD = 0.0003734179772436619
+ APP_THRESHOLD = 0.29709747433662415
+@@ -347,6 +352,10 @@
+     def plan(self, data):
+         from transformers import LogitsProcessor, LogitsProcessorList
+ 
++        # 계측용 내부 식별자를 모델 입력에 포함하지 않는다.
++        timing_metadata = data.get("_generation_timing")
++        if timing_metadata is not None:
++            data = {key: value for key, value in data.items() if key != "_generation_timing"}
+         fields = []
+         eos_id = self.tokenizer.eos_token_id
+         if eos_id is None:
+@@ -386,12 +395,22 @@
+                 kwargs["logits_processor"] = LogitsProcessorList([FiniteChoiceConstraint()])
+             if count + limit > self.model.config.max_position_embeddings:
+                 raise ValueError("Controller context limit exceeded")
++            # 활성화된 경우에만 생성 토큰의 CPU 수신 시각을 기록한다.
++            timing = GenerationTiming.create(field, count, timing_metadata)
++            if timing is not None:
++                kwargs["streamer"] = timing
+             with torch.inference_mode():
++                if timing is not None:
++                    timing.start()
+                 output = self.model.generate(
+                     **inputs, max_new_tokens=limit, do_sample=False, num_beams=1,
+                     pad_token_id=self.tokenizer.pad_token_id, eos_token_id=eos_id, **kwargs,
+                 )
++                if timing is not None:
++                    timing.stop()
+             tokens = output[0, count:].tolist()
++            if timing is not None:
++                timing.save(tokens, eos_id)
+             stopped = bool(tokens) and tokens[-1] == eos_id
+             content = tokens[:-1] if stopped else tokens
+             raw = self.tokenizer.decode(content, skip_special_tokens=True).strip()
+@@ -549,6 +568,7 @@
+         """Optional observer receives only public, non-answer progress metadata."""
+         question = text_arg(question, "question", 6000)
+         started = time.monotonic()
++        timing_trace_id = new_trace_id()
+         history, trace, evidence, found, seen = [], [], {}, {}, set()
+         stats = Counter()
+         final_answer, final_ids, reason = ABSTAIN, [], "step_limit"
+@@ -579,12 +599,17 @@
+                     state = optimized_action_state(found, evidence, state["remaining_tool_calls"],
+                                                    seen, self.limits.max_evidence_chars)
+                 event["state"] = state
+-                response = invoke("plan", {
++                plan_data = {
+                     "original_question": question,
+                     "tools": [tool for tool in TOOLS if tool["name"] in state["allowed_actions"]],
+                     "state": state, "history": history,
+                     "remaining_tool_calls": state["remaining_tool_calls"],
+-                })
++                }
++                if timing_trace_id is not None:
++                    plan_data["_generation_timing"] = {
++                        "trace_id": timing_trace_id, "controller_step": step,
++                    }
++                response = invoke("plan", plan_data)
+                 stats["controller_calls"] += 1
+                 event["controller"] = response
+                 try:
+diff --git a/IBMTechSupport/scripts/agent/generation_timing.py b/IBMTechSupport/scripts/agent/generation_timing.py
+new file mode 100644
+index 0000000..7a2b998
+--- /dev/null
++++ b/IBMTechSupport/scripts/agent/generation_timing.py
+@@ -0,0 +1,121 @@
++"""Controller 생성 호출의 토큰 단위 시간 계측. 환경 변수로 활성화한다."""
++from __future__ import annotations
++
++import json
++import os
++import sys
++import time
++from pathlib import Path
++from uuid import uuid4
++
++
++ENV = "IBM_GENERATION_TIMING_FILE"
++
++
++def new_trace_id():
++    """계측이 활성화된 경우에만 요청별 내부 식별자를 생성한다."""
++    return uuid4().hex if os.getenv(ENV) else None
++
++
++class GenerationTiming:
++    """텍스트 디코딩 없이 Streamer 콜백의 토큰 수신 시각을 기록한다."""
++
++    def __init__(self, field, input_tokens, metadata, path):
++        self.field = field
++        self.input_tokens = int(input_tokens)
++        self.metadata = metadata or {}
++        self.path = Path(path)
++        self.prompt_seen = False
++        self.ended = False
++        self.start_ns = None
++        self.stop_ns = None
++        self.tokens = []
++        self.arrivals_ns = []
++        self.issues = []
++        self.multi_token_frames = 0
++
++    @classmethod
++    def create(cls, field, input_tokens, metadata):
++        """환경 변수가 없으면 기존 생성 경로를 유지한다."""
++        path = os.getenv(ENV)
++        return cls(field, input_tokens, metadata, path) if path else None
++
++    def start(self):
++        self.start_ns = time.perf_counter_ns()
++
++    def put(self, value):
++        now = time.perf_counter_ns()
++        # Transformers의 첫 콜백은 생성 토큰이 아니라 입력 프롬프트다.
++        if not self.prompt_seen:
++            self.prompt_seen = True
++            if tuple(value.shape) != (1, self.input_tokens):
++                self.issues.append("unexpected_prompt_shape")
++            return
++        # 현재 실험은 배치 크기 1, greedy decoding을 전제로 한다.
++        if value.ndim not in (1, 2) or value.shape[0] != 1:
++            self.issues.append("unexpected_token_shape")
++            return
++        ids = value.reshape(-1).tolist()
++        if len(ids) != 1:
++            self.multi_token_frames += 1
++        self.tokens.extend(ids)
++        self.arrivals_ns.extend([now] * len(ids))
++
++    def end(self):
++        self.ended = True
++
++    def stop(self):
++        self.stop_ns = time.perf_counter_ns()
++
++    def record(self, actual_tokens, eos_id):
++        """반환된 토큰 ID와 대조하고 유효한 계측값만 계산한다."""
++        issues = list(self.issues)
++        if not self.prompt_seen or not self.ended:
++            issues.append("incomplete_stream")
++        if self.tokens != list(actual_tokens):
++            issues.append("token_ids_mismatch")
++        if self.multi_token_frames:
++            issues.append("multi_token_frame")
++        if not self.arrivals_ns:
++            issues.append("no_output_tokens")
++        if self.start_ns is None or self.stop_ns is None:
++            issues.append("missing_clock")
++        times = []
++        if self.start_ns is not None:
++            times = [(t - self.start_ns) / 1e6 for t in self.arrivals_ns]
++        if times and (times[0] < 0 or any(b < a for a, b in zip(times, times[1:]))):
++            issues.append("invalid_clock_order")
++        total = (self.stop_ns - self.start_ns) / 1e6 if self.start_ns is not None and self.stop_ns is not None else None
++        if total is not None and (total < 0 or (times and times[-1] > total)):
++            issues.append("invalid_duration")
++        n = len(actual_tokens)
++        valid = not issues
++        tpot = (times[-1] - times[0]) / (n - 1) if valid and n > 1 else None
++        if tpot is not None and tpot <= 0:
++            issues.append("nonpositive_tpot")
++            valid = False
++            tpot = None
++        return {
++            "trace_id": self.metadata.get("trace_id"),
++            "controller_step": self.metadata.get("controller_step"),
++            "field": self.field, "worker_pid": os.getpid(),
++            "input_tokens": self.input_tokens, "output_tokens": n,
++            "eos_generated": bool(n and actual_tokens[-1] == eos_id),
++            "token_ids_match": self.tokens == list(actual_tokens),
++            "token_arrival_ms": times, "multi_token_frames": self.multi_token_frames,
++            "valid": valid, "issues": issues,
++            "ttft_ms": times[0] if valid else None,
++            "tpot_ms_per_token": tpot,
++            "generation_tokens_per_s": 1000 / tpot if tpot else None,
++            "generate_ms": total,
++        }
++
++    def save(self, actual_tokens, eos_id):
++        """생성 완료 후 JSONL로 저장하고 공개 SSE 응답은 변경하지 않는다."""
++        row = self.record(actual_tokens, eos_id)
++        try:
++            self.path.parent.mkdir(parents=True, exist_ok=True)
++            with self.path.open("a", encoding="utf-8") as file:
++                file.write(json.dumps(row, ensure_ascii=False, allow_nan=False) + "\n")
++        except OSError as exc:
++            print(f"생성 시간 로그 저장 실패: {exc}", file=sys.stderr, flush=True)
+diff --git a/IBMTechSupport/tests/test_generation_timing.py b/IBMTechSupport/tests/test_generation_timing.py
+new file mode 100644
+index 0000000..eb86f93
+--- /dev/null
++++ b/IBMTechSupport/tests/test_generation_timing.py
+@@ -0,0 +1,84 @@
++"""GPU 없이 Streamer 계측의 시간 계산과 유효성 검사를 검증한다."""
++import json
++import os
++import tempfile
++import unittest
++from pathlib import Path
++from unittest.mock import patch
++
++from IBMTechSupport.scripts.agent.generation_timing import GenerationTiming, new_trace_id, ENV
++from LLMInference.InferenceEngine.scripts.summarize_generation_timing import analyze
++
++
++class Tensor:
++    """테스트에 필요한 최소 Tensor 인터페이스를 제공한다."""
++    def __init__(self, values, shape):
++        self.values, self.shape, self.ndim = values, shape, len(shape)
++
++    def reshape(self, _):
++        return self
++
++    def tolist(self):
++        return self.values
++
++
++class TimingTests(unittest.TestCase):
++    def make(self, ids, shape=(1,), actual=None):
++        timer = GenerationTiming("answer", 3, {"trace_id": "a", "controller_step": 1}, "unused.jsonl")
++        clock = iter([0, 1_000_000] + [10_000_000 + i * 20_000_000 for i in range(len(ids))] + [100_000_000])
++        with patch("IBMTechSupport.scripts.agent.generation_timing.time.perf_counter_ns", side_effect=lambda: next(clock)):
++            timer.start()
++            timer.put(Tensor([1, 2, 3], (1, 3)))
++            for token in ids:
++                timer.put(Tensor(token, shape))
++            timer.end()
++            timer.stop()
++        return timer, timer.record(actual if actual is not None else [x for group in ids for x in group], 99)
++
++    def test_timing_and_eos(self):
++        _, row = self.make([[5], [6], [99]])
++        self.assertTrue(row["valid"])
++        self.assertEqual(row["ttft_ms"], 10)
++        self.assertEqual(row["tpot_ms_per_token"], 20)
++        self.assertEqual(row["generation_tokens_per_s"], 50)
++        self.assertEqual(row["output_tokens"], 3)
++        self.assertTrue(row["eos_generated"])
++
++    def test_single_token(self):
++        _, row = self.make([[99]])
++        self.assertTrue(row["valid"])
++        self.assertIsNone(row["tpot_ms_per_token"])
++
++    def test_mismatch(self):
++        _, row = self.make([[5], [99]], actual=[6, 99])
++        self.assertFalse(row["valid"])
++        self.assertIsNone(row["ttft_ms"])
++
++    def test_multi_token_frame(self):
++        _, row = self.make([[5, 99]], shape=(1, 2))
++        self.assertFalse(row["valid"])
++        self.assertEqual(row["multi_token_frames"], 1)
++
++    def test_disabled(self):
++        with patch.dict(os.environ, {ENV: ""}):
++            self.assertIsNone(new_trace_id())
++            self.assertIsNone(GenerationTiming.create("action", 3, {}))
++
++    def test_jsonl(self):
++        timer, row = self.make([[5], [99]])
++        with tempfile.TemporaryDirectory() as directory:
++            timer.path = Path(directory) / "log.jsonl"
++            timer.save([5, 99], 99)
++            self.assertEqual(json.loads(timer.path.read_text(encoding="utf-8")), row)
++
++    def test_summary_excludes_warmup(self):
++        _, row = self.make([[5], [99]])
++        _, single = self.make([[99]])
++        report = analyze([row, {**row, "trace_id": "b"}, {**single, "trace_id": "b"}], 1)
++        self.assertEqual(report["analyzed_requests"], 1)
++        self.assertEqual(report["overall"]["calls"], 2)
++        self.assertEqual(report["overall"]["tpot_ms_per_token"]["n"], 1)
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/LLMInference/InferenceEngine/scripts/summarize_generation_timing.py b/LLMInference/InferenceEngine/scripts/summarize_generation_timing.py
+new file mode 100644
+index 0000000..562d5da
+--- /dev/null
++++ b/LLMInference/InferenceEngine/scripts/summarize_generation_timing.py
+@@ -0,0 +1,80 @@
++"""Controller 생성 계측 JSONL을 요청 및 생성 필드별로 집계한다."""
++from __future__ import annotations
++
++import argparse
++import json
++import math
++import statistics
++from collections import defaultdict
++from pathlib import Path
++
++
++def distribution(values):
++    """선형 보간 백분위수와 산술평균을 계산한다."""
++    values = sorted(v for v in values if v is not None)
++    if not values:
++        return {"n": 0, "mean": None, "p50": None, "p95": None}
++    def quantile(p):
++        pos = (len(values) - 1) * p
++        lo, hi = math.floor(pos), math.ceil(pos)
++        return values[lo] + (values[hi] - values[lo]) * (pos - lo)
++    return {"n": len(values), "mean": statistics.mean(values),
++            "p50": quantile(.5), "p95": quantile(.95)}
++
++
++def summarize(rows):
++    """유효한 호출만 지연 통계에 반영한다. 단일 출력 토큰의 TPOT는 제외한다."""
++    valid = [r for r in rows if r["valid"]]
++    return {"calls": len(rows), "valid_calls": len(valid),
++            "invalid_calls": len(rows) - len(valid),
++            "single_token_calls": sum(r["output_tokens"] == 1 for r in valid),
++            "input_tokens": distribution([r["input_tokens"] for r in valid]),
++            "output_tokens": distribution([r["output_tokens"] for r in valid]),
++            **{key: distribution([r[key] for r in valid]) for key in (
++                "ttft_ms", "tpot_ms_per_token", "generation_tokens_per_s", "generate_ms")}}
++
++
++def analyze(rows, skip_requests=0):
++    """내부 추적 ID 순서대로 워밍업 요청을 제외한다."""
++    groups = defaultdict(list)
++    for row in rows:
++        if not row.get("trace_id") or row.get("controller_step") is None:
++            raise ValueError("요청 식별자가 없는 계측 데이터")
++        groups[row["trace_id"]].append(row)
++    keys = list(groups)
++    if not 0 <= skip_requests < len(keys):
++        raise ValueError("집계할 요청이 없습니다.")
++    kept = {key: groups[key] for key in keys[skip_requests:]}
++    selected = [r for group in kept.values() for r in group]
++    fields = defaultdict(list)
++    for r in selected:
++        fields[r["field"]].append(r)
++    return {"observed_requests": len(keys), "skipped_requests": skip_requests,
++            "analyzed_requests": len(kept), "overall": summarize(selected),
++            "by_field": {k: summarize(v) for k, v in sorted(fields.items())},
++            "by_request": [{"trace_id": key,
++                "controller_steps": len({r["controller_step"] for r in group}),
++                "calls": len(group), "invalid_calls": sum(not r["valid"] for r in group),
++                "sum_generate_ms": sum(r["generate_ms"] for r in group if r["generate_ms"] is not None)}
++                for key, group in kept.items()],
++            "scope": "Controller generate() 호출만 포함. EOS 포함. 검증 모델, 검색, 토크나이징 및 서비스 전체 지연은 별도."}
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--input", required=True, type=Path)
++    parser.add_argument("--skip-requests", type=int, default=0)
++    parser.add_argument("--output", type=Path)
++    args = parser.parse_args()
++    rows = [json.loads(line) for line in args.input.read_text(encoding="utf-8").splitlines() if line.strip()]
++    result = analyze(rows, args.skip_requests)
++    report = json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False)
++    if args.output:
++        args.output.parent.mkdir(parents=True, exist_ok=True)
++        with args.output.open("x", encoding="utf-8") as file:
++            file.write(report + "\n")
++    print(report)
++
++
++if __name__ == "__main__":
++    main()

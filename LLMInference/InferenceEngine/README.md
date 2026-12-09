@@ -4,7 +4,7 @@
 
 vLLM V1의 요청 스케줄링, 모델 실행, 토큰 생성 경로를 소스 수준에서 확인하고 실제 CUDA Kernel 실행 결과와 대조한다. 동일한 모델 및 입력 조건에서 Prefill과 Decode의 연산 특성, 프로파일링 범위에 따른 통계 차이, Nsight Systems 버전별 GPU 활동 수집 여부를 비교하였다.
 
-단일 요청의 온라인 서빙 기준선을 확보하고, IBMTechSupport V1의 Agent·RAG·검증을 포함한 서비스 지연과 내부 모델 생성 시간을 구분하여 측정한다.
+단일 요청의 온라인 서빙 기준선을 확보하고, IBMTechSupport V1의 Agent·RAG·검증을 포함한 서비스 지연과 내부 모델 생성 시간을 구분하여 측정한다. vLLM의 Continuous Batching, PagedAttention 및 Long Context를 대상으로 스케줄링, KV Cache 주소 매핑, 동시 요청 수와 문맥 길이에 따른 성능·메모리 변화 및 단일 정보 회상 정확도를 비교한다.
 
 ## 추론 엔진 구조
 
@@ -50,6 +50,25 @@ vLLM V1은 두 단계를 동일한 모델 실행 경로에서 처리한다. Pref
 | 주요 행렬 연산 커널 | GEMM | GEMV 및 GEMM |
 | 실행 횟수 | 1 | 4 |
 
+## Continuous Batching 및 PagedAttention
+
+vLLM V1의 Scheduler는 iteration마다 RUNNING 요청을 먼저 검토하고 남은 토큰 예산과 KV Cache 공간에 따라 WAITING 요청을 편입한다. Prefill과 Decode는 별도의 고정 배치가 아니라 요청별 계산 진행 토큰 수를 기준으로 스케줄링되며, 긴 입력은 Chunked Prefill로 분할된다.
+
+KV Cache는 시작 시 확보한 GPU Block Pool을 요청별로 재사용한다. Block Table은 요청의 논리 블록 번호를 물리 블록 ID로 매핑하며 Slot Mapping은 이번 iteration의 K/V 저장 위치를 지정한다. Attention에는 Block Table과 유효 길이를 전달한다.
+
+```text
+Scheduler.schedule()
+  ├─ KVCacheManager.allocate_slots()
+  └─ SchedulerOutput (요청별 토큰 수, 블록 ID)
+       └─ GPUModelRunner
+            ├─ BlockTable.compute_slot_mapping()
+            └─ FlashAttentionImpl.forward()
+                 ├─ reshape_and_cache_flash()   : K/V 저장
+                 └─ flash_attn_varlen_func()    : Block Table 기반 Attention
+```
+
+Qwen2.5-1.5B-Instruct의 GQA(12 Query Heads, 2 KV Heads), FP16, 28개 Layer에서 토큰당 KV Cache는 28 KiB이며 16토큰 Block은 448 KiB이다. 실제 GPU Block Pool은 9,606개로 관측되었다.
+
 ## 측정 방법
 
 - VS Code Python Debugger로 `EngineCore.step()`과 하위 모델 실행 경로를 추적하였다. 첫 Scheduler 출력에서 요청 ID `0`에 대해 6개 토큰이 스케줄링되었다.
@@ -58,6 +77,10 @@ vLLM V1은 두 단계를 동일한 모델 실행 경로에서 처리한다. Pref
 - NVTX로 `EngineCore.step()` 내부 모델 실행 위임 구간을 표시하였다. 토큰 수 기준 Prefill/Decode 구분은 단일 요청·6토큰 입력·Speculative Decoding 미사용 조건에 한정된다.
 - 온라인 서빙은 HTTP/SSE 클라이언트에서 각 토큰 또는 상태 이벤트의 수신 시각을 기록하였다. 워밍업 5회 이후 순차 요청 30회를 측정하였다.
 - IBM 내부 생성 경로에는 Streamer 기반 계측을 추가하여 각 `model.generate()` 호출의 첫 토큰 및 후속 토큰 수신 시각을 기록하였다. 워밍업 1회와 본 측정 1회를 분리하였다.
+
+- 동시 요청 실험은 입력 목표 1,024토큰·출력 128토큰, 조건별 128개 요청에서 클라이언트 동시 요청 상한을 1~32로 변경하였다. `/metrics`에서 Running/Waiting과 KV Pool 사용률을 별도 수집하였다.
+- Long Context 실험은 동시 요청 1, 출력 128토큰, 조건별 16개 요청에서 총 문맥 예산을 2,048~32,768토큰으로 변경하였다. 별도 반복에서 전체 GPU VRAM과 KV Pool 사용률을 샘플링하였다.
+- Needle-in-a-Haystack은 5개 문맥 길이와 3개 위치에서 조건별 5회, 총 75회 Exact Match로 평가하였다.
 
 ## 온라인 서비스 구조
 
@@ -94,4 +117,23 @@ vLLM의 전체 출력 처리량은 90.499 tokens/s이다. IBM의 첫 상태 이�
 
 서빙 지표는 서로 다른 입력 길이, 출력 길이, 실행 환경 및 계측 범위에서 측정되었으므로 엔진 간 성능 우열을 의미하지 않는다. IBM 내부 계측은 서비스 요청 1회의 관찰값이며 Streamer CPU 전달 비용을 포함한다.
 
-실험 환경은 [ENVIRONMENT.md](ENVIRONMENT.md), 상세 비교표와 그래프는 [RESULTS.md](RESULTS.md)에 정리하였다. `scripts/`에는 디버깅·CUDA 연산 검증·프로파일링 및 서빙 재현용 코드가 있으며, `data/`에는 측정 원본을 저장한다.
+### 동시 요청 및 Long Context 결과
+
+| 항목 | 비교 조건 | 측정 결과 |
+|---|---|---|
+| 출력 처리량 (tokens/s) | 동시 요청 상한 1 → 32 | 93.74 → 1,013.44 (10.81배) |
+| 평균 TTFT (ms) | 동일 | 80.98 → 612.77 |
+| 평균 TPOT (ms/token) | 동일 | 10.11 → 26.81 |
+| 평균 TTFT (ms) | 문맥 예산 2K → 32K, 동시 요청 1 | 149.84 → 4,668.14 (31.15배) |
+| 평균 TPOT (ms/token) | 동일 | 10.31 → 11.06 |
+| 사용 KV 용량 (MiB, 역산) | 동일, 별도 모니터링 | 56 → 896 |
+| 전체 GPU VRAM (MiB) | 5개 문맥 조건 전체 샘플 | 10,817–10,865 |
+| Needle Exact Match | 2K~32K, 10/50/90% 위치 | 75/75 (100%) |
+
+동시 요청 상한이 증가하면서 전체 처리량은 증가했으나 개별 지연도 증가하였다. Long Context의 비용은 이번 측정에서 주로 TTFT에 나타났으며, KV Pool 내부 사용량은 증가해도 전체 GPU 메모리 점유량은 거의 일정하였다. 이는 사전 할당된 Block Pool 구조와 일치한다. Waiting의 정확한 원인과 GPU 병목은 별도 프로파일링 없이 확정하지 않는다. Needle 결과는 혼동 정보가 없는 합성 문서에서의 단일 정보 회상이며 일반적인 장문 이해 능력을 보장하지 않는다.
+
+![Output throughput by concurrency](figures/concurrency_throughput.png)
+
+![KV allocation and total GPU VRAM](figures/context_vram_vs_kv.png)
+
+실험 환경은 [ENVIRONMENT.md](ENVIRONMENT.md), 상세 비교표와 그래프는 [RESULTS.md](RESULTS.md)에 정리하였다. `scripts/`에는 디버깅·CUDA 연산 검증·프로파일링 및 서빙 재현용 코드가 있으며, `data/`에는 기존 기준선의 측정 원본을 저장한다. 추가 동시 요청·장문 실험의 수치는 제공된 실행 로그와 집계 출력에 근거하며, 해당 실험의 로컬 원본 CSV·JSON은 이 압축본에 포함되어 있지 않다.
