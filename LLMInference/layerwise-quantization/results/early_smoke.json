@@ -1,0 +1,88 @@
+{
+  "model": "early",
+  "smoke": true,
+  "dataset_sha256": "d4809bcc284a91f23b1324c09fc2aaffae23c660536de549878755a9089032a9",
+  "model_source": "/home/user_uni/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "docker_image": {
+    "tag": "python:3.12-slim",
+    "id": "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+    "repo_digests": [
+      "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
+    ]
+  },
+  "loaded_mib": 2354.70068359375,
+  "quality": [
+    {
+      "id": "mmlu:test:1660",
+      "task": "mmlu_pro",
+      "raw_response": "A. Pound",
+      "input_tokens": 111,
+      "output_tokens": 4,
+      "ttft_ms": 23.1244839997089,
+      "tpot_ms": 19.382265666839277,
+      "decode_tok_s": 51.59355553106877,
+      "e2e_ms": 81.75607799785212,
+      "peak_allocated_mib": 2373.86376953125,
+      "prediction": "A",
+      "correct": false,
+      "status": "ok"
+    },
+    {
+      "id": "HumanEval/151",
+      "task": "humaneval",
+      "raw_response": "```python\ndef double_the_difference(lst):\n    return sum([x**2 for x in lst if x > 0 and x % 2 != 0 and isinstance(x, int)])\n```",
+      "input_tokens": 188,
+      "output_tokens": 41,
+      "ttft_ms": 24.924462999479147,
+      "tpot_ms": 18.52530232499703,
+      "decode_tok_s": 53.98022566415312,
+      "e2e_ms": 766.2322380019759,
+      "peak_allocated_mib": 2380.3212890625,
+      "code": "def double_the_difference(lst):\n    return sum([x**2 for x in lst if x > 0 and x % 2 != 0 and isinstance(x, int)])\n",
+      "parse_mode": "full_function",
+      "status": "passed",
+      "correct": true
+    }
+  ],
+  "performance": [
+    {
+      "id": "mmlu:validation:4",
+      "repeat": 0,
+      "raw_response": "B. Divide 30 by 5 to find 6 teams. \n\nExplanation: To find the number of teams needed, you divide the total number of players by the number of players per team. In this case, 30 players divided by 5 players per team equals 6 teams. Therefore, the correct answer is B. Divide 30 by 5 to find 6 teams. The other options are incorrect because they either involve incorrect operations or do not make sense in the context of the problem. For example, multiplying 5 by 5 would give 25, which is not the number of teams needed",
+      "input_tokens": 211,
+      "output_tokens": 128,
+      "ttft_ms": 118.5236499986786,
+      "tpot_ms": 19.529344937020472,
+      "decode_tok_s": 51.20499449545627,
+      "e2e_ms": 2599.073863999365,
+      "peak_allocated_mib": 2383.84814453125
+    }
+  ],
+  "summary": {
+    "mmlu_pro": {
+      "n": 1,
+      "correct": 0,
+      "score_pct": 0,
+      "statuses": {
+        "ok": 1
+      }
+    },
+    "humaneval": {
+      "n": 1,
+      "correct": 1,
+      "score_pct": 100,
+      "statuses": {
+        "passed": 1
+      }
+    },
+    "performance": {
+      "n": 1,
+      "ttft_p50_ms": 118.5236499986786,
+      "ttft_p95_ms": 118.5236499986786,
+      "tpot_p50_ms": 19.529344937020472,
+      "decode_tok_s_p50": 51.20499449545627,
+      "loaded_mib": 2354.70068359375,
+      "peak_allocated_mib": 2383.84814453125
+    }
+  }
+}

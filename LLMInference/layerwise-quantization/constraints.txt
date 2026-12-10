@@ -1,0 +1,4 @@
+torch==2.8.0+cu128
+transformers==4.57.3
+datasets==3.6.0
+gptqmodel==4.2.5

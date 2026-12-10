@@ -1,0 +1,9 @@
+model,task,both_correct,baseline_only,quantized_only,both_wrong
+early,mmlu_pro,10,7,4,49
+early,humaneval,7,3,0,10
+middle,mmlu_pro,14,3,3,50
+middle,humaneval,5,5,0,10
+late,mmlu_pro,16,1,2,51
+late,humaneval,7,3,0,10
+full,mmlu_pro,6,11,1,52
+full,humaneval,4,6,0,10

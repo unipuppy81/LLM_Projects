@@ -1,0 +1,89 @@
+{
+  "model": "early",
+  "smoke": true,
+  "dataset_sha256": "d4809bcc284a91f23b1324c09fc2aaffae23c660536de549878755a9089032a9",
+  "model_source": "/home/user_uni/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "docker_image": {
+    "tag": "python:3.12-slim",
+    "id": "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+    "repo_digests": [
+      "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
+    ]
+  },
+  "loaded_mib": 2354.70068359375,
+  "quality": [
+    {
+      "id": "mmlu:test:1660",
+      "task": "mmlu_pro",
+      "raw_response": "A. Pound",
+      "input_tokens": 111,
+      "output_tokens": 4,
+      "ttft_ms": 32.13598799993633,
+      "tpot_ms": 21.519994999835035,
+      "decode_tok_s": 46.46841228390925,
+      "e2e_ms": 96.98403400034294,
+      "peak_allocated_mib": 2374.640625,
+      "prediction": "A",
+      "correct": false,
+      "status": "ok"
+    },
+    {
+      "id": "HumanEval/151",
+      "task": "humaneval",
+      "raw_response": "```python\ndef double_the_difference(lst):\n    import math\n    total = 0\n    \n    for num in lst:\n        if isinstance(num, int) and num > 0:  # Check if number is an integer greater than zero\n            square = math.pow(num, 2)\n            total += square\n            \n    return total * 2\n```",
+      "input_tokens": 188,
+      "output_tokens": 74,
+      "ttft_ms": 25.833064999460476,
+      "tpot_ms": 22.901925999987775,
+      "decode_tok_s": 43.664449880788794,
+      "e2e_ms": 1698.1196359993191,
+      "peak_allocated_mib": 2380.3212890625,
+      "code": "def double_the_difference(lst):\n    import math\n    total = 0\n\n    for num in lst:\n        if isinstance(num, int) and num > 0:  # Check if number is an integer greater than zero\n            square = math.pow(num, 2)\n            total += square\n\n    return total * 2\n",
+      "parse_mode": "full_function",
+      "status": "failed",
+      "error_type": "AssertionError",
+      "correct": false
+    }
+  ],
+  "performance": [
+    {
+      "id": "mmlu:validation:4",
+      "repeat": 0,
+      "raw_response": "B. Divide 30 by 5 to find 6 teams. This is because you need to distribute the 30 players equally among the teams of 5 players each. The calculation would be \\( \\frac{30}{5} = 6 \\). So, there are 6 teams in total. Therefore, the correct answer is B. Divide 30 by 5 to find 6 teams. The other options either involve incorrect operations or do not make sense in this context. So the correct choice is:\n\nB. Divide 30 by 5 to find 6 teams. \n\nTherefore, the final",
+      "input_tokens": 211,
+      "output_tokens": 128,
+      "ttft_ms": 185.70772600287455,
+      "tpot_ms": 19.84512864564606,
+      "decode_tok_s": 50.39019992543086,
+      "e2e_ms": 2706.362427001295,
+      "peak_allocated_mib": 2383.84814453125
+    }
+  ],
+  "summary": {
+    "mmlu_pro": {
+      "n": 1,
+      "correct": 0,
+      "score_pct": 0,
+      "statuses": {
+        "ok": 1
+      }
+    },
+    "humaneval": {
+      "n": 1,
+      "correct": 0,
+      "score_pct": 0,
+      "statuses": {
+        "failed": 1
+      }
+    },
+    "performance": {
+      "n": 1,
+      "ttft_p50_ms": 185.70772600287455,
+      "ttft_p95_ms": 185.70772600287455,
+      "tpot_p50_ms": 19.84512864564606,
+      "decode_tok_s_p50": 50.39019992543086,
+      "loaded_mib": 2354.70068359375,
+      "peak_allocated_mib": 2383.84814453125
+    }
+  }
+}
