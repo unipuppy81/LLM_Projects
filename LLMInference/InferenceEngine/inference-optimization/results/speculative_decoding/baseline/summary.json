@@ -1,0 +1,47 @@
+[
+  {
+    "draft_max": 0,
+    "category": "code",
+    "n": 5,
+    "median_tok_s": 123.23855518198869,
+    "mean_tok_s": 122.80654693535584,
+    "median_e2e_ms": 2100.590637,
+    "speedup": 1.0,
+    "draft_tokens": 0,
+    "accepted_tokens": 0,
+    "acceptance_rate": null,
+    "text_matches": 5,
+    "token_matches": 5,
+    "token_comparisons": 5
+  },
+  {
+    "draft_max": 0,
+    "category": "explanation",
+    "n": 5,
+    "median_tok_s": 122.62779876395011,
+    "mean_tok_s": 122.58042720192617,
+    "median_e2e_ms": 2105.420167,
+    "speedup": 1.0,
+    "draft_tokens": 0,
+    "accepted_tokens": 0,
+    "acceptance_rate": null,
+    "text_matches": 5,
+    "token_matches": 5,
+    "token_comparisons": 5
+  },
+  {
+    "draft_max": 0,
+    "category": "pattern",
+    "n": 5,
+    "median_tok_s": 122.7046207396692,
+    "mean_tok_s": 122.12429775075051,
+    "median_e2e_ms": 2107.718566,
+    "speedup": 1.0,
+    "draft_tokens": 0,
+    "accepted_tokens": 0,
+    "acceptance_rate": null,
+    "text_matches": 5,
+    "token_matches": 5,
+    "token_comparisons": 5
+  }
+]

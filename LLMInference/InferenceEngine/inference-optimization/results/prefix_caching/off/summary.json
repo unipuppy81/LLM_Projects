@@ -1,0 +1,51 @@
+{
+  "mode": "off",
+  "seed": 42,
+  "requests": 80,
+  "counter_before": {
+    "prefix_cache_queries": 0.0,
+    "prefix_cache_hits": 0.0
+  },
+  "counter_after": {
+    "prefix_cache_queries": 0.0,
+    "prefix_cache_hits": 0.0
+  },
+  "counter_delta": {
+    "prefix_cache_queries": 0.0,
+    "prefix_cache_hits": 0.0
+  },
+  "summary": [
+    {
+      "prefix_tokens": 512,
+      "first_median_ms": 56.993115,
+      "second_median_ms": 54.9178545,
+      "first_mean_ms": 56.3650833,
+      "second_mean_ms": 56.018542599999996,
+      "speedup": 1.0377884481994832
+    },
+    {
+      "prefix_tokens": 2048,
+      "first_median_ms": 211.811681,
+      "second_median_ms": 212.77006,
+      "first_mean_ms": 211.201663,
+      "second_mean_ms": 212.846494,
+      "speedup": 0.9954957055518056
+    },
+    {
+      "prefix_tokens": 8192,
+      "first_median_ms": 1146.858237,
+      "second_median_ms": 1140.2284935,
+      "first_mean_ms": 1141.4619665,
+      "second_mean_ms": 1139.7554638,
+      "speedup": 1.005814399076846
+    },
+    {
+      "prefix_tokens": 16384,
+      "first_median_ms": 3234.2223535000003,
+      "second_median_ms": 3238.323058,
+      "first_mean_ms": 3235.8882712,
+      "second_mean_ms": 3238.1019786,
+      "speedup": 0.9987336950555723
+    }
+  ]
+}

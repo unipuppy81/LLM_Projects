@@ -1,0 +1,27 @@
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+21.3,1263257433,7040,179440.0,82499.5,34644,1294029,122700.5,ampere_h16816gemm_256x128_ldg8_stages_32x3_tn
+18.1,1075026642,1344,799871.0,809424.0,402682,1847117,217856.6,"void soft_max_f32<(bool)1, (int)0, (int)0, float>(const float *, const T4 *, const float *, float *, soft_max_params)"
+16.3,968131501,15936,60751.2,13998.0,6824,1519883,137534.8,"void convert_unary<float, __half>(const void *, T2 *, long, long, long, long, long, long)"
+8.4,497933549,1728,288156.0,284243.5,140923,1229989,63910.6,void cutlass::Kernel2<cutlass_80_tensorop_h16816gemm_128x128_64x3_tn_align2>(T1::Params)
+7.9,471919590,784,601938.3,599964.0,406007,1431802,123921.1,ampere_s16816gemm_fp16_256x128_ldg8_stages_32x3_tn
+5.8,342216189,1792,190968.9,199959.0,15958,886517,109643.8,ampere_h16816gemm_128x128_ldg8_stages_32x5_tn
+5.6,335343711,14144,23709.3,12773.0,2274,763931,27941.8,"void convert_unary<__half, float>(const void *, T2 *, long, long, long, long, long, long)"
+3.0,176063715,1008,174666.4,161062.0,30130,1041753,97298.3,ampere_s1688gemm_fp16_256x64_ldg8_stages_32x1_tn
+2.3,135771422,1728,78571.4,76673.0,73944,662972,27816.4,"void unary_gated_op_kernel<&op_silu, float>(const T2 *, const T2 *, T2 *, long, long, long, long)"
+1.8,109211034,3648,29937.2,29991.0,5284,758472,21313.0,"void rms_norm_f32<(int)1024, (bool)1, (bool)0>(const float *, float *, int, long, long, long, float, const float *, long, long, long, uint3, uint3, uint3, uint3, const float *, long, long, long, uint3, uint3, uint3, uint3)"
+1.4,82666713,3584,23065.5,23097.0,12108,40804,2670.9,ampere_h16816gemm_64x64_ldg8_stages_64x5_tn
+1.2,71327636,8896,8017.9,9518.0,2520,17463,3316.3,"void k_bin_bcast<&op_add, float, float, float, const float *>(const T2 *, const T3 *, T4 *, int, int, int, uint3, uint3, uint3, uint3, uint3, int, int, int, int, int, int, int, int, int, T5...)"
+1.2,69331985,112,619035.6,609307.5,534437,1064115,70090.9,"void soft_max_f32<(bool)1, (int)4096, (int)1024, float>(const float *, const T4 *, const float *, float *, soft_max_params)"
+1.2,68741208,64,1074081.4,1059687.5,867935,1661332,126830.4,"void mul_mat_vec_f<__half, __half, (int)1, (int)256, (bool)0>(const T1 *, const float *, const int *, ggml_cuda_mm_fusion_args_device, float *, int, int, int, int, int, uint3, int, int, int, uint3, int, int, int)"
+1.2,68541731,1792,38248.7,38284.0,19422,68729,4585.3,"void cpy_flt<&cpy_1_flt<float, float>>(const char *, char *, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int)"
+0.8,46270816,112,413132.3,399830.5,370348,949228,59355.5,"void soft_max_f32<(bool)1, (int)2048, (int)1024, float>(const float *, const T4 *, const float *, float *, soft_max_params)"
+0.6,38050880,112,339740.0,343261.5,255146,819608,56306.6,"void soft_max_f32<(bool)1, (int)1024, (int)1024, float>(const float *, const T4 *, const float *, float *, soft_max_params)"
+0.5,32258148,1792,18001.2,18075.0,10883,29780,1870.5,"void rope_neox<(bool)1, (bool)0, float, float>(const T3 *, T4 *, int, int, int, int, int, const int *, float, float, float, rope_corr_dims, float, const float *, const long *, int)"
+0.4,22848742,1792,12750.4,12563.0,6754,427214,9897.1,"void k_set_rows<float, long, __half>(const T1 *, const T2 *, T3 *, long, long, long, long, long, long, long, long, long, long, long, long, long, long, uint3, uint3, uint3, uint3, uint3)"
+0.3,18727522,3584,5225.3,5249.0,2834,9379,571.1,"void cublasLt::splitKreduce_kernel<(int)32, (int)16, int, __half, __half, __half, __half, (bool)0, __half, __half, __half, (bool)1, (bool)0, (bool)0>(cublasLt::cublasSplitKParams<T6>, const T4 *, const T10 *, T9 *, T5 *, const T6 *, const T6 *, const T11 *, const T4 *, T11 *, void *, long, T6 *, int *, T6 *, T6 *, const T6 *, const T6 *, const T6 *, const T6 *, const T6 *)"
+0.2,11734275,112,104770.3,109568.0,62675,137318,23336.8,"void soft_max_f32<(bool)1, (int)512, (int)512, float>(const float *, const T4 *, const float *, float *, soft_max_params)"
+0.2,11718374,1792,6539.3,6544.0,3989,10604,589.2,"void rope_neox<(bool)1, (bool)0, float, __half>(const T3 *, T4 *, int, int, int, int, int, const int *, float, float, float, rope_corr_dims, float, const float *, const long *, int)"
+0.2,10316997,3584,2878.6,2870.0,1504,4969,315.7,"k_compute_batched_ptrs(const void *, const void *, char *, const void **, void **, long, long, long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, long, long)"
+0.1,6078731,64,94980.2,95150.5,82762,110863,5508.2,"void mul_mat_vec_f<__half, float, (int)1, (int)256, (bool)1>(const T1 *, const float *, const int *, ggml_cuda_mm_fusion_args_device, float *, int, int, int, int, int, uint3, int, int, int, uint3, int, int, int)"
+0.1,3269404,64,51084.4,42763.0,41224,576150,66678.9,"void mul_mat_vec_f<__half, __half, (int)1, (int)256, (bool)1>(const T1 *, const float *, const int *, ggml_cuda_mm_fusion_args_device, float *, int, int, int, int, int, uint3, int, int, int, uint3, int, int, int)"
+0.0,479211,128,3743.8,3744.5,3045,4444,259.3,"void k_get_rows_float<float, float>(const T1 *, const int *, T2 *, long, long, long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long)"

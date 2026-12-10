@@ -1,0 +1,23 @@
+[
+  "/home/user_uni/llm-workspace/llama-cpp/source/build/bin/llama-server",
+  "-m",
+  "/home/user_uni/llm-workspace/llama-cpp/models/qwen2.5-1.5b-f16.gguf",
+  "-ngl",
+  "99",
+  "-c",
+  "2048",
+  "-b",
+  "512",
+  "-ub",
+  "512",
+  "-t",
+  "14",
+  "-np",
+  "1",
+  "-fa",
+  "on",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8088"
+]

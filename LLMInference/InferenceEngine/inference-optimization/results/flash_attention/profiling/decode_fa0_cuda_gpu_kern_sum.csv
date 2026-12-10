@@ -1,0 +1,31 @@
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+19.6,918646550,10796,85091.4,80708.0,72539,770126,20988.1,"void mul_mat_vec_f<__half, float, (int)1, (int)256, (bool)1>(const T1 *, const float *, const int *, ggml_cuda_mm_fusion_args_device, float *, int, int, int, int, int, uint3, int, int, int, uint3, int, int, int)"
+19.4,911635744,53531,17030.1,14690.0,3716,1071816,16089.6,"void mul_mat_vec_f<__half, __half, (int)1, (int)256, (bool)1>(const T1 *, const float *, const int *, ggml_cuda_mm_fusion_args_device, float *, int, int, int, int, int, uint3, int, int, int, uint3, int, int, int)"
+17.4,818688112,11538,70955.8,37794.0,9291,2695581,171721.2,"void mul_mat_vec_f<__half, __half, (int)1, (int)256, (bool)0>(const T1 *, const float *, const int *, ggml_cuda_mm_fusion_args_device, float *, int, int, int, int, int, uint3, int, int, int, uint3, int, int, int)"
+8.3,390780280,11088,35243.5,10974.0,7152,1566301,140227.5,"void soft_max_f32<(bool)1, (int)0, (int)0, float>(const float *, const T4 *, const float *, float *, soft_max_params)"
+6.7,313251389,1760,177983.7,113208.0,32956,927930,124057.9,ampere_h16816gemm_256x128_ldg8_stages_32x3_tn
+5.2,243493708,3984,61117.9,13463.0,6275,1303071,140731.2,"void convert_unary<float, __half>(const void *, T2 *, long, long, long, long, long, long)"
+5.1,238233776,10752,22157.2,20791.0,13744,663860,9446.7,"void mul_mat_f<__half2, (int)32, (int)1, (int)1, (bool)0>(const T1 *, const float *, const int *, float *, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int)"
+3.2,152614566,22857,6676.9,5540.0,3295,65877,4999.0,"void rms_norm_f32<(int)1024, (bool)1, (bool)0>(const float *, float *, int, long, long, long, float, const float *, long, long, long, uint3, uint3, uint3, uint3, const float *, long, long, long, uint3, uint3, uint3, uint3)"
+2.6,124154680,432,287395.1,278621.0,137926,1040578,83528.6,void cutlass::Kernel2<cutlass_80_tensorop_h16816gemm_128x128_64x3_tn_align2>(T1::Params)
+2.6,121317108,196,618964.8,619789.0,423489,1173700,134934.1,ampere_s16816gemm_fp16_256x128_ldg8_stages_32x3_tn
+1.8,86258245,448,192540.7,187973.5,15391,595737,113927.0,ampere_h16816gemm_128x128_ldg8_stages_32x5_tn
+1.8,83119070,3536,23506.5,12447.0,2174,139994,25203.7,"void convert_unary<__half, float>(const void *, T2 *, long, long, long, long, long, long)"
+0.9,44518049,11228,3964.9,3471.0,2243,28574,1998.7,"void k_set_rows<float, long, __half>(const T1 *, const T2 *, T3 *, long, long, long, long, long, long, long, long, long, long, long, long, long, long, uint3, uint3, uint3, uint3, uint3)"
+0.9,42336199,252,168000.8,162485.0,29906,309123,84055.2,ampere_s1688gemm_fp16_256x64_ldg8_stages_32x1_tn
+0.7,34382555,432,79589.2,76325.0,74221,606957,26399.3,"void unary_gated_op_kernel<&op_silu, float>(const T2 *, const T2 *, T2 *, long, long, long, long)"
+0.7,33350441,11228,2970.3,2244.0,1437,36007,3191.2,"void rope_neox<(bool)1, (bool)0, float, float>(const T3 *, T4 *, int, int, int, int, int, const int *, float, float, float, rope_corr_dims, float, const float *, const long *, int)"
+0.7,31650185,11228,2818.9,2560.0,1648,12867,915.2,"void rope_neox<(bool)1, (bool)0, float, __half>(const T3 *, T4 *, int, int, int, int, int, const int *, float, float, float, rope_corr_dims, float, const float *, const long *, int)"
+0.4,20669862,896,23069.0,22579.0,11675,52695,5268.0,ampere_h16816gemm_64x64_ldg8_stages_64x5_tn
+0.4,18993369,2609,7279.9,6135.0,1577,21597,3861.8,"void k_bin_bcast<&op_add, float, float, float, const float *>(const T2 *, const T3 *, T4 *, int, int, int, uint3, uint3, uint3, uint3, uint3, int, int, int, int, int, int, int, int, int, T5...)"
+0.4,17155925,448,38294.5,37655.0,18512,86809,9033.2,"void cpy_flt<&cpy_1_flt<float, float>>(const char *, char *, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int)"
+0.3,15791997,28,563999.9,561940.5,549459,593318,16244.7,"void soft_max_f32<(bool)1, (int)4096, (int)1024, float>(const float *, const T4 *, const float *, float *, soft_max_params)"
+0.3,13657165,28,487755.9,579803.5,326478,582100,118507.4,"void soft_max_f32<(bool)1, (int)1024, (int)1024, float>(const float *, const T4 *, const float *, float *, soft_max_params)"
+0.2,11157738,28,398490.6,396527.5,385344,418054,12209.8,"void soft_max_f32<(bool)1, (int)2048, (int)1024, float>(const float *, const T4 *, const float *, float *, soft_max_params)"
+0.1,4695220,896,5240.2,5119.0,2700,11465,1150.8,"void cublasLt::splitKreduce_kernel<(int)32, (int)16, int, __half, __half, __half, __half, (bool)0, __half, __half, __half, (bool)1, (bool)0, (bool)0>(cublasLt::cublasSplitKParams<T6>, const T4 *, const T10 *, T9 *, T5 *, const T6 *, const T6 *, const T11 *, const T4 *, T11 *, void *, long, T6 *, int *, T6 *, T6 *, const T6 *, const T6 *, const T6 *, const T6 *, const T6 *)"
+0.1,2581508,802,3218.8,3085.0,1893,5960,589.9,"void k_get_rows_float<float, float>(const T1 *, const int *, T2 *, long, long, long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long)"
+0.1,2568916,896,2867.1,2805.0,1437,5890,590.9,"k_compute_batched_ptrs(const void *, const void *, char *, const void **, void **, long, long, long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, long, long)"
+0.0,1716322,28,61297.2,61915.5,59952,62372,860.0,"void soft_max_f32<(bool)1, (int)512, (int)512, float>(const float *, const T4 *, const float *, float *, soft_max_params)"
+0.0,124430,28,4443.9,4435.0,4417,4523,32.5,"void mul_mat_vec_f<__half, float, (int)1, (int)64, (bool)0>(const T1 *, const float *, const int *, ggml_cuda_mm_fusion_args_device, float *, int, int, int, int, int, uint3, int, int, int, uint3, int, int, int)"
+0.0,107208,28,3828.9,3821.0,3752,3927,38.6,"void mul_mat_vec_f<__half, __half, (int)1, (int)128, (bool)0>(const T1 *, const float *, const int *, ggml_cuda_mm_fusion_args_device, float *, int, int, int, int, int, uint3, int, int, int, uint3, int, int, int)"
+0.0,62547,28,2233.8,2244.0,2208,2244,16.2,"void soft_max_f32<(bool)1, (int)256, (int)256, float>(const float *, const T4 *, const float *, float *, soft_max_params)"
