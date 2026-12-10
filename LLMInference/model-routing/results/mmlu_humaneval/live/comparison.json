@@ -1,0 +1,111 @@
+{
+  "scope": "Sequential C1 requests through same HTTP proxy; two models resident; no Docker scoring time in E2E",
+  "large": {
+    "by_task": {
+      "mmlu_pro": {
+        "metric": "Accuracy",
+        "n": 70,
+        "correct": 35,
+        "score": 0.5,
+        "statuses": {
+          "ok": 70
+        },
+        "length_limit": 0,
+        "mean_e2e_ms": 219.0954402000768,
+        "mean_output_tokens": 2,
+        "ttft_ms_p50": 193.4858245003852,
+        "ttft_ms_p95": 342.3419519967865,
+        "ttft_ms_n": 70,
+        "tpot_est_ms_p50": 0.0,
+        "tpot_est_ms_p95": 0.0,
+        "tpot_est_ms_n": 70,
+        "e2e_ms_p50": 214.45222700094746,
+        "e2e_ms_p95": 366.06567000126233,
+        "e2e_ms_n": 70
+      },
+      "humaneval": {
+        "metric": "pass@1",
+        "n": 20,
+        "correct": 15,
+        "score": 0.75,
+        "statuses": {
+          "passed": 15,
+          "failed": 5
+        },
+        "length_limit": 0,
+        "mean_e2e_ms": 1909.9856266500865,
+        "mean_output_tokens": 113.2,
+        "ttft_ms_p50": 112.7093330014759,
+        "ttft_ms_p95": 259.2476159989019,
+        "ttft_ms_n": 20,
+        "tpot_est_ms_p50": 15.630884367954119,
+        "tpot_est_ms_p95": 16.07439369628857,
+        "tpot_est_ms_n": 20,
+        "e2e_ms_p50": 1850.1027784986945,
+        "e2e_ms_p95": 3095.9689199989953,
+        "e2e_ms_n": 20
+      }
+    },
+    "model_counts": {
+      "large": 90
+    },
+    "sum_e2e_seconds": 53.536393347007106,
+    "mean_e2e_ms": 594.8488149667456,
+    "router_lookup_ns_p50": 3042.5
+  },
+  "router": {
+    "by_task": {
+      "mmlu_pro": {
+        "metric": "Accuracy",
+        "n": 70,
+        "correct": 35,
+        "score": 0.5,
+        "statuses": {
+          "ok": 70
+        },
+        "length_limit": 0,
+        "mean_e2e_ms": 170.66731192888776,
+        "mean_output_tokens": 2,
+        "ttft_ms_p50": 129.73122449875518,
+        "ttft_ms_p95": 272.912158001418,
+        "ttft_ms_n": 70,
+        "tpot_est_ms_p50": 0.0,
+        "tpot_est_ms_p95": 0.0,
+        "tpot_est_ms_n": 70,
+        "e2e_ms_p50": 163.2672600007936,
+        "e2e_ms_p95": 298.2717849990877,
+        "e2e_ms_n": 70
+      },
+      "humaneval": {
+        "metric": "pass@1",
+        "n": 20,
+        "correct": 7,
+        "score": 0.35,
+        "statuses": {
+          "failed": 13,
+          "passed": 7
+        },
+        "length_limit": 0,
+        "mean_e2e_ms": 852.0215453001583,
+        "mean_output_tokens": 68.95,
+        "ttft_ms_p50": 55.632572000831715,
+        "ttft_ms_p95": 117.10098600087804,
+        "ttft_ms_n": 20,
+        "tpot_est_ms_p50": 11.243876175009945,
+        "tpot_est_ms_p95": 13.461928323522443,
+        "tpot_est_ms_n": 20,
+        "e2e_ms_p50": 563.9036480006325,
+        "e2e_ms_p95": 2138.1564910007,
+        "e2e_ms_n": 20
+      }
+    },
+    "model_counts": {
+      "large": 70,
+      "small": 20
+    },
+    "sum_e2e_seconds": 28.98714274102531,
+    "mean_e2e_ms": 322.0793637891701,
+    "router_lookup_ns_p50": 3120.0
+  },
+  "e2e_reduction_pct": 45.85525671641868
+}

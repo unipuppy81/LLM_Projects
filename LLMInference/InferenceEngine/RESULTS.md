@@ -777,3 +777,24 @@ correct = int(result["response"] == answer)
 동시 요청 성능과 장문 성능은 벤치마크 출력, 동시 요청 상태 및 KV 사용률은 기록된 집계값, 장문 메모리는 샘플 집계 출력, Needle은 75개 응답 및 위치별 집계 로그에 근거한다. 블록 용량은 모델 구조를 바탕으로 계산하였으며 블록 수는 사용률 기반 역산값이다. 해당 원본 CSV·JSON을 전수 재집계하거나 GPU 실험을 재실행한 것은 아니다.
 
 추가 그래프는 [scripts/plot_batching_context.py](scripts/plot_batching_context.py)의 기록된 수치로 재생성할 수 있다. NumPy와 Matplotlib을 사용하는 시각화 스크립트로, 모델 추론이나 원본 데이터 재집계를 수행하지 않는다. Slot Mapping 그림은 실제 GPU 주소 캡처가 아닌 계산 예제에 따른 구조도이며 [Graphviz 원본](figures/kv_slot_mapping.dot)을 함께 보존한다.
+
+## FP16 공통 범용 품질 기준선
+
+고정 90문항의 원본 ID, 프롬프트, 정답 및 순서를 동결 데이터와 대조하고, 정오답과 저장된 지연시간을 재집계했다. HumanEval은 저장된 Docker 채점 결과를 사용했으며 코드 재실행은 하지 않았다. Runner 오류는 없었다.
+
+| 조건 | MMLU-Pro Accuracy | HumanEval pass@1 |
+|---|---:|---:|
+| Ollama FP16 (기존 ModelEvaluation) | 19/70 (27.14%) | 10/20 (50%) |
+| vLLM FP16 | 19/70 (27.14%) | 10/20 (50%) |
+| vLLM AWQ 1.5B (Model Routing) | 15/70 (21.43%) | 7/20 (35%) |
+
+![FP16 and AWQ quality](figures/common_quality_fp16.png)
+
+FP16의 MMLU-Pro 파싱 실패 및 길이 제한 도달은 0건이고 HumanEval은 10건 통과, 10건 실패(파싱 실패·길이 제한 0건)였다. Ollama와 vLLM의 집계 결과가 같지만 Ollama 원본과 문항별 비교는 수행하지 않았다. AWQ 대비 FP16은 MMLU-Pro 5.71%p, HumanEval 15%p 높다. 엔진 설정 차이 및 표본 크기, FP16 snapshot revision 미고정으로 양자화의 독립 효과를 확정하지 않는다.
+
+| 모델 | Task | TTFT p50/p95 (ms) | TPOT p50/p95 (ms) | E2E p50/p95 (ms) | 평균 E2E (ms) | 평균 출력 tokens |
+|---|---|---:|---:|---:|---:|---:|
+| base-fp16 | mmlu_pro | 29.19 / 123.30 | 5.77 / 20.98 | 71.99 / 318.06 | 110.42 | 6.80 |
+| base-fp16 | humaneval | 29.55 / 88.02 | 7.50 / 11.39 | 484.86 / 1944.51 | 746.56 | 89.35 |
+
+성능 지표는 자연 종료를 허용한 가변 출력 품질 평가의 관측값이며 기존 128-token 고정 출력 성능 기준선의 대체 지표가 아니다. 원본과 환경은 [ENVIRONMENT.md](ENVIRONMENT.md) 및 [공통 평가 결과](../model-routing/results/supplemental_quality/stage4/)에 기록한다.

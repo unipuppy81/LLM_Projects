@@ -77,3 +77,11 @@ NF4는 PyTorch allocated 메모리를 크게 줄였으나, vLLM에서 동시 요
 - `scripts/benchmark_qlora_serving.py`: 동일 스크립트의 NF4 모델 ID 및 결과 경로 변경본
 
 코드 및 원본 산출물 경로는 실제 실험 작업공간 기준이며 이 문서 묶음에는 문서와 그래프만 포함한다. 비교 범위는 영어 IBM 기술지원 QA, 단일 RTX 3080 Ti, Qwen2.5-1.5B 및 해당 Backend에 한정된다.
+
+## 범용 능력 평가
+
+기존 IBMTechSupport 도메인 생성 평가와 별도로 동일한 Base·Adapter 6종에 MMLU-Pro 70문항과 HumanEval 20문항을 적용했다. BF16 LoRA는 E1·E3 모두 범용 지표가 하락했다. NF4 QLoRA는 MMLU-Pro가 개선됐으나 HumanEval은 하락했다. NF4의 객관식 파싱 실패 감소도 점수 변화에 기여할 수 있으므로 지식 자체의 향상으로 단정하지 않는다.
+
+![General quality by adapter](figures/common_quality_peft.png)
+
+총 540건의 범용 생성 평가를 수행했다. 도메인 lexical F1과 범용 Accuracy/pass@1은 서로 다른 지표다. 상세 비교는 [RESULTS.md](RESULTS.md)에 기록한다.

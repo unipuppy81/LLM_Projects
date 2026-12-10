@@ -228,3 +228,74 @@ python scripts/benchmark_qlora_serving.py
 | `results/qlora_serving_benchmark.json` | NF4 Serving 요청별 지표 및 집계 |
 
 생성 평가 ZIP 및 NF4 서버 초기화 로그는 원본을 확인했으며, 학습과 Serving의 요약 수치는 기록된 실행 출력 기준이다. BF16 초기화 상세 로그 및 Serving 요청별 JSON 원본은 이 문서 작성에 제공되지 않았다.
+
+## Base·Adapter 공통 범용 평가 환경
+
+MMLU-Pro Test 70문항(14개 범주별 5개)과 HumanEval Test 20문항을 Model Routing의 고정 Test에서 그대로 재사용했다. Calibration 문항은 평가에서 제외한다. 데이터셋 SHA-256은 `d4809bcc284a91f23b1324c09fc2aaffae23c660536de549878755a9089032a9`이다. 데이터셋 revision은 MMLU-Pro `3373e0b32277875b8db2aa555a333b78a08477ea`, HumanEval `7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544`이며 seed 42 고정 표본이다. MMLU-Pro는 선택지 문자/선택지 텍스트 파싱 후 Accuracy, HumanEval은 생성 코드 추출 및 공식 테스트 통과 여부의 pass@1을 사용한다. 파싱 실패는 오답으로 처리한다. HumanEval은 네트워크·호스트 마운트 없이 제한된 Docker 컨테이너에서 실행하며 코드 제한 시간은 5초다. 기록된 Docker 이미지 ID는 `sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016`이다.
+
+| 요청 설정 | 값 |
+|---|---|
+| API | `/v1/chat/completions`, SSE, usage 포함 |
+| 동시 요청 | 1 |
+| temperature / top_p / top_k | 0 / 1 / -1 |
+| repetition_penalty / seed | 1.0 / 42 |
+| MMLU-Pro / HumanEval 출력 상한 | 32 / 512 tokens |
+| EOS | 허용 (`ignore_eos=False`) |
+| 워밍업 | 모델별 비측정 요청 1회 |
+
+TTFT는 요청 시작부터 첫 비어 있지 않은 content 수신까지, E2E는 SSE 종료까지이며 Docker 채점 시간은 제외한다. TPOT는 첫·마지막 content 수신 시간 차를 생성 토큰 수-1로 나눈 근사값이다. 짧은 응답이 한 chunk로 수신되면 0이 될 수 있으므로 물리적 decode 시간이 0이라는 뜻이 아니다. 가변 출력 길이이므로 기존 고정 출력 벤치마크와 분리한다. Prefix Cache·GPU 상태는 별도 통제하지 않았다.
+
+공통 평가 코드는 [benchmark_common_quality.py](../model-routing/scripts/benchmark_common_quality.py), 데이터와 원본은 [model-routing](../model-routing/)에 위치한다. 채점 코드는 `ModelEvaluation/scripts/evaluate_mmlu_pro.py`와 `evaluate_humaneval.py`를 사용하며 기록된 SHA-256은 각각 `b8c9d536ee08d7384e9ea20ba177103f27826d478d93ce37516f1157246b355f`, `93579bb2f4db39c8cdda560d74411a425f1ce154e1c5fa9ef33843ea5fd1308d`이다.
+
+| 설정 | BF16 서버 | NF4 서버 |
+|---|---|---|
+| Base | `unsloth/Qwen2.5-1.5B-Instruct` revision `b2e27ed8774d78eb2ee474cfe99d2d3b5fae11e5` | 동일 |
+| dtype / quantization / load-format | BF16 / 없음 / auto | BF16 / bitsandbytes / bitsandbytes |
+| Base ID | `base-bf16` | `base-nf4` |
+| Adapter ID | `lora-e1`, `lora-e3` | `qlora-e1`, `qlora-e3` |
+| Checkpoint | `lora_b8/checkpoints/checkpoint-{69,207}` | `qlora_b8/checkpoints/checkpoint-{69,207}` |
+| Max lora rank / max loras / max cpu loras | 16 / 1 / 2 | 동일 |
+| Max model len / max num seqs | 2048 / 1 | 동일 |
+| Max num batched tokens / GPU utilization | 2048 / 0.65 | 동일 |
+| Prefix caching / CUDA Graph | 활성 / 활성 | 동일 |
+| Weight / KV Cache / Graph (GiB) | 2.9216 / 4.73 / 0.66 | 1.1879 / 6.43 / 0.71 |
+| KV Cache tokens | 176,960 | 240,912 |
+
+두 서버는 순차 실행했다. 기존 C1/C8 성능 실험과 별도이며 C1 품질 평가에서 E1·E3을 등록했다. 서버 로그의 모델 로딩 및 캐시 값은 전체 GPU 실측값이 아니다.
+
+```bash
+source ~/llm-workspace/.venv/bin/activate
+unset PYTHONPATH
+BASE="$HOME/.cache/huggingface/hub/models--unsloth--Qwen2.5-1.5B-Instruct/snapshots/b2e27ed8774d78eb2ee474cfe99d2d3b5fae11e5"
+ROOT="$HOME/llm-workspace/finetuning"
+# BF16
+vllm serve "$BASE" --served-model-name base-bf16 --dtype bfloat16 \
+  --enable-lora --lora-modules "lora-e1=$ROOT/results/lora_b8/checkpoints/checkpoint-69" \
+  "lora-e3=$ROOT/results/lora_b8/checkpoints/checkpoint-207" \
+  --max-lora-rank 16 --max-loras 1 --max-cpu-loras 2 --max-model-len 2048 \
+  --max-num-seqs 1 --max-num-batched-tokens 2048 --gpu-memory-utilization 0.65 --host 127.0.0.1 --port 8000
+# NF4 (BF16 종료 후, 같은 환경)
+vllm serve "$BASE" --served-model-name base-nf4 --dtype bfloat16 \
+  --quantization bitsandbytes --load-format bitsandbytes \
+  --enable-lora --lora-modules "qlora-e1=$ROOT/results/qlora_b8/checkpoints/checkpoint-69" \
+  "qlora-e3=$ROOT/results/qlora_b8/checkpoints/checkpoint-207" \
+  --max-lora-rank 16 --max-loras 1 --max-cpu-loras 2 --max-model-len 2048 \
+  --max-num-seqs 1 --max-num-batched-tokens 2048 --gpu-memory-utilization 0.65 --host 127.0.0.1 --port 8000
+```
+
+각 서버가 활성화된 동안 별도 클라이언트에서 해당 모델만 실행한다. 기존 원본 파일을 덮어쓰지 않는 재현 작업공간을 사용한다.
+
+```bash
+cd ~/llm-workspace/model-routing
+# BF16 서버
+for model in base-bf16 lora-e1 lora-e3; do
+  python scripts/benchmark_common_quality.py --stage stage7 --model "$model" || break
+done
+# NF4 서버
+for model in base-nf4 qlora-e1 qlora-e3; do
+  python scripts/benchmark_common_quality.py --stage stage7 --model "$model" || break
+done
+python scripts/benchmark_common_quality.py --stage stage7 --summary
+```
+
+원본: `../model-routing/results/stage7_bf16_server.log`, `stage7_nf4_server.log`, `supplemental_quality/stage7/`.

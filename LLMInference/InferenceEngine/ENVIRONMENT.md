@@ -221,3 +221,50 @@ VLLM_USE_V1=1 vllm serve Qwen/Qwen2.5-1.5B-Instruct \
 ### 측정 범위
 
 `vllm bench serve`의 HTTP/SSE 지연 및 전체 실행 시간 통계를 사용하였다. 실제 입력 토큰 수는 벤치마크에서 보고된 값을 기록한다. 모니터링은 `/metrics` 및 `nvidia-smi -i 0 --query-gpu=memory.used --format=csv,noheader,nounits`를 사용하였고, 0.2초 대기 및 명령 실행 비용이 포함된다. 순간 최대값은 놓칠 수 있다. Needle Test는 Token ID 배열을 직접 전송하고 서버 `usage.prompt_tokens`와 비교하며 첫 비어 있지 않은 SSE 텍스트 수신을 TTFT로 정의한다. 기존 30회 기준선의 Token ID 수신 시각 계측과 완전히 동일하지 않다.
+
+## FP16 공통 품질 평가 환경
+
+MMLU-Pro Test 70문항(14개 범주별 5개)과 HumanEval Test 20문항을 Model Routing의 고정 Test에서 그대로 재사용했다. Calibration 문항은 평가에서 제외한다. 데이터셋 SHA-256은 `d4809bcc284a91f23b1324c09fc2aaffae23c660536de549878755a9089032a9`이다. 데이터셋 revision은 MMLU-Pro `3373e0b32277875b8db2aa555a333b78a08477ea`, HumanEval `7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544`이며 seed 42 고정 표본이다. MMLU-Pro는 선택지 문자/선택지 텍스트 파싱 후 Accuracy, HumanEval은 생성 코드 추출 및 공식 테스트 통과 여부의 pass@1을 사용한다. 파싱 실패는 오답으로 처리한다. HumanEval은 네트워크·호스트 마운트 없이 제한된 Docker 컨테이너에서 실행하며 코드 제한 시간은 5초다. 기록된 Docker 이미지 ID는 `sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016`이다.
+
+| 요청 설정 | 값 |
+|---|---|
+| API | `/v1/chat/completions`, SSE, usage 포함 |
+| 동시 요청 | 1 |
+| temperature / top_p / top_k | 0 / 1 / -1 |
+| repetition_penalty / seed | 1.0 / 42 |
+| MMLU-Pro / HumanEval 출력 상한 | 32 / 512 tokens |
+| EOS | 허용 (`ignore_eos=False`) |
+| 워밍업 | 모델별 비측정 요청 1회 |
+
+TTFT는 요청 시작부터 첫 비어 있지 않은 content 수신까지, E2E는 SSE 종료까지이며 Docker 채점 시간은 제외한다. TPOT는 첫·마지막 content 수신 시간 차를 생성 토큰 수-1로 나눈 근사값이다. 짧은 응답이 한 chunk로 수신되면 0이 될 수 있으므로 물리적 decode 시간이 0이라는 뜻이 아니다. 가변 출력 길이이므로 기존 고정 출력 벤치마크와 분리한다. Prefix Cache·GPU 상태는 별도 통제하지 않았다.
+
+공통 평가 코드는 [benchmark_common_quality.py](../model-routing/scripts/benchmark_common_quality.py), 데이터와 원본은 [model-routing](../model-routing/)에 위치한다. 채점 코드는 `ModelEvaluation/scripts/evaluate_mmlu_pro.py`와 `evaluate_humaneval.py`를 사용하며 기록된 SHA-256은 각각 `b8c9d536ee08d7384e9ea20ba177103f27826d478d93ce37516f1157246b355f`, `93579bb2f4db39c8cdda560d74411a425f1ce154e1c5fa9ef33843ea5fd1308d`이다.
+
+| 서버 설정 | 값 |
+|---|---|
+| GPU / vLLM | RTX 3080 Ti / 0.10.2 V1 |
+| Model ID / repo | `base-fp16` / `Qwen/Qwen2.5-1.5B-Instruct` |
+| dtype / quantization | FP16 / 없음 |
+| Max model len / max num seqs | 2048 / 1 |
+| Max num batched tokens | 8192 |
+| GPU memory utilization | 0.70 |
+| Prefix caching / CUDA Graph | 활성 / 활성 |
+| Weight / KV Cache / Graph | 2.8876 / 4.98 / 0.69 GiB |
+| KV Cache tokens | 186,368 |
+
+이 실행의 FP16 snapshot revision은 서버 로그와 API metadata에 명시적으로 기록되지 않았다. 이전 Eager·Prefix Cache 비활성 성능 기준선과는 별도 조건이다.
+
+```bash
+source ~/llm-workspace/.venv/bin/activate
+unset PYTHONPATH
+vllm serve Qwen/Qwen2.5-1.5B-Instruct --served-model-name base-fp16 \
+  --dtype float16 --max-model-len 2048 --max-num-seqs 1 \
+  --max-num-batched-tokens 8192 --gpu-memory-utilization 0.7 \
+  --host 127.0.0.1 --port 8000
+# 별도 클라이언트, 원본 결과가 없는 재현 작업공간
+cd ~/llm-workspace/model-routing
+python scripts/benchmark_common_quality.py --stage stage4 --model base-fp16
+python scripts/benchmark_common_quality.py --stage stage4 --summary
+```
+
+원본: `../model-routing/results/stage4_fp16_server.log`, `../model-routing/results/supplemental_quality/stage4/`.

@@ -137,3 +137,11 @@ vLLM의 전체 출력 처리량은 90.499 tokens/s이다. IBM의 첫 상태 이�
 ![KV allocation and total GPU VRAM](figures/context_vram_vs_kv.png)
 
 실험 환경은 [ENVIRONMENT.md](ENVIRONMENT.md), 상세 비교표와 그래프는 [RESULTS.md](RESULTS.md)에 정리하였다. `scripts/`에는 디버깅·CUDA 연산 검증·프로파일링 및 서빙 재현용 코드가 있으며, `data/`에는 기존 기준선의 측정 원본을 저장한다. 추가 동시 요청·장문 실험의 수치는 제공된 실행 로그와 집계 출력에 근거하며, 해당 실험의 로컬 원본 CSV·JSON은 이 압축본에 포함되어 있지 않다.
+
+## 공통 범용 품질 평가
+
+Qwen2.5-1.5B-Instruct FP16의 vLLM 온라인 생성 품질을 고정 MMLU-Pro 70문항과 HumanEval 20문항에서 평가했다. Accuracy 19/70(27.14%), pass@1 10/20(50%)로 기존 Ollama FP16 집계 점수와 동일했다. AWQ 1.5B는 각각 15/70(21.43%), 7/20(35%)였다. 정밀도 외 엔진 설정 및 실행 환경이 다르므로 양자화만의 인과 효과로 해석하지 않는다.
+
+![Common quality baseline](figures/common_quality_fp16.png)
+
+기존 고정 출력 성능 기준선과 본 품질 평가를 구분한다. 상세 결과는 [RESULTS.md](RESULTS.md), 공통 재현 설정은 [ENVIRONMENT.md](ENVIRONMENT.md)에 기록한다.

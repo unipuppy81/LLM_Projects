@@ -1,0 +1,422 @@
+[
+  {
+    "id": "Q049",
+    "difficulty": "hard",
+    "family": "subset_count",
+    "prompt": "Given the distinct numbers [22, 3, 9, 4, 23, 12, 20, 10], how many nonempty subsets have a sum of exactly 22? Each number may be used at most once; order does not matter.",
+    "answer": 3
+  },
+  {
+    "id": "Q024",
+    "difficulty": "medium",
+    "family": "inventory",
+    "prompt": "A warehouse starts with 37 boxes. It receives 14 boxes on each of 3 days, ships 7 boxes on each of 2 days, and discards 15 damaged boxes. How many boxes remain?",
+    "answer": 50
+  },
+  {
+    "id": "Q022",
+    "difficulty": "medium",
+    "family": "inventory",
+    "prompt": "A warehouse starts with 49 boxes. It receives 13 boxes on each of 3 days, ships 8 boxes on each of 2 days, and discards 10 damaged boxes. How many boxes remain?",
+    "answer": 62
+  },
+  {
+    "id": "Q036",
+    "difficulty": "medium",
+    "family": "inventory",
+    "prompt": "A warehouse starts with 27 boxes. It receives 5 boxes on each of 3 days, ships 7 boxes on each of 2 days, and discards 7 damaged boxes. How many boxes remain?",
+    "answer": 21
+  },
+  {
+    "id": "Q011",
+    "difficulty": "easy",
+    "family": "arithmetic",
+    "prompt": "What is 32 multiplied by 7?",
+    "answer": 224
+  },
+  {
+    "id": "Q060",
+    "difficulty": "hard",
+    "family": "shortest_path",
+    "prompt": "A directed graph has weighted edges A->B: 9; A->C: 14; A->D: 5; A->E: 20; B->C: 9; B->D: 20; B->E: 21; C->D: 3; C->E: 21; D->E: 4. What is the minimum total weight of a directed path from A to E?",
+    "answer": 9
+  },
+  {
+    "id": "Q019",
+    "difficulty": "easy",
+    "family": "arithmetic",
+    "prompt": "What is 13 multiplied by 13?",
+    "answer": 169
+  },
+  {
+    "id": "Q013",
+    "difficulty": "easy",
+    "family": "arithmetic",
+    "prompt": "What is 16 multiplied by 9?",
+    "answer": 144
+  },
+  {
+    "id": "Q056",
+    "difficulty": "hard",
+    "family": "shortest_path",
+    "prompt": "A directed graph has weighted edges A->B: 14; A->C: 3; A->D: 7; A->E: 14; B->C: 2; B->D: 14; B->E: 10; C->D: 16; C->E: 11; D->E: 15. What is the minimum total weight of a directed path from A to E?",
+    "answer": 14
+  },
+  {
+    "id": "Q051",
+    "difficulty": "hard",
+    "family": "subset_count",
+    "prompt": "Given the distinct numbers [9, 17, 15, 8, 5, 19, 21, 7], how many nonempty subsets have a sum of exactly 28? Each number may be used at most once; order does not matter.",
+    "answer": 3
+  },
+  {
+    "id": "Q047",
+    "difficulty": "hard",
+    "family": "subset_count",
+    "prompt": "Given the distinct numbers [11, 14, 13, 16, 18, 20, 5, 17], how many nonempty subsets have a sum of exactly 22? Each number may be used at most once; order does not matter.",
+    "answer": 1
+  },
+  {
+    "id": "Q002",
+    "difficulty": "easy",
+    "family": "extraction",
+    "prompt": "Order ID: 1409; invoice ID: 5506; shipping ID: 5012; customer ID: 4657. What is the invoice ID?",
+    "answer": 5506
+  },
+  {
+    "id": "Q031",
+    "difficulty": "medium",
+    "family": "discount",
+    "prompt": "A shop sells 9 items at 440 dollars each. Apply a 20% discount to the total item price, then add a fixed shipping fee of 34 dollars. What is the final total in dollars?",
+    "answer": 3202
+  },
+  {
+    "id": "Q028",
+    "difficulty": "medium",
+    "family": "inventory",
+    "prompt": "A warehouse starts with 34 boxes. It receives 3 boxes on each of 3 days, ships 8 boxes on each of 2 days, and discards 10 damaged boxes. How many boxes remain?",
+    "answer": 17
+  },
+  {
+    "id": "Q023",
+    "difficulty": "medium",
+    "family": "discount",
+    "prompt": "A shop sells 7 items at 140 dollars each. Apply a 15% discount to the total item price, then add a fixed shipping fee of 18 dollars. What is the final total in dollars?",
+    "answer": 851
+  },
+  {
+    "id": "Q004",
+    "difficulty": "easy",
+    "family": "extraction",
+    "prompt": "Order ID: 2679; invoice ID: 9935; shipping ID: 2424; customer ID: 7912. What is the invoice ID?",
+    "answer": 9935
+  },
+  {
+    "id": "Q041",
+    "difficulty": "hard",
+    "family": "subset_count",
+    "prompt": "Given the distinct numbers [10, 22, 12, 5, 11, 15, 7, 9], how many nonempty subsets have a sum of exactly 15? Each number may be used at most once; order does not matter.",
+    "answer": 2
+  },
+  {
+    "id": "Q039",
+    "difficulty": "medium",
+    "family": "discount",
+    "prompt": "A shop sells 6 items at 360 dollars each. Apply a 25% discount to the total item price, then add a fixed shipping fee of 5 dollars. What is the final total in dollars?",
+    "answer": 1625
+  },
+  {
+    "id": "Q032",
+    "difficulty": "medium",
+    "family": "inventory",
+    "prompt": "A warehouse starts with 29 boxes. It receives 7 boxes on each of 3 days, ships 3 boxes on each of 2 days, and discards 8 damaged boxes. How many boxes remain?",
+    "answer": 36
+  },
+  {
+    "id": "Q045",
+    "difficulty": "hard",
+    "family": "subset_count",
+    "prompt": "Given the distinct numbers [4, 17, 23, 19, 6, 20, 22, 10], how many nonempty subsets have a sum of exactly 20? Each number may be used at most once; order does not matter.",
+    "answer": 2
+  },
+  {
+    "id": "Q025",
+    "difficulty": "medium",
+    "family": "discount",
+    "prompt": "A shop sells 4 items at 80 dollars each. Apply a 25% discount to the total item price, then add a fixed shipping fee of 20 dollars. What is the final total in dollars?",
+    "answer": 260
+  },
+  {
+    "id": "Q018",
+    "difficulty": "easy",
+    "family": "extraction",
+    "prompt": "Order ID: 5803; invoice ID: 6925; shipping ID: 4150; customer ID: 2139. What is the invoice ID?",
+    "answer": 6925
+  },
+  {
+    "id": "Q015",
+    "difficulty": "easy",
+    "family": "arithmetic",
+    "prompt": "What is 13 multiplied by 14?",
+    "answer": 182
+  },
+  {
+    "id": "Q006",
+    "difficulty": "easy",
+    "family": "extraction",
+    "prompt": "Order ID: 2535; invoice ID: 4582; shipping ID: 4811; customer ID: 9279. What is the invoice ID?",
+    "answer": 4582
+  },
+  {
+    "id": "Q010",
+    "difficulty": "easy",
+    "family": "extraction",
+    "prompt": "Order ID: 5557; invoice ID: 1106; shipping ID: 3615; customer ID: 7924. What is the invoice ID?",
+    "answer": 1106
+  },
+  {
+    "id": "Q029",
+    "difficulty": "medium",
+    "family": "discount",
+    "prompt": "A shop sells 6 items at 280 dollars each. Apply a 5% discount to the total item price, then add a fixed shipping fee of 18 dollars. What is the final total in dollars?",
+    "answer": 1614
+  },
+  {
+    "id": "Q008",
+    "difficulty": "easy",
+    "family": "extraction",
+    "prompt": "Order ID: 4257; invoice ID: 9928; shipping ID: 7873; customer ID: 4611. What is the invoice ID?",
+    "answer": 9928
+  },
+  {
+    "id": "Q003",
+    "difficulty": "easy",
+    "family": "arithmetic",
+    "prompt": "What is 19 multiplied by 14?",
+    "answer": 266
+  },
+  {
+    "id": "Q012",
+    "difficulty": "easy",
+    "family": "extraction",
+    "prompt": "Order ID: 3547; invoice ID: 4527; shipping ID: 6514; customer ID: 2674. What is the invoice ID?",
+    "answer": 4527
+  },
+  {
+    "id": "Q058",
+    "difficulty": "hard",
+    "family": "shortest_path",
+    "prompt": "A directed graph has weighted edges A->B: 19; A->C: 3; A->D: 25; A->E: 12; B->C: 3; B->D: 3; B->E: 20; C->D: 17; C->E: 18; D->E: 18. What is the minimum total weight of a directed path from A to E?",
+    "answer": 12
+  },
+  {
+    "id": "Q035",
+    "difficulty": "medium",
+    "family": "discount",
+    "prompt": "A shop sells 9 items at 120 dollars each. Apply a 5% discount to the total item price, then add a fixed shipping fee of 8 dollars. What is the final total in dollars?",
+    "answer": 1034
+  },
+  {
+    "id": "Q048",
+    "difficulty": "hard",
+    "family": "shortest_path",
+    "prompt": "A directed graph has weighted edges A->B: 4; A->C: 12; A->D: 2; A->E: 20; B->C: 19; B->D: 9; B->E: 20; C->D: 9; C->E: 2; D->E: 4. What is the minimum total weight of a directed path from A to E?",
+    "answer": 6
+  },
+  {
+    "id": "Q033",
+    "difficulty": "medium",
+    "family": "discount",
+    "prompt": "A shop sells 6 items at 500 dollars each. Apply a 25% discount to the total item price, then add a fixed shipping fee of 32 dollars. What is the final total in dollars?",
+    "answer": 2282
+  },
+  {
+    "id": "Q053",
+    "difficulty": "hard",
+    "family": "subset_count",
+    "prompt": "Given the distinct numbers [12, 5, 9, 8, 20, 16, 6, 19], how many nonempty subsets have a sum of exactly 20? Each number may be used at most once; order does not matter.",
+    "answer": 3
+  },
+  {
+    "id": "Q040",
+    "difficulty": "medium",
+    "family": "inventory",
+    "prompt": "A warehouse starts with 27 boxes. It receives 13 boxes on each of 3 days, ships 6 boxes on each of 2 days, and discards 17 damaged boxes. How many boxes remain?",
+    "answer": 37
+  },
+  {
+    "id": "Q007",
+    "difficulty": "easy",
+    "family": "arithmetic",
+    "prompt": "What is 49 multiplied by 3?",
+    "answer": 147
+  },
+  {
+    "id": "Q057",
+    "difficulty": "hard",
+    "family": "subset_count",
+    "prompt": "Given the distinct numbers [19, 17, 6, 8, 11, 20, 3, 23], how many nonempty subsets have a sum of exactly 38? Each number may be used at most once; order does not matter.",
+    "answer": 1
+  },
+  {
+    "id": "Q044",
+    "difficulty": "hard",
+    "family": "shortest_path",
+    "prompt": "A directed graph has weighted edges A->B: 17; A->C: 2; A->D: 5; A->E: 13; B->C: 11; B->D: 9; B->E: 3; C->D: 9; C->E: 20; D->E: 4. What is the minimum total weight of a directed path from A to E?",
+    "answer": 9
+  },
+  {
+    "id": "Q001",
+    "difficulty": "easy",
+    "family": "arithmetic",
+    "prompt": "What is 51 multiplied by 4?",
+    "answer": 204
+  },
+  {
+    "id": "Q005",
+    "difficulty": "easy",
+    "family": "arithmetic",
+    "prompt": "What is 13 multiplied by 3?",
+    "answer": 39
+  },
+  {
+    "id": "Q050",
+    "difficulty": "hard",
+    "family": "shortest_path",
+    "prompt": "A directed graph has weighted edges A->B: 10; A->C: 23; A->D: 17; A->E: 8; B->C: 19; B->D: 6; B->E: 25; C->D: 20; C->E: 20; D->E: 17. What is the minimum total weight of a directed path from A to E?",
+    "answer": 8
+  },
+  {
+    "id": "Q030",
+    "difficulty": "medium",
+    "family": "inventory",
+    "prompt": "A warehouse starts with 56 boxes. It receives 14 boxes on each of 3 days, ships 4 boxes on each of 2 days, and discards 8 damaged boxes. How many boxes remain?",
+    "answer": 82
+  },
+  {
+    "id": "Q020",
+    "difficulty": "easy",
+    "family": "extraction",
+    "prompt": "Order ID: 4733; invoice ID: 5741; shipping ID: 2307; customer ID: 4814. What is the invoice ID?",
+    "answer": 5741
+  },
+  {
+    "id": "Q042",
+    "difficulty": "hard",
+    "family": "shortest_path",
+    "prompt": "A directed graph has weighted edges A->B: 25; A->C: 25; A->D: 10; A->E: 18; B->C: 7; B->D: 18; B->E: 5; C->D: 22; C->E: 11; D->E: 22. What is the minimum total weight of a directed path from A to E?",
+    "answer": 18
+  },
+  {
+    "id": "Q052",
+    "difficulty": "hard",
+    "family": "shortest_path",
+    "prompt": "A directed graph has weighted edges A->B: 15; A->C: 16; A->D: 25; A->E: 3; B->C: 23; B->D: 22; B->E: 22; C->D: 5; C->E: 3; D->E: 14. What is the minimum total weight of a directed path from A to E?",
+    "answer": 3
+  },
+  {
+    "id": "Q009",
+    "difficulty": "easy",
+    "family": "arithmetic",
+    "prompt": "What is 39 multiplied by 12?",
+    "answer": 468
+  },
+  {
+    "id": "Q026",
+    "difficulty": "medium",
+    "family": "inventory",
+    "prompt": "A warehouse starts with 30 boxes. It receives 10 boxes on each of 3 days, ships 5 boxes on each of 2 days, and discards 9 damaged boxes. How many boxes remain?",
+    "answer": 41
+  },
+  {
+    "id": "Q054",
+    "difficulty": "hard",
+    "family": "shortest_path",
+    "prompt": "A directed graph has weighted edges A->B: 10; A->C: 16; A->D: 9; A->E: 4; B->C: 16; B->D: 19; B->E: 5; C->D: 3; C->E: 22; D->E: 19. What is the minimum total weight of a directed path from A to E?",
+    "answer": 4
+  },
+  {
+    "id": "Q016",
+    "difficulty": "easy",
+    "family": "extraction",
+    "prompt": "Order ID: 8527; invoice ID: 9785; shipping ID: 3045; customer ID: 7201. What is the invoice ID?",
+    "answer": 9785
+  },
+  {
+    "id": "Q055",
+    "difficulty": "hard",
+    "family": "subset_count",
+    "prompt": "Given the distinct numbers [2, 4, 9, 7, 15, 17, 18, 5], how many nonempty subsets have a sum of exactly 42? Each number may be used at most once; order does not matter.",
+    "answer": 7
+  },
+  {
+    "id": "Q046",
+    "difficulty": "hard",
+    "family": "shortest_path",
+    "prompt": "A directed graph has weighted edges A->B: 10; A->C: 18; A->D: 21; A->E: 15; B->C: 8; B->D: 19; B->E: 25; C->D: 24; C->E: 8; D->E: 24. What is the minimum total weight of a directed path from A to E?",
+    "answer": 15
+  },
+  {
+    "id": "Q059",
+    "difficulty": "hard",
+    "family": "subset_count",
+    "prompt": "Given the distinct numbers [7, 3, 18, 4, 23, 20, 21, 12], how many nonempty subsets have a sum of exactly 42? Each number may be used at most once; order does not matter.",
+    "answer": 5
+  },
+  {
+    "id": "Q014",
+    "difficulty": "easy",
+    "family": "extraction",
+    "prompt": "Order ID: 2584; invoice ID: 6881; shipping ID: 6635; customer ID: 5333. What is the invoice ID?",
+    "answer": 6881
+  },
+  {
+    "id": "Q017",
+    "difficulty": "easy",
+    "family": "arithmetic",
+    "prompt": "What is 16 multiplied by 11?",
+    "answer": 176
+  },
+  {
+    "id": "Q021",
+    "difficulty": "medium",
+    "family": "discount",
+    "prompt": "A shop sells 3 items at 580 dollars each. Apply a 20% discount to the total item price, then add a fixed shipping fee of 22 dollars. What is the final total in dollars?",
+    "answer": 1414
+  },
+  {
+    "id": "Q034",
+    "difficulty": "medium",
+    "family": "inventory",
+    "prompt": "A warehouse starts with 57 boxes. It receives 9 boxes on each of 3 days, ships 4 boxes on each of 2 days, and discards 8 damaged boxes. How many boxes remain?",
+    "answer": 68
+  },
+  {
+    "id": "Q037",
+    "difficulty": "medium",
+    "family": "discount",
+    "prompt": "A shop sells 8 items at 540 dollars each. Apply a 25% discount to the total item price, then add a fixed shipping fee of 9 dollars. What is the final total in dollars?",
+    "answer": 3249
+  },
+  {
+    "id": "Q038",
+    "difficulty": "medium",
+    "family": "inventory",
+    "prompt": "A warehouse starts with 44 boxes. It receives 9 boxes on each of 3 days, ships 6 boxes on each of 2 days, and discards 12 damaged boxes. How many boxes remain?",
+    "answer": 47
+  },
+  {
+    "id": "Q043",
+    "difficulty": "hard",
+    "family": "subset_count",
+    "prompt": "Given the distinct numbers [18, 21, 8, 6, 13, 7, 2, 11], how many nonempty subsets have a sum of exactly 25? Each number may be used at most once; order does not matter.",
+    "answer": 2
+  },
+  {
+    "id": "Q027",
+    "difficulty": "medium",
+    "family": "discount",
+    "prompt": "A shop sells 5 items at 440 dollars each. Apply a 15% discount to the total item price, then add a fixed shipping fee of 8 dollars. What is the final total in dollars?",
+    "answer": 1878
+  }
+]
