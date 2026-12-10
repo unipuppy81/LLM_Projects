@@ -1,0 +1,15 @@
+{
+  "training_and_eval_seconds": 9.597611906999646,
+  "peak_allocated_gib_training_and_eval": 1.6528105735778809,
+  "peak_reserved_gib_training_and_eval": 3.265625,
+  "global_step": 2,
+  "train_loss": 2.592700481414795,
+  "trainer_metrics": {
+    "train_runtime": 6.528,
+    "train_samples_per_second": 2.451,
+    "train_steps_per_second": 0.306,
+    "total_flos": 27745456250880.0,
+    "train_loss": 2.592700481414795,
+    "epoch": 1.0
+  }
+}

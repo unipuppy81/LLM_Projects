@@ -1,0 +1,20 @@
+{
+  "model": "base_bf16",
+  "samples": 4,
+  "answerable": 2,
+  "impossible": 2,
+  "answerable_token_f1": 0.15637218236834055,
+  "answerable_normalized_exact_match": 0.0,
+  "impossible_exact_marker_rate": 0.0,
+  "answerable_exact_marker_rate": 0.0,
+  "hit_token_limit_count": 2,
+  "empty_predictions": 0,
+  "generation_seconds": 36.58663837399945,
+  "median_generation_seconds": 9.412225594499887,
+  "generated_tokens": 1773,
+  "generation_tokens_per_second": 48.46031444255329,
+  "model_load_seconds": 2.8655587399998694,
+  "loaded_allocated_gib": 2.8753929138183594,
+  "peak_allocated_gib_generation": 2.91731595993042,
+  "scope": "Lexical metrics and exact refusal marker only; no semantic correctness judgment"
+}

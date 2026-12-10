@@ -1,0 +1,20 @@
+{
+  "model": "lora_e1",
+  "samples": 120,
+  "answerable": 80,
+  "impossible": 40,
+  "answerable_token_f1": 0.24067243813795422,
+  "answerable_normalized_exact_match": 0.0,
+  "impossible_exact_marker_rate": 0.0,
+  "answerable_exact_marker_rate": 0.0,
+  "hit_token_limit_count": 6,
+  "empty_predictions": 0,
+  "generation_seconds": 396.5570713410016,
+  "median_generation_seconds": 1.9397298960002445,
+  "generated_tokens": 9552,
+  "generation_tokens_per_second": 24.087327374339477,
+  "model_load_seconds": 2.566071247000764,
+  "loaded_allocated_gib": 2.9441795349121094,
+  "peak_allocated_gib_generation": 2.969470500946045,
+  "scope": "Lexical metrics and exact refusal marker only; no semantic correctness judgment"
+}

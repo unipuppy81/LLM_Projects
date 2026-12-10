@@ -1,0 +1,20 @@
+{
+  "model": "base_nf4",
+  "samples": 4,
+  "answerable": 2,
+  "impossible": 2,
+  "answerable_token_f1": 0.1634616265540398,
+  "answerable_normalized_exact_match": 0.0,
+  "impossible_exact_marker_rate": 0.0,
+  "answerable_exact_marker_rate": 0.0,
+  "hit_token_limit_count": 2,
+  "empty_predictions": 0,
+  "generation_seconds": 43.13140692599882,
+  "median_generation_seconds": 11.553635181999653,
+  "generated_tokens": 1806,
+  "generation_tokens_per_second": 41.872040091309344,
+  "model_load_seconds": 4.955031808000058,
+  "loaded_allocated_gib": 1.1013097763061523,
+  "peak_allocated_gib_generation": 1.1645941734313965,
+  "scope": "Lexical metrics and exact refusal marker only; no semantic correctness judgment"
+}
