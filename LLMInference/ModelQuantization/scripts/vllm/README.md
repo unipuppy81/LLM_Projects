@@ -13,7 +13,7 @@
 
 Windows PowerShell에서 WSL이 없을 때만 `wsl --install -d Ubuntu-22.04` 실행. 재부팅 및 Ubuntu 계정 설정이 필요할 수 있다. Windows NVIDIA 드라이버는 별도로 설치/업데이트하고 WSL 내부에서 `nvidia-smi`가 작동하는지 확인한다. Linux NVIDIA 드라이버는 설치하지 않는다.
 
-Ubuntu에서 이 저장소의 `InferenceEngine/scripts/vllm` 디렉터리로 이동한 뒤 다음 명령을 실행한다. Windows 경로가 `/mnt/c/...`여도 실제 빌드 소스는 Linux 홈에 Clone한다. `bash`로 실행하므로 실행 권한을 별도로 부여할 필요는 없다.
+Ubuntu에서 이 저장소의 `LLMInference/scripts/vllm` 디렉터리로 이동한 뒤 다음 명령을 실행한다. Windows 경로가 `/mnt/c/...`여도 실제 빌드 소스는 Linux 홈에 Clone한다. `bash`로 실행하므로 실행 권한을 별도로 부여할 필요는 없다.
 
 ```bash
 bash setup_wsl.sh

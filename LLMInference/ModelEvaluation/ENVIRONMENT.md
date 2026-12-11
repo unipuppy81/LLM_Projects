@@ -40,7 +40,7 @@
 | HumanEval runner image | 미구축 |
 | Python dependencies | 전체 버전 고정 예정 |
 | Repository | `unipuppy81/LLM_Projects` |
-| Project path | `InferenceEngine/ModelEvaluation/` |
+| Project path | `LLMInference/ModelEvaluation/` |
 | Git commit (환경 확인 시점 HEAD) | `7306369a48270958b394a755edca5aeed6b976ae` |
 | Ollama API | `http://localhost:11434/api/chat` |
 
@@ -233,7 +233,7 @@ nvidia-smi
 | Context Size | 4096 |
 | Max Output Tokens | 32 |
 | Scoring | 선택지 일치 여부 |
-| Run Command | `python InferenceEngine/ModelEvaluation/scripts/evaluate_mmlu_pro.py` |
+| Run Command | `python LLMInference/ModelEvaluation/scripts/evaluate_mmlu_pro.py` |
 | Results Path | `results/mmlu_pro/20261203T141828_945250Z_qwen2.5_1.5b-instruct-fp16/` |
 
 #### Evaluation Results
@@ -295,7 +295,7 @@ nvidia-smi
 | Process Limit | 32 |
 | Execution Timeout | 5 seconds |
 | Network | Disabled |
-| Run Command | `python InferenceEngine/ModelEvaluation/scripts/evaluate_humaneval.py` |
+| Run Command | `python LLMInference/ModelEvaluation/scripts/evaluate_humaneval.py` |
 | Results Path | `results/humaneval/20261203T142656_140781Z_qwen2.5_1.5b-instruct-fp16/` |
 
 #### Evaluator Verification

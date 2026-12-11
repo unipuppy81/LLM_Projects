@@ -72,7 +72,7 @@ flowchart TD
 ## 7. Directory Structure
 
 ```text
-InferenceEngine/
+LLMInference/
 └── ModelEvaluation/
     ├── README.md
     ├── ENVIRONMENT.md
@@ -105,19 +105,19 @@ InferenceEngine/
 
 ```powershell
 # Docker 채점기 확인
-python InferenceEngine/ModelEvaluation/scripts/evaluate_humaneval.py --self-test
+python LLMInference/ModelEvaluation/scripts/evaluate_humaneval.py --self-test
 
 # 기존 전체 표본 결과 검산 (재추론하지 않음)
-python InferenceEngine/ModelEvaluation/scripts/compare_results.py
+python LLMInference/ModelEvaluation/scripts/compare_results.py
 
 # 통합 Smoke Test (벤치마크별 3문항)
-python InferenceEngine/ModelEvaluation/scripts/evaluate.py --model qwen2.5:7b-instruct-q4_K_M --limit 3
+python LLMInference/ModelEvaluation/scripts/evaluate.py --model qwen2.5:7b-instruct-q4_K_M --limit 3
 
 # 전체 표본 통합 평가 (MMLU-Pro 70, HumanEval 20)
-python InferenceEngine/ModelEvaluation/scripts/evaluate.py --model qwen2.5:7b-instruct-q4_K_M
+python LLMInference/ModelEvaluation/scripts/evaluate.py --model qwen2.5:7b-instruct-q4_K_M
 
 # 특정 벤치마크만 평가
-python InferenceEngine/ModelEvaluation/scripts/evaluate.py --model qwen2.5:7b-instruct-q4_K_M --benchmark mmlu_pro
+python LLMInference/ModelEvaluation/scripts/evaluate.py --model qwen2.5:7b-instruct-q4_K_M --benchmark mmlu_pro
 ```
 
 통합 실행기는 기존 FP16 기준 결과의 설정과 표본을 참조한다. 해당 두 실행 디렉터리와 기준 Docker 이미지 ID를 유지해야 한다. 설치 모델 태그를 정확히 지정하고, Ollama 서버 및 HumanEval용 Docker 엔진을 실행한다. `compare_results.py`의 기본 비교 대상은 기존 전체 표본 실행 8개이며 새 실행을 자동 추가하지 않는다. `evaluate.py`는 신규 실행의 기준 조건 비교에 검산 함수를 재사용한다.

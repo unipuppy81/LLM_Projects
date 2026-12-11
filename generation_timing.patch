@@ -217,7 +217,7 @@ index 0000000..eb86f93
 +from unittest.mock import patch
 +
 +from IBMTechSupport.scripts.agent.generation_timing import GenerationTiming, new_trace_id, ENV
-+from LLMInference.InferenceEngine.scripts.summarize_generation_timing import analyze
++from LLMInference.vllm_internals.scripts.summarize_generation_timing import analyze
 +
 +
 +class Tensor:
@@ -292,11 +292,10 @@ index 0000000..eb86f93
 +
 +if __name__ == "__main__":
 +    unittest.main()
-diff --git a/LLMInference/InferenceEngine/scripts/summarize_generation_timing.py b/LLMInference/InferenceEngine/scripts/summarize_generation_timing.py
-new file mode 100644
+diff --git a/LLMInference/vllm_internals/scripts/summarize_generation_timing.py b/LLMInference/vllm_internals/scripts/summarize_generation_timing.py
 index 0000000..562d5da
 --- /dev/null
-+++ b/LLMInference/InferenceEngine/scripts/summarize_generation_timing.py
++++ b/LLMInference/vllm_internals/scripts/summarize_generation_timing.py
 @@ -0,0 +1,80 @@
 +"""Controller 생성 계측 JSONL을 요청 및 생성 필드별로 집계한다."""
 +from __future__ import annotations

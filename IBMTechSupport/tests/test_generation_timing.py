@@ -7,7 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from IBMTechSupport.scripts.agent.generation_timing import GenerationTiming, new_trace_id, ENV
-from LLMInference.InferenceEngine.scripts.summarize_generation_timing import analyze
+from LLMInference.vllm_internals.scripts.summarize_generation_timing import analyze
 
 
 class Tensor:

@@ -164,7 +164,7 @@ Ollama에서 Qwen2.5-Instruct 모델의 지식·추론 및 코드 생성 성능�
 
 ## 6. 원본 결과 경로
 
-`InferenceEngine/ModelEvaluation/` 기준 상대 경로.
+`LLMInference/ModelEvaluation/` 기준 상대 경로.
 
 | Model / Precision | MMLU-Pro | HumanEval |
 |---|---|---|
@@ -201,7 +201,7 @@ Ollama에서 Qwen2.5-Instruct 모델의 지식·추론 및 코드 생성 성능�
 | 평가 실행 당시 모델 digest | config.json에 누락, 확인 불가 |
 | 모델 재추론 및 HumanEval 테스트 재실행 | 수행하지 않음 |
 
-검증 명령: `python InferenceEngine/ModelEvaluation/scripts/compare_results.py`.
+검증 명령: `python LLMInference/ModelEvaluation/scripts/compare_results.py`.
 검증 자료: [VERIFICATION.md](results/comparison/20261203T151553_442998Z/VERIFICATION.md), [failure_cases.json](results/comparison/20261203T151553_442998Z/failure_cases.json). 검증 보고서는 저장된 기록의 내부 일관성 및 채점 결과 검산이다. 누락된 실행 시점 모델 digest 및 GPU 상태까지 보장하지 않는다.
 
 ### 8.2 추출 실패 9건 전수 검토
@@ -309,7 +309,7 @@ while n != 0:
 | Benchmark | both |
 | Limit | 3 per benchmark |
 | Integrated status | PASSED |
-| Command | `python InferenceEngine/ModelEvaluation/scripts/evaluate.py --model qwen2.5:7b-instruct-q4_K_M --limit 3` |
+| Command | `python LLMInference/ModelEvaluation/scripts/evaluate.py --model qwen2.5:7b-instruct-q4_K_M --limit 3` |
 
 | Metric | MMLU-Pro | HumanEval |
 |---|---:|---:|

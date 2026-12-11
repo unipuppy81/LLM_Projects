@@ -135,10 +135,10 @@ VLLM_USE_V1=1 vllm serve Qwen/Qwen2.5-1.5B-Instruct \
 WSL 클라이언트 (저장소 루트, 가상환경 활성화):
 
 ```bash
-python LLMInference/InferenceEngine/scripts/benchmark_serving.py model \
+python LLMInference/vllm_internals/scripts/benchmark_serving.py model \
   --prompt "The capital of South Korea is" --warmup 5 --requests 30 \
   --output-tokens 128 --gpu-interval 0.2 \
-  --output LLMInference/InferenceEngine/data/vllm_serving_baseline.json
+  --output LLMInference/vllm_internals/data/vllm_serving_baseline.json
 ```
 
 Windows 서버 실행 (vLLM 종료 후):
@@ -151,9 +151,9 @@ cd C:\Projects\LLM_Projects
 Windows 클라이언트:
 
 ```powershell
-.\.venv\Scripts\python.exe LLMInference/InferenceEngine/scripts/benchmark_serving.py ibm `
+.\.venv\Scripts\python.exe LLMInference/vllm_internals/scripts/benchmark_serving.py ibm `
     --question "Does StoredIQ support TLS 1.2?" --warmup 5 --requests 30 `
-    --gpu-interval 0.2 --output LLMInference/InferenceEngine/data/ibm_serving_baseline.json
+    --gpu-interval 0.2 --output LLMInference/vllm_internals/data/ibm_serving_baseline.json
 ```
 
 ## IBM 내부 계측 환경
@@ -163,7 +163,7 @@ Windows 클라이언트:
 ```powershell
 $env:PYTHONPATH = "$PWD\IBMTechSupport\scripts;$PWD"
 .\.venv\Scripts\python.exe -m unittest discover -s IBMTechSupport/tests -p test_generation_timing.py -v
-$env:IBM_GENERATION_TIMING_FILE = "$PWD\LLMInference\InferenceEngine\data\ibm_generation_timing.jsonl"
+$env:IBM_GENERATION_TIMING_FILE = "$PWD\LLMInference\vllm_internals\data\ibm_generation_timing.jsonl"
 .\.venv\Scripts\python.exe -m uvicorn agent.serve_agent:app --app-dir IBMTechSupport/scripts --host 127.0.0.1 --port 8000
 ```
 
@@ -173,9 +173,9 @@ $env:IBM_GENERATION_TIMING_FILE = "$PWD\LLMInference\InferenceEngine\data\ibm_ge
 for ($i = 1; $i -le 2; $i++) {
     .\.venv\Scripts\python.exe IBMTechSupport/scripts/agent/check_streaming.py --question "Does StoredIQ support TLS 1.2?"
 }
-.\.venv\Scripts\python.exe LLMInference/InferenceEngine/scripts/summarize_generation_timing.py `
-    --input LLMInference/InferenceEngine/data/ibm_generation_timing.jsonl `
-    --skip-requests 1 --output LLMInference/InferenceEngine/data/ibm_generation_summary.json
+.\.venv\Scripts\python.exe LLMInference/vllm_internals/scripts/summarize_generation_timing.py `
+    --input LLMInference/vllm_internals/data/ibm_generation_timing.jsonl `
+    --skip-requests 1 --output LLMInference/vllm_internals/data/ibm_generation_summary.json
 ```
 
 단위 테스트 7개 통과. 계측은 CPU Streamer 수신 시각 기준이며 출력 EOS를 포함한다. 검증 분류 모델, 검색 및 토크나이징은 계측 범위 밖이다. 실험 로그상 GPU 전력 제한은 vLLM 초기 350W, 이후 200W로 다르게 관측되었다. 측정 전체 기간의 전력·클럭·백그라운드 부하는 고정되었다고 확인할 수 없다.

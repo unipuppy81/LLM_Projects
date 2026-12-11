@@ -2,7 +2,7 @@
 import json
 import unittest
 import httpx
-from benchmark_serving import model_request, ibm_request, summarize, distribution
+from LLMInference.vllm_internals.scripts.benchmark_serving import model_request, ibm_request, summarize, distribution
 
 
 def frame(data, event=None):

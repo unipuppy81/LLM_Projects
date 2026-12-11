@@ -11,7 +11,7 @@
 | HumanEval | 2/3 (66.67%) |
 | API Errors / Unparsed / Runner Errors / Timeout | 0 / 0 / 0 / 0 |
 | Integrated Status | PASSED |
-| Run Command | `python InferenceEngine/ModelEvaluation/scripts/evaluate.py --model qwen2.5:7b-instruct-q4_K_M --limit 3` |
+| Run Command | `python LLMInference/ModelEvaluation/scripts/evaluate.py --model qwen2.5:7b-instruct-q4_K_M --limit 3` |
 | Results Path | `results/integrated/20261203T152443_693891Z_qwen2.5_7b-instruct-q4_K_M/` |
 
 - 기존 8개 전체 표본 평가의 검산 및 비교 조건 12/12 PASS.
