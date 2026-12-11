@@ -1,0 +1,110 @@
+{
+  "model": "ibm-granite/granite-3.0-1b-a400m-instruct",
+  "revision": "ffec3c35bdfd97a06f0b4cd5fcc92cd9b1584445",
+  "layer": 1,
+  "torch_version": "2.8.0+cu128",
+  "transformers_version": "4.57.3",
+  "device": "NVIDIA GeForce RTX 3080 Ti",
+  "dtype": "bfloat16",
+  "seed": 42,
+  "warmup": 10,
+  "repeats": 10,
+  "rows": [
+    1,
+    512
+  ],
+  "topk": [
+    1,
+    8,
+    32
+  ],
+  "deterministic_algorithms": false,
+  "cublas_workspace_config": ":4096:8",
+  "scope": "single trained MoE block; no full-model generation",
+  "cases": [
+    {
+      "rows": 1,
+      "topk": 1,
+      "method": "transformers",
+      "nvtx": "M1_K1_transformers",
+      "repeats": 10
+    },
+    {
+      "rows": 1,
+      "topk": 1,
+      "method": "direct_sparse",
+      "nvtx": "M1_K1_direct_sparse",
+      "repeats": 10
+    },
+    {
+      "rows": 1,
+      "topk": 8,
+      "method": "transformers",
+      "nvtx": "M1_K8_transformers",
+      "repeats": 10
+    },
+    {
+      "rows": 1,
+      "topk": 8,
+      "method": "direct_sparse",
+      "nvtx": "M1_K8_direct_sparse",
+      "repeats": 10
+    },
+    {
+      "rows": 1,
+      "topk": 32,
+      "method": "transformers",
+      "nvtx": "M1_K32_transformers",
+      "repeats": 10
+    },
+    {
+      "rows": 1,
+      "topk": 32,
+      "method": "direct_sparse",
+      "nvtx": "M1_K32_direct_sparse",
+      "repeats": 10
+    },
+    {
+      "rows": 512,
+      "topk": 1,
+      "method": "transformers",
+      "nvtx": "M512_K1_transformers",
+      "repeats": 10
+    },
+    {
+      "rows": 512,
+      "topk": 1,
+      "method": "direct_sparse",
+      "nvtx": "M512_K1_direct_sparse",
+      "repeats": 10
+    },
+    {
+      "rows": 512,
+      "topk": 8,
+      "method": "transformers",
+      "nvtx": "M512_K8_transformers",
+      "repeats": 10
+    },
+    {
+      "rows": 512,
+      "topk": 8,
+      "method": "direct_sparse",
+      "nvtx": "M512_K8_direct_sparse",
+      "repeats": 10
+    },
+    {
+      "rows": 512,
+      "topk": 32,
+      "method": "transformers",
+      "nvtx": "M512_K32_transformers",
+      "repeats": 10
+    },
+    {
+      "rows": 512,
+      "topk": 32,
+      "method": "direct_sparse",
+      "nvtx": "M512_K32_direct_sparse",
+      "repeats": 10
+    }
+  ]
+}

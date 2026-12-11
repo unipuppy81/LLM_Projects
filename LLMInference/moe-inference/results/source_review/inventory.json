@@ -1,0 +1,138 @@
+[
+  {
+    "family": "Mixtral",
+    "path": "/home/user_uni/llm-workspace/.venv/lib/python3.10/site-packages/transformers/models/mixtral/modeling_mixtral.py",
+    "symbols": [
+      {
+        "name": "MixtralSparseMoeBlock",
+        "start_line": 75,
+        "end_line": 139
+      },
+      {
+        "name": "load_balancing_loss_func",
+        "start_line": 483,
+        "end_line": 562
+      }
+    ],
+    "sha256": "a616c2acb940c92cefe4c722f75858d4dad5ba2af89ab0a860404e88527e041e",
+    "status": "ok",
+    "excerpt": "mixtral.txt"
+  },
+  {
+    "family": "Qwen3-MoE",
+    "path": "/home/user_uni/llm-workspace/.venv/lib/python3.10/site-packages/transformers/models/qwen3_moe/modeling_qwen3_moe.py",
+    "symbols": [
+      {
+        "name": "Qwen3MoeAttention",
+        "start_line": 122,
+        "end_line": 194
+      },
+      {
+        "name": "Qwen3MoeMLP",
+        "start_line": 197,
+        "end_line": 210
+      },
+      {
+        "name": "Qwen3MoeSparseMoeBlock",
+        "start_line": 213,
+        "end_line": 264
+      },
+      {
+        "name": "Qwen3MoeRMSNorm",
+        "start_line": 267,
+        "end_line": 285
+      },
+      {
+        "name": "Qwen3MoeDecoderLayer",
+        "start_line": 288,
+        "end_line": 365
+      },
+      {
+        "name": "Qwen3MoeRotaryEmbedding",
+        "start_line": 368,
+        "end_line": 401
+      },
+      {
+        "name": "load_balancing_loss_func",
+        "start_line": 506,
+        "end_line": 585
+      },
+      {
+        "name": "Qwen3MoeForQuestionAnswering",
+        "start_line": 701,
+        "end_line": 702
+      }
+    ],
+    "sha256": "df0dd942b9a393a999d21a6064fd61c9be026b49a47d13d2f592a3258043cfa7",
+    "status": "ok",
+    "excerpt": "qwen3_moe.txt"
+  },
+  {
+    "family": "DeepSeek-V3",
+    "path": "/home/user_uni/llm-workspace/.venv/lib/python3.10/site-packages/transformers/models/deepseek_v3/modeling_deepseek_v3.py",
+    "symbols": [
+      {
+        "name": "DeepseekV3TopkRouter",
+        "start_line": 109,
+        "end_line": 153
+      },
+      {
+        "name": "DeepseekV3MoE",
+        "start_line": 156,
+        "end_line": 208
+      }
+    ],
+    "sha256": "6ccc6379a1d931746ec156e67dd2a78a8c102a9c12af12e968028a03f8a00689",
+    "status": "ok",
+    "excerpt": "deepseek_v3.txt"
+  },
+  {
+    "family": "Granite-MoE",
+    "path": "/home/user_uni/llm-workspace/.venv/lib/python3.10/site-packages/transformers/models/granitemoe/modeling_granitemoe.py",
+    "symbols": [
+      {
+        "name": "load_balancing_loss_func",
+        "start_line": 45,
+        "end_line": 128
+      },
+      {
+        "name": "GraniteMoeRMSNorm",
+        "start_line": 132,
+        "end_line": 149
+      },
+      {
+        "name": "GraniteMoeRotaryEmbedding",
+        "start_line": 153,
+        "end_line": 186
+      },
+      {
+        "name": "GraniteMoeParallelExperts",
+        "start_line": 226,
+        "end_line": 268
+      },
+      {
+        "name": "GraniteMoeTopKGating",
+        "start_line": 272,
+        "end_line": 317
+      },
+      {
+        "name": "GraniteMoeMoE",
+        "start_line": 320,
+        "end_line": 373
+      },
+      {
+        "name": "GraniteMoeAttention",
+        "start_line": 391,
+        "end_line": 475
+      },
+      {
+        "name": "GraniteMoeDecoderLayer",
+        "start_line": 505,
+        "end_line": 591
+      }
+    ],
+    "sha256": "6bd8829f07902a061168d0f600774b95fca9382aa9e102a6c1def37f95b614ed",
+    "status": "ok",
+    "excerpt": "granite_moe.txt"
+  }
+]

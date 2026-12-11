@@ -1,0 +1,1316 @@
+[
+  {
+    "size": 224,
+    "image_count": 1,
+    "variant": "original",
+    "repeat": 1,
+    "question": "What colors are the squares in the images? List one English color per image in order, separated by commas. No other words.",
+    "grid": [
+      [
+        1,
+        16,
+        16
+      ]
+    ],
+    "visual_tokens": 64,
+    "input_tokens": 111,
+    "expected": [
+      "red"
+    ],
+    "answer": "red",
+    "output_ids": [
+      1151,
+      151645
+    ],
+    "generated_tokens": 2,
+    "correct": true,
+    "expected_prefix": true,
+    "eos_reached": true,
+    "reached_limit": false,
+    "original_output_match": true
+  },
+  {
+    "size": 224,
+    "image_count": 1,
+    "variant": "original",
+    "repeat": 2,
+    "question": "What colors are the squares in the images? List one English color per image in order, separated by commas. No other words.",
+    "grid": [
+      [
+        1,
+        16,
+        16
+      ]
+    ],
+    "visual_tokens": 64,
+    "input_tokens": 111,
+    "expected": [
+      "red"
+    ],
+    "answer": "red",
+    "output_ids": [
+      1151,
+      151645
+    ],
+    "generated_tokens": 2,
+    "correct": true,
+    "expected_prefix": true,
+    "eos_reached": true,
+    "reached_limit": false,
+    "original_output_match": true
+  },
+  {
+    "size": 224,
+    "image_count": 1,
+    "variant": "original",
+    "repeat": 3,
+    "question": "What colors are the squares in the images? List one English color per image in order, separated by commas. No other words.",
+    "grid": [
+      [
+        1,
+        16,
+        16
+      ]
+    ],
+    "visual_tokens": 64,
+    "input_tokens": 111,
+    "expected": [
+      "red"
+    ],
+    "answer": "red",
+    "output_ids": [
+      1151,
+      151645
+    ],
+    "generated_tokens": 2,
+    "correct": true,
+    "expected_prefix": true,
+    "eos_reached": true,
+    "reached_limit": false,
+    "original_output_match": true
+  },
+  {
+    "size": 224,
+    "image_count": 1,
+    "variant": "count_specific",
+    "repeat": 1,
+    "question": "What color is the square? Answer with one English color word only.",
+    "grid": [
+      [
+        1,
+        16,
+        16
+      ]
+    ],
+    "visual_tokens": 64,
+    "input_tokens": 99,
+    "expected": [
+      "red"
+    ],
+    "answer": "Red",
+    "output_ids": [
+      6033,
+      151645
+    ],
+    "generated_tokens": 2,
+    "correct": true,
+    "expected_prefix": true,
+    "eos_reached": true,
+    "reached_limit": false,
+    "original_output_match": false
+  },
+  {
+    "size": 224,
+    "image_count": 1,
+    "variant": "count_specific",
+    "repeat": 2,
+    "question": "What color is the square? Answer with one English color word only.",
+    "grid": [
+      [
+        1,
+        16,
+        16
+      ]
+    ],
+    "visual_tokens": 64,
+    "input_tokens": 99,
+    "expected": [
+      "red"
+    ],
+    "answer": "Red",
+    "output_ids": [
+      6033,
+      151645
+    ],
+    "generated_tokens": 2,
+    "correct": true,
+    "expected_prefix": true,
+    "eos_reached": true,
+    "reached_limit": false,
+    "original_output_match": false
+  },
+  {
+    "size": 224,
+    "image_count": 1,
+    "variant": "count_specific",
+    "repeat": 3,
+    "question": "What color is the square? Answer with one English color word only.",
+    "grid": [
+      [
+        1,
+        16,
+        16
+      ]
+    ],
+    "visual_tokens": 64,
+    "input_tokens": 99,
+    "expected": [
+      "red"
+    ],
+    "answer": "Red",
+    "output_ids": [
+      6033,
+      151645
+    ],
+    "generated_tokens": 2,
+    "correct": true,
+    "expected_prefix": true,
+    "eos_reached": true,
+    "reached_limit": false,
+    "original_output_match": false
+  },
+  {
+    "size": 448,
+    "image_count": 1,
+    "variant": "original",
+    "repeat": 1,
+    "question": "What colors are the squares in the images? List one English color per image in order, separated by commas. No other words.",
+    "grid": [
+      [
+        1,
+        32,
+        32
+      ]
+    ],
+    "visual_tokens": 256,
+    "input_tokens": 303,
+    "expected": [
+      "red"
+    ],
+    "answer": "red",
+    "output_ids": [
+      1151,
+      151645
+    ],
+    "generated_tokens": 2,
+    "correct": true,
+    "expected_prefix": true,
+    "eos_reached": true,
+    "reached_limit": false,
+    "original_output_match": true
+  },
+  {
+    "size": 448,
+    "image_count": 1,
+    "variant": "original",
+    "repeat": 2,
+    "question": "What colors are the squares in the images? List one English color per image in order, separated by commas. No other words.",
+    "grid": [
+      [
+        1,
+        32,
+        32
+      ]
+    ],
+    "visual_tokens": 256,
+    "input_tokens": 303,
+    "expected": [
+      "red"
+    ],
+    "answer": "red",
+    "output_ids": [
+      1151,
+      151645
+    ],
+    "generated_tokens": 2,
+    "correct": true,
+    "expected_prefix": true,
+    "eos_reached": true,
+    "reached_limit": false,
+    "original_output_match": true
+  },
+  {
+    "size": 448,
+    "image_count": 1,
+    "variant": "original",
+    "repeat": 3,
+    "question": "What colors are the squares in the images? List one English color per image in order, separated by commas. No other words.",
+    "grid": [
+      [
+        1,
+        32,
+        32
+      ]
+    ],
+    "visual_tokens": 256,
+    "input_tokens": 303,
+    "expected": [
+      "red"
+    ],
+    "answer": "red",
+    "output_ids": [
+      1151,
+      151645
+    ],
+    "generated_tokens": 2,
+    "correct": true,
+    "expected_prefix": true,
+    "eos_reached": true,
+    "reached_limit": false,
+    "original_output_match": true
+  },
+  {
+    "size": 448,
+    "image_count": 1,
+    "variant": "count_specific",
+    "repeat": 1,
+    "question": "What color is the square? Answer with one English color word only.",
+    "grid": [
+      [
+        1,
+        32,
+        32
+      ]
+    ],
+    "visual_tokens": 256,
+    "input_tokens": 291,
+    "expected": [
+      "red"
+    ],
+    "answer": "Red",
+    "output_ids": [
+      6033,
+      151645
+    ],
+    "generated_tokens": 2,
+    "correct": true,
+    "expected_prefix": true,
+    "eos_reached": true,
+    "reached_limit": false,
+    "original_output_match": false
+  },
+  {
+    "size": 448,
+    "image_count": 1,
+    "variant": "count_specific",
+    "repeat": 2,
+    "question": "What color is the square? Answer with one English color word only.",
+    "grid": [
+      [
+        1,
+        32,
+        32
+      ]
+    ],
+    "visual_tokens": 256,
+    "input_tokens": 291,
+    "expected": [
+      "red"
+    ],
+    "answer": "Red",
+    "output_ids": [
+      6033,
+      151645
+    ],
+    "generated_tokens": 2,
+    "correct": true,
+    "expected_prefix": true,
+    "eos_reached": true,
+    "reached_limit": false,
+    "original_output_match": false
+  },
+  {
+    "size": 448,
+    "image_count": 1,
+    "variant": "count_specific",
+    "repeat": 3,
+    "question": "What color is the square? Answer with one English color word only.",
+    "grid": [
+      [
+        1,
+        32,
+        32
+      ]
+    ],
+    "visual_tokens": 256,
+    "input_tokens": 291,
+    "expected": [
+      "red"
+    ],
+    "answer": "Red",
+    "output_ids": [
+      6033,
+      151645
+    ],
+    "generated_tokens": 2,
+    "correct": true,
+    "expected_prefix": true,
+    "eos_reached": true,
+    "reached_limit": false,
+    "original_output_match": false
+  },
+  {
+    "size": 672,
+    "image_count": 1,
+    "variant": "original",
+    "repeat": 1,
+    "question": "What colors are the squares in the images? List one English color per image in order, separated by commas. No other words.",
+    "grid": [
+      [
+        1,
+        48,
+        48
+      ]
+    ],
+    "visual_tokens": 576,
+    "input_tokens": 623,
+    "expected": [
+      "red"
+    ],
+    "answer": "red",
+    "output_ids": [
+      1151,
+      151645
+    ],
+    "generated_tokens": 2,
+    "correct": true,
+    "expected_prefix": true,
+    "eos_reached": true,
+    "reached_limit": false,
+    "original_output_match": true
+  },
+  {
+    "size": 672,
+    "image_count": 1,
+    "variant": "original",
+    "repeat": 2,
+    "question": "What colors are the squares in the images? List one English color per image in order, separated by commas. No other words.",
+    "grid": [
+      [
+        1,
+        48,
+        48
+      ]
+    ],
+    "visual_tokens": 576,
+    "input_tokens": 623,
+    "expected": [
+      "red"
+    ],
+    "answer": "red",
+    "output_ids": [
+      1151,
+      151645
+    ],
+    "generated_tokens": 2,
+    "correct": true,
+    "expected_prefix": true,
+    "eos_reached": true,
+    "reached_limit": false,
+    "original_output_match": true
+  },
+  {
+    "size": 672,
+    "image_count": 1,
+    "variant": "original",
+    "repeat": 3,
+    "question": "What colors are the squares in the images? List one English color per image in order, separated by commas. No other words.",
+    "grid": [
+      [
+        1,
+        48,
+        48
+      ]
+    ],
+    "visual_tokens": 576,
+    "input_tokens": 623,
+    "expected": [
+      "red"
+    ],
+    "answer": "red",
+    "output_ids": [
+      1151,
+      151645
+    ],
+    "generated_tokens": 2,
+    "correct": true,
+    "expected_prefix": true,
+    "eos_reached": true,
+    "reached_limit": false,
+    "original_output_match": true
+  },
+  {
+    "size": 672,
+    "image_count": 1,
+    "variant": "count_specific",
+    "repeat": 1,
+    "question": "What color is the square? Answer with one English color word only.",
+    "grid": [
+      [
+        1,
+        48,
+        48
+      ]
+    ],
+    "visual_tokens": 576,
+    "input_tokens": 611,
+    "expected": [
+      "red"
+    ],
+    "answer": "Red",
+    "output_ids": [
+      6033,
+      151645
+    ],
+    "generated_tokens": 2,
+    "correct": true,
+    "expected_prefix": true,
+    "eos_reached": true,
+    "reached_limit": false,
+    "original_output_match": false
+  },
+  {
+    "size": 672,
+    "image_count": 1,
+    "variant": "count_specific",
+    "repeat": 2,
+    "question": "What color is the square? Answer with one English color word only.",
+    "grid": [
+      [
+        1,
+        48,
+        48
+      ]
+    ],
+    "visual_tokens": 576,
+    "input_tokens": 611,
+    "expected": [
+      "red"
+    ],
+    "answer": "Red",
+    "output_ids": [
+      6033,
+      151645
+    ],
+    "generated_tokens": 2,
+    "correct": true,
+    "expected_prefix": true,
+    "eos_reached": true,
+    "reached_limit": false,
+    "original_output_match": false
+  },
+  {
+    "size": 672,
+    "image_count": 1,
+    "variant": "count_specific",
+    "repeat": 3,
+    "question": "What color is the square? Answer with one English color word only.",
+    "grid": [
+      [
+        1,
+        48,
+        48
+      ]
+    ],
+    "visual_tokens": 576,
+    "input_tokens": 611,
+    "expected": [
+      "red"
+    ],
+    "answer": "Red",
+    "output_ids": [
+      6033,
+      151645
+    ],
+    "generated_tokens": 2,
+    "correct": true,
+    "expected_prefix": true,
+    "eos_reached": true,
+    "reached_limit": false,
+    "original_output_match": false
+  },
+  {
+    "size": 896,
+    "image_count": 1,
+    "variant": "original",
+    "repeat": 1,
+    "question": "What colors are the squares in the images? List one English color per image in order, separated by commas. No other words.",
+    "grid": [
+      [
+        1,
+        64,
+        64
+      ]
+    ],
+    "visual_tokens": 1024,
+    "input_tokens": 1071,
+    "expected": [
+      "red"
+    ],
+    "answer": "red, red, red, red, red, red, red, red,",
+    "output_ids": [
+      1151,
+      11,
+      2518,
+      11,
+      2518,
+      11,
+      2518,
+      11,
+      2518,
+      11,
+      2518,
+      11,
+      2518,
+      11,
+      2518,
+      11
+    ],
+    "generated_tokens": 16,
+    "correct": false,
+    "expected_prefix": true,
+    "eos_reached": false,
+    "reached_limit": true,
+    "original_output_match": true
+  },
+  {
+    "size": 896,
+    "image_count": 1,
+    "variant": "original",
+    "repeat": 2,
+    "question": "What colors are the squares in the images? List one English color per image in order, separated by commas. No other words.",
+    "grid": [
+      [
+        1,
+        64,
+        64
+      ]
+    ],
+    "visual_tokens": 1024,
+    "input_tokens": 1071,
+    "expected": [
+      "red"
+    ],
+    "answer": "red, red, red, red, red, red, red, red,",
+    "output_ids": [
+      1151,
+      11,
+      2518,
+      11,
+      2518,
+      11,
+      2518,
+      11,
+      2518,
+      11,
+      2518,
+      11,
+      2518,
+      11,
+      2518,
+      11
+    ],
+    "generated_tokens": 16,
+    "correct": false,
+    "expected_prefix": true,
+    "eos_reached": false,
+    "reached_limit": true,
+    "original_output_match": true
+  },
+  {
+    "size": 896,
+    "image_count": 1,
+    "variant": "original",
+    "repeat": 3,
+    "question": "What colors are the squares in the images? List one English color per image in order, separated by commas. No other words.",
+    "grid": [
+      [
+        1,
+        64,
+        64
+      ]
+    ],
+    "visual_tokens": 1024,
+    "input_tokens": 1071,
+    "expected": [
+      "red"
+    ],
+    "answer": "red, red, red, red, red, red, red, red,",
+    "output_ids": [
+      1151,
+      11,
+      2518,
+      11,
+      2518,
+      11,
+      2518,
+      11,
+      2518,
+      11,
+      2518,
+      11,
+      2518,
+      11,
+      2518,
+      11
+    ],
+    "generated_tokens": 16,
+    "correct": false,
+    "expected_prefix": true,
+    "eos_reached": false,
+    "reached_limit": true,
+    "original_output_match": true
+  },
+  {
+    "size": 896,
+    "image_count": 1,
+    "variant": "count_specific",
+    "repeat": 1,
+    "question": "What color is the square? Answer with one English color word only.",
+    "grid": [
+      [
+        1,
+        64,
+        64
+      ]
+    ],
+    "visual_tokens": 1024,
+    "input_tokens": 1059,
+    "expected": [
+      "red"
+    ],
+    "answer": "Red",
+    "output_ids": [
+      6033,
+      151645
+    ],
+    "generated_tokens": 2,
+    "correct": true,
+    "expected_prefix": true,
+    "eos_reached": true,
+    "reached_limit": false,
+    "original_output_match": false
+  },
+  {
+    "size": 896,
+    "image_count": 1,
+    "variant": "count_specific",
+    "repeat": 2,
+    "question": "What color is the square? Answer with one English color word only.",
+    "grid": [
+      [
+        1,
+        64,
+        64
+      ]
+    ],
+    "visual_tokens": 1024,
+    "input_tokens": 1059,
+    "expected": [
+      "red"
+    ],
+    "answer": "Red",
+    "output_ids": [
+      6033,
+      151645
+    ],
+    "generated_tokens": 2,
+    "correct": true,
+    "expected_prefix": true,
+    "eos_reached": true,
+    "reached_limit": false,
+    "original_output_match": false
+  },
+  {
+    "size": 896,
+    "image_count": 1,
+    "variant": "count_specific",
+    "repeat": 3,
+    "question": "What color is the square? Answer with one English color word only.",
+    "grid": [
+      [
+        1,
+        64,
+        64
+      ]
+    ],
+    "visual_tokens": 1024,
+    "input_tokens": 1059,
+    "expected": [
+      "red"
+    ],
+    "answer": "Red",
+    "output_ids": [
+      6033,
+      151645
+    ],
+    "generated_tokens": 2,
+    "correct": true,
+    "expected_prefix": true,
+    "eos_reached": true,
+    "reached_limit": false,
+    "original_output_match": false
+  },
+  {
+    "size": 448,
+    "image_count": 2,
+    "variant": "original",
+    "repeat": 1,
+    "question": "What colors are the squares in the images? List one English color per image in order, separated by commas. No other words.",
+    "grid": [
+      [
+        1,
+        32,
+        32
+      ],
+      [
+        1,
+        32,
+        32
+      ]
+    ],
+    "visual_tokens": 512,
+    "input_tokens": 561,
+    "expected": [
+      "red",
+      "blue"
+    ],
+    "answer": "red, blue",
+    "output_ids": [
+      1151,
+      11,
+      6303,
+      151645
+    ],
+    "generated_tokens": 4,
+    "correct": true,
+    "expected_prefix": true,
+    "eos_reached": true,
+    "reached_limit": false,
+    "original_output_match": true
+  },
+  {
+    "size": 448,
+    "image_count": 2,
+    "variant": "original",
+    "repeat": 2,
+    "question": "What colors are the squares in the images? List one English color per image in order, separated by commas. No other words.",
+    "grid": [
+      [
+        1,
+        32,
+        32
+      ],
+      [
+        1,
+        32,
+        32
+      ]
+    ],
+    "visual_tokens": 512,
+    "input_tokens": 561,
+    "expected": [
+      "red",
+      "blue"
+    ],
+    "answer": "red, blue",
+    "output_ids": [
+      1151,
+      11,
+      6303,
+      151645
+    ],
+    "generated_tokens": 4,
+    "correct": true,
+    "expected_prefix": true,
+    "eos_reached": true,
+    "reached_limit": false,
+    "original_output_match": true
+  },
+  {
+    "size": 448,
+    "image_count": 2,
+    "variant": "original",
+    "repeat": 3,
+    "question": "What colors are the squares in the images? List one English color per image in order, separated by commas. No other words.",
+    "grid": [
+      [
+        1,
+        32,
+        32
+      ],
+      [
+        1,
+        32,
+        32
+      ]
+    ],
+    "visual_tokens": 512,
+    "input_tokens": 561,
+    "expected": [
+      "red",
+      "blue"
+    ],
+    "answer": "red, blue",
+    "output_ids": [
+      1151,
+      11,
+      6303,
+      151645
+    ],
+    "generated_tokens": 4,
+    "correct": true,
+    "expected_prefix": true,
+    "eos_reached": true,
+    "reached_limit": false,
+    "original_output_match": true
+  },
+  {
+    "size": 448,
+    "image_count": 2,
+    "variant": "count_specific",
+    "repeat": 1,
+    "question": "There are exactly 2 images, each containing one colored square. List exactly 2 English color words, one per image in order, separated by commas. No other words.",
+    "grid": [
+      [
+        1,
+        32,
+        32
+      ],
+      [
+        1,
+        32,
+        32
+      ]
+    ],
+    "visual_tokens": 512,
+    "input_tokens": 570,
+    "expected": [
+      "red",
+      "blue"
+    ],
+    "answer": "Red, Blue",
+    "output_ids": [
+      6033,
+      11,
+      8697,
+      151645
+    ],
+    "generated_tokens": 4,
+    "correct": true,
+    "expected_prefix": true,
+    "eos_reached": true,
+    "reached_limit": false,
+    "original_output_match": false
+  },
+  {
+    "size": 448,
+    "image_count": 2,
+    "variant": "count_specific",
+    "repeat": 2,
+    "question": "There are exactly 2 images, each containing one colored square. List exactly 2 English color words, one per image in order, separated by commas. No other words.",
+    "grid": [
+      [
+        1,
+        32,
+        32
+      ],
+      [
+        1,
+        32,
+        32
+      ]
+    ],
+    "visual_tokens": 512,
+    "input_tokens": 570,
+    "expected": [
+      "red",
+      "blue"
+    ],
+    "answer": "Red, Blue",
+    "output_ids": [
+      6033,
+      11,
+      8697,
+      151645
+    ],
+    "generated_tokens": 4,
+    "correct": true,
+    "expected_prefix": true,
+    "eos_reached": true,
+    "reached_limit": false,
+    "original_output_match": false
+  },
+  {
+    "size": 448,
+    "image_count": 2,
+    "variant": "count_specific",
+    "repeat": 3,
+    "question": "There are exactly 2 images, each containing one colored square. List exactly 2 English color words, one per image in order, separated by commas. No other words.",
+    "grid": [
+      [
+        1,
+        32,
+        32
+      ],
+      [
+        1,
+        32,
+        32
+      ]
+    ],
+    "visual_tokens": 512,
+    "input_tokens": 570,
+    "expected": [
+      "red",
+      "blue"
+    ],
+    "answer": "Red, Blue",
+    "output_ids": [
+      6033,
+      11,
+      8697,
+      151645
+    ],
+    "generated_tokens": 4,
+    "correct": true,
+    "expected_prefix": true,
+    "eos_reached": true,
+    "reached_limit": false,
+    "original_output_match": false
+  },
+  {
+    "size": 448,
+    "image_count": 4,
+    "variant": "original",
+    "repeat": 1,
+    "question": "What colors are the squares in the images? List one English color per image in order, separated by commas. No other words.",
+    "grid": [
+      [
+        1,
+        32,
+        32
+      ],
+      [
+        1,
+        32,
+        32
+      ],
+      [
+        1,
+        32,
+        32
+      ],
+      [
+        1,
+        32,
+        32
+      ]
+    ],
+    "visual_tokens": 1024,
+    "input_tokens": 1077,
+    "expected": [
+      "red",
+      "blue",
+      "green",
+      "yellow"
+    ],
+    "answer": "red, blue, green, yellow",
+    "output_ids": [
+      1151,
+      11,
+      6303,
+      11,
+      6176,
+      11,
+      13753,
+      151645
+    ],
+    "generated_tokens": 8,
+    "correct": true,
+    "expected_prefix": true,
+    "eos_reached": true,
+    "reached_limit": false,
+    "original_output_match": true
+  },
+  {
+    "size": 448,
+    "image_count": 4,
+    "variant": "original",
+    "repeat": 2,
+    "question": "What colors are the squares in the images? List one English color per image in order, separated by commas. No other words.",
+    "grid": [
+      [
+        1,
+        32,
+        32
+      ],
+      [
+        1,
+        32,
+        32
+      ],
+      [
+        1,
+        32,
+        32
+      ],
+      [
+        1,
+        32,
+        32
+      ]
+    ],
+    "visual_tokens": 1024,
+    "input_tokens": 1077,
+    "expected": [
+      "red",
+      "blue",
+      "green",
+      "yellow"
+    ],
+    "answer": "red, blue, green, yellow",
+    "output_ids": [
+      1151,
+      11,
+      6303,
+      11,
+      6176,
+      11,
+      13753,
+      151645
+    ],
+    "generated_tokens": 8,
+    "correct": true,
+    "expected_prefix": true,
+    "eos_reached": true,
+    "reached_limit": false,
+    "original_output_match": true
+  },
+  {
+    "size": 448,
+    "image_count": 4,
+    "variant": "original",
+    "repeat": 3,
+    "question": "What colors are the squares in the images? List one English color per image in order, separated by commas. No other words.",
+    "grid": [
+      [
+        1,
+        32,
+        32
+      ],
+      [
+        1,
+        32,
+        32
+      ],
+      [
+        1,
+        32,
+        32
+      ],
+      [
+        1,
+        32,
+        32
+      ]
+    ],
+    "visual_tokens": 1024,
+    "input_tokens": 1077,
+    "expected": [
+      "red",
+      "blue",
+      "green",
+      "yellow"
+    ],
+    "answer": "red, blue, green, yellow",
+    "output_ids": [
+      1151,
+      11,
+      6303,
+      11,
+      6176,
+      11,
+      13753,
+      151645
+    ],
+    "generated_tokens": 8,
+    "correct": true,
+    "expected_prefix": true,
+    "eos_reached": true,
+    "reached_limit": false,
+    "original_output_match": true
+  },
+  {
+    "size": 448,
+    "image_count": 4,
+    "variant": "count_specific",
+    "repeat": 1,
+    "question": "There are exactly 4 images, each containing one colored square. List exactly 4 English color words, one per image in order, separated by commas. No other words.",
+    "grid": [
+      [
+        1,
+        32,
+        32
+      ],
+      [
+        1,
+        32,
+        32
+      ],
+      [
+        1,
+        32,
+        32
+      ],
+      [
+        1,
+        32,
+        32
+      ]
+    ],
+    "visual_tokens": 1024,
+    "input_tokens": 1086,
+    "expected": [
+      "red",
+      "blue",
+      "green",
+      "yellow"
+    ],
+    "answer": "red, blue, green, yellow",
+    "output_ids": [
+      1151,
+      11,
+      6303,
+      11,
+      6176,
+      11,
+      13753,
+      151645
+    ],
+    "generated_tokens": 8,
+    "correct": true,
+    "expected_prefix": true,
+    "eos_reached": true,
+    "reached_limit": false,
+    "original_output_match": true
+  },
+  {
+    "size": 448,
+    "image_count": 4,
+    "variant": "count_specific",
+    "repeat": 2,
+    "question": "There are exactly 4 images, each containing one colored square. List exactly 4 English color words, one per image in order, separated by commas. No other words.",
+    "grid": [
+      [
+        1,
+        32,
+        32
+      ],
+      [
+        1,
+        32,
+        32
+      ],
+      [
+        1,
+        32,
+        32
+      ],
+      [
+        1,
+        32,
+        32
+      ]
+    ],
+    "visual_tokens": 1024,
+    "input_tokens": 1086,
+    "expected": [
+      "red",
+      "blue",
+      "green",
+      "yellow"
+    ],
+    "answer": "red, blue, green, yellow",
+    "output_ids": [
+      1151,
+      11,
+      6303,
+      11,
+      6176,
+      11,
+      13753,
+      151645
+    ],
+    "generated_tokens": 8,
+    "correct": true,
+    "expected_prefix": true,
+    "eos_reached": true,
+    "reached_limit": false,
+    "original_output_match": true
+  },
+  {
+    "size": 448,
+    "image_count": 4,
+    "variant": "count_specific",
+    "repeat": 3,
+    "question": "There are exactly 4 images, each containing one colored square. List exactly 4 English color words, one per image in order, separated by commas. No other words.",
+    "grid": [
+      [
+        1,
+        32,
+        32
+      ],
+      [
+        1,
+        32,
+        32
+      ],
+      [
+        1,
+        32,
+        32
+      ],
+      [
+        1,
+        32,
+        32
+      ]
+    ],
+    "visual_tokens": 1024,
+    "input_tokens": 1086,
+    "expected": [
+      "red",
+      "blue",
+      "green",
+      "yellow"
+    ],
+    "answer": "red, blue, green, yellow",
+    "output_ids": [
+      1151,
+      11,
+      6303,
+      11,
+      6176,
+      11,
+      13753,
+      151645
+    ],
+    "generated_tokens": 8,
+    "correct": true,
+    "expected_prefix": true,
+    "eos_reached": true,
+    "reached_limit": false,
+    "original_output_match": true
+  }
+]

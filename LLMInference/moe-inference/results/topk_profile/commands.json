@@ -1,0 +1,24 @@
+{
+  "profile": [
+    "/opt/nvidia/nsight-systems/2025.6.3/bin/nsys",
+    "profile",
+    "--trace=cuda,nvtx",
+    "--sample=none",
+    "--cpuctxsw=none",
+    "--capture-range=cudaProfilerApi",
+    "-o",
+    "/home/user_uni/llm-workspace/moe-inference/results/topk_profile/moe_topk",
+    "/home/user_uni/llm-workspace/.venv/bin/python",
+    "/home/user_uni/llm-workspace/moe-inference/scripts/profile_moe_topk.py",
+    "--capture",
+    "--output",
+    "/home/user_uni/llm-workspace/moe-inference/results/topk_profile"
+  ],
+  "stats": [
+    "/opt/nvidia/nsight-systems/2025.6.3/bin/nsys",
+    "stats",
+    "--report",
+    "cuda_gpu_kern_sum,cuda_api_sum,nvtx_gpu_proj_sum",
+    "/home/user_uni/llm-workspace/moe-inference/results/topk_profile/moe_topk.nsys-rep"
+  ]
+}

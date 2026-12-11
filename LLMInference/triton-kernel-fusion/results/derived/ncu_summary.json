@@ -1,0 +1,90 @@
+[
+  {
+    "experiment": "residual",
+    "rows": 1,
+    "method": "unfused",
+    "repeats": 3,
+    "kernels_per_call": 2,
+    "read_bytes": 33109.333333333336,
+    "write_bytes": 0.0,
+    "total_bytes": 33109.333333333336,
+    "kernel_us": 5.642666666666667
+  },
+  {
+    "experiment": "residual",
+    "rows": 1,
+    "method": "fused",
+    "repeats": 3,
+    "kernels_per_call": 1,
+    "read_bytes": 20906.666666666668,
+    "write_bytes": 1493.3333333333333,
+    "total_bytes": 22400.0,
+    "kernel_us": 3.2533333333333334
+  },
+  {
+    "experiment": "residual",
+    "rows": 4096,
+    "method": "unfused",
+    "repeats": 3,
+    "kernels_per_call": 2,
+    "read_bytes": 37820117.333333336,
+    "write_bytes": 19390933.333333332,
+    "total_bytes": 57211050.66666667,
+    "kernel_us": 75.136
+  },
+  {
+    "experiment": "residual",
+    "rows": 4096,
+    "method": "fused",
+    "repeats": 3,
+    "kernels_per_call": 1,
+    "read_bytes": 25223296.0,
+    "write_bytes": 21959338.666666668,
+    "total_bytes": 47182634.66666667,
+    "kernel_us": 59.57333333333334
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 1,
+    "method": "unfused",
+    "repeats": 3,
+    "kernels_per_call": 4,
+    "read_bytes": 37717.333333333336,
+    "write_bytes": 341.3333333333333,
+    "total_bytes": 38058.66666666667,
+    "kernel_us": 10.602666666666666
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 1,
+    "method": "fused",
+    "repeats": 3,
+    "kernels_per_call": 2,
+    "read_bytes": 20778.666666666668,
+    "write_bytes": 0.0,
+    "total_bytes": 20778.666666666668,
+    "kernel_us": 6.08
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 4096,
+    "method": "unfused",
+    "repeats": 3,
+    "kernels_per_call": 4,
+    "read_bytes": 55109248.0,
+    "write_bytes": 40643968.0,
+    "total_bytes": 95753216.0,
+    "kernel_us": 221.41866666666667
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 4096,
+    "method": "fused",
+    "repeats": 3,
+    "kernels_per_call": 2,
+    "read_bytes": 29571584.0,
+    "write_bytes": 20578986.666666668,
+    "total_bytes": 50150570.66666667,
+    "kernel_us": 157.728
+  }
+]

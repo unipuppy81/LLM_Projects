@@ -1,0 +1,254 @@
+[
+  {
+    "size": 224,
+    "image_count": 1,
+    "answer": "Red",
+    "correct": true,
+    "response": {
+      "id": "chatcmpl-6fdccf4dc6884bfb8334d32ea7865049",
+      "object": "chat.completion",
+      "created": 1796953829,
+      "model": "local-vlm",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Red",
+            "refusal": null,
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": [],
+            "reasoning_content": null
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": null,
+      "usage": {
+        "prompt_tokens": 99,
+        "total_tokens": 101,
+        "completion_tokens": 2,
+        "prompt_tokens_details": null
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "kv_transfer_params": null
+    }
+  },
+  {
+    "size": 448,
+    "image_count": 1,
+    "answer": "Red",
+    "correct": true,
+    "response": {
+      "id": "chatcmpl-2ad8ebb8ad424f2796be5c2240701ea5",
+      "object": "chat.completion",
+      "created": 1796953831,
+      "model": "local-vlm",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Red",
+            "refusal": null,
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": [],
+            "reasoning_content": null
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": null,
+      "usage": {
+        "prompt_tokens": 291,
+        "total_tokens": 293,
+        "completion_tokens": 2,
+        "prompt_tokens_details": null
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "kv_transfer_params": null
+    }
+  },
+  {
+    "size": 672,
+    "image_count": 1,
+    "answer": "Red",
+    "correct": true,
+    "response": {
+      "id": "chatcmpl-5d51d610e32d48bebacd95153ee03a38",
+      "object": "chat.completion",
+      "created": 1796953832,
+      "model": "local-vlm",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Red",
+            "refusal": null,
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": [],
+            "reasoning_content": null
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": null,
+      "usage": {
+        "prompt_tokens": 611,
+        "total_tokens": 613,
+        "completion_tokens": 2,
+        "prompt_tokens_details": null
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "kv_transfer_params": null
+    }
+  },
+  {
+    "size": 896,
+    "image_count": 1,
+    "answer": "Red",
+    "correct": true,
+    "response": {
+      "id": "chatcmpl-27634d37d2bd4fff9c11ba918f92af92",
+      "object": "chat.completion",
+      "created": 1796953833,
+      "model": "local-vlm",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Red",
+            "refusal": null,
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": [],
+            "reasoning_content": null
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": null,
+      "usage": {
+        "prompt_tokens": 1059,
+        "total_tokens": 1061,
+        "completion_tokens": 2,
+        "prompt_tokens_details": null
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "kv_transfer_params": null
+    }
+  },
+  {
+    "size": 448,
+    "image_count": 2,
+    "answer": "Red, Blue",
+    "correct": true,
+    "response": {
+      "id": "chatcmpl-c1886cd02e2349e89581063d248857b7",
+      "object": "chat.completion",
+      "created": 1796953835,
+      "model": "local-vlm",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Red, Blue",
+            "refusal": null,
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": [],
+            "reasoning_content": null
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": null,
+      "usage": {
+        "prompt_tokens": 570,
+        "total_tokens": 574,
+        "completion_tokens": 4,
+        "prompt_tokens_details": null
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "kv_transfer_params": null
+    }
+  },
+  {
+    "size": 448,
+    "image_count": 4,
+    "answer": "red, blue, green, yellow",
+    "correct": true,
+    "response": {
+      "id": "chatcmpl-118c41a575a845a7b453dcc244e5174f",
+      "object": "chat.completion",
+      "created": 1796953836,
+      "model": "local-vlm",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "red, blue, green, yellow",
+            "refusal": null,
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": [],
+            "reasoning_content": null
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": null,
+      "usage": {
+        "prompt_tokens": 1086,
+        "total_tokens": 1094,
+        "completion_tokens": 8,
+        "prompt_tokens_details": null
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "kv_transfer_params": null
+    }
+  }
+]

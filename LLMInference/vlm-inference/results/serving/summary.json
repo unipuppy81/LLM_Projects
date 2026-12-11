@@ -1,0 +1,74 @@
+[
+  {
+    "size": 224,
+    "image_count": 1,
+    "samples": 10,
+    "visual_tokens_expected": 64,
+    "first_text_ms_p50": 71.38421200033918,
+    "first_text_ms_p95": 73.52489089976189,
+    "latency_ms_p50": 311.22804750020805,
+    "latency_ms_p95": 317.8582841999287,
+    "throughput_tok_s_p50": 51.40925334937174,
+    "throughput_tok_s_p95": 52.86097186214292
+  },
+  {
+    "size": 448,
+    "image_count": 1,
+    "samples": 10,
+    "visual_tokens_expected": 256,
+    "first_text_ms_p50": 123.1912865000595,
+    "first_text_ms_p95": 126.84789644990815,
+    "latency_ms_p50": 373.3488520001629,
+    "latency_ms_p95": 377.75710554997204,
+    "throughput_tok_s_p50": 42.85538031044463,
+    "throughput_tok_s_p95": 43.81393771748654
+  },
+  {
+    "size": 672,
+    "image_count": 1,
+    "samples": 10,
+    "visual_tokens_expected": 576,
+    "first_text_ms_p50": 216.13431300011143,
+    "first_text_ms_p95": 223.69890999984818,
+    "latency_ms_p50": 471.38820549980665,
+    "latency_ms_p95": 492.00566849972347,
+    "throughput_tok_s_p50": 33.942785672117424,
+    "throughput_tok_s_p95": 35.39137936842977
+  },
+  {
+    "size": 896,
+    "image_count": 1,
+    "samples": 10,
+    "visual_tokens_expected": 1024,
+    "first_text_ms_p50": 357.19846350002626,
+    "first_text_ms_p95": 368.00359760013635,
+    "latency_ms_p50": 610.8666285003892,
+    "latency_ms_p95": 663.1941635498606,
+    "throughput_tok_s_p50": 26.192322081819626,
+    "throughput_tok_s_p95": 26.496355203956742
+  },
+  {
+    "size": 448,
+    "image_count": 2,
+    "samples": 10,
+    "visual_tokens_expected": 512,
+    "first_text_ms_p50": 208.1270315002257,
+    "first_text_ms_p95": 215.5433817497851,
+    "latency_ms_p50": 460.45699049955147,
+    "latency_ms_p95": 513.1341838502067,
+    "throughput_tok_s_p50": 34.7482317648138,
+    "throughput_tok_s_p95": 35.90513375839643
+  },
+  {
+    "size": 448,
+    "image_count": 4,
+    "samples": 10,
+    "visual_tokens_expected": 1024,
+    "first_text_ms_p50": 362.142627999674,
+    "first_text_ms_p95": 393.4224153499144,
+    "latency_ms_p50": 616.5133740000783,
+    "latency_ms_p95": 688.5654738494394,
+    "throughput_tok_s_p50": 25.953147162762978,
+    "throughput_tok_s_p95": 27.234021755700784
+  }
+]

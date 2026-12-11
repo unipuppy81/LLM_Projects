@@ -1,0 +1,282 @@
+[
+  {
+    "experiment": "residual",
+    "rows": 4096,
+    "method": "torch_eager",
+    "repeats": 20,
+    "gpu_ops": 200,
+    "kernels_per_call": 10.0,
+    "projected_us_per_call": 430.1021,
+    "host_range_us_per_call": 432.9658
+  },
+  {
+    "experiment": "residual",
+    "rows": 4096,
+    "method": "torch_native_fp32",
+    "repeats": 20,
+    "gpu_ops": 200,
+    "kernels_per_call": 10.0,
+    "projected_us_per_call": 427.06535,
+    "host_range_us_per_call": 430.212
+  },
+  {
+    "experiment": "residual",
+    "rows": 1,
+    "method": "torch_native_fp32",
+    "repeats": 20,
+    "gpu_ops": 200,
+    "kernels_per_call": 10.0,
+    "projected_us_per_call": 289.31275,
+    "host_range_us_per_call": 295.55935
+  },
+  {
+    "experiment": "residual",
+    "rows": 1,
+    "method": "torch_eager",
+    "repeats": 20,
+    "gpu_ops": 200,
+    "kernels_per_call": 10.0,
+    "projected_us_per_call": 131.4555,
+    "host_range_us_per_call": 174.2626
+  },
+  {
+    "experiment": "residual",
+    "rows": 1,
+    "method": "triton_unfused_alloc",
+    "repeats": 20,
+    "gpu_ops": 40,
+    "kernels_per_call": 2.0,
+    "projected_us_per_call": 100.26475,
+    "host_range_us_per_call": 107.63725
+  },
+  {
+    "experiment": "residual",
+    "rows": 4096,
+    "method": "triton_unfused_alloc",
+    "repeats": 20,
+    "gpu_ops": 40,
+    "kernels_per_call": 2.0,
+    "projected_us_per_call": 91.65365,
+    "host_range_us_per_call": 96.5159
+  },
+  {
+    "experiment": "residual",
+    "rows": 4096,
+    "method": "triton_unfused_prealloc",
+    "repeats": 20,
+    "gpu_ops": 40,
+    "kernels_per_call": 2.0,
+    "projected_us_per_call": 90.67955,
+    "host_range_us_per_call": 94.53955
+  },
+  {
+    "experiment": "residual",
+    "rows": 1,
+    "method": "torch_compiled",
+    "repeats": 20,
+    "gpu_ops": 20,
+    "kernels_per_call": 1.0,
+    "projected_us_per_call": 82.0494,
+    "host_range_us_per_call": 94.23215
+  },
+  {
+    "experiment": "residual",
+    "rows": 4096,
+    "method": "torch_compiled",
+    "repeats": 20,
+    "gpu_ops": 20,
+    "kernels_per_call": 1.0,
+    "projected_us_per_call": 71.0637,
+    "host_range_us_per_call": 81.1145
+  },
+  {
+    "experiment": "residual",
+    "rows": 4096,
+    "method": "triton_fused_prealloc",
+    "repeats": 20,
+    "gpu_ops": 20,
+    "kernels_per_call": 1.0,
+    "projected_us_per_call": 69.93015,
+    "host_range_us_per_call": 75.315
+  },
+  {
+    "experiment": "residual",
+    "rows": 4096,
+    "method": "triton_fused_alloc",
+    "repeats": 20,
+    "gpu_ops": 20,
+    "kernels_per_call": 1.0,
+    "projected_us_per_call": 69.8435,
+    "host_range_us_per_call": 73.57515
+  },
+  {
+    "experiment": "residual",
+    "rows": 1,
+    "method": "triton_fused_alloc",
+    "repeats": 20,
+    "gpu_ops": 20,
+    "kernels_per_call": 1.0,
+    "projected_us_per_call": 67.31285,
+    "host_range_us_per_call": 71.1696
+  },
+  {
+    "experiment": "residual",
+    "rows": 1,
+    "method": "triton_unfused_prealloc",
+    "repeats": 20,
+    "gpu_ops": 40,
+    "kernels_per_call": 2.0,
+    "projected_us_per_call": 52.8675,
+    "host_range_us_per_call": 56.1459
+  },
+  {
+    "experiment": "residual",
+    "rows": 1,
+    "method": "triton_fused_prealloc",
+    "repeats": 20,
+    "gpu_ops": 20,
+    "kernels_per_call": 1.0,
+    "projected_us_per_call": 23.8208,
+    "host_range_us_per_call": 26.94795
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 4096,
+    "method": "torch_native_fp32",
+    "repeats": 20,
+    "gpu_ops": 520,
+    "kernels_per_call": 26.0,
+    "projected_us_per_call": 1373.64285,
+    "host_range_us_per_call": 1389.43135
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 4096,
+    "method": "torch_eager",
+    "repeats": 20,
+    "gpu_ops": 520,
+    "kernels_per_call": 26.0,
+    "projected_us_per_call": 1209.07525,
+    "host_range_us_per_call": 1217.8199
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 1,
+    "method": "torch_native_fp32",
+    "repeats": 20,
+    "gpu_ops": 520,
+    "kernels_per_call": 26.0,
+    "projected_us_per_call": 522.52685,
+    "host_range_us_per_call": 527.88555
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 1,
+    "method": "torch_eager",
+    "repeats": 20,
+    "gpu_ops": 520,
+    "kernels_per_call": 26.0,
+    "projected_us_per_call": 389.20295,
+    "host_range_us_per_call": 425.06775
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 4096,
+    "method": "triton_unfused_prealloc",
+    "repeats": 20,
+    "gpu_ops": 80,
+    "kernels_per_call": 4.0,
+    "projected_us_per_call": 345.63575,
+    "host_range_us_per_call": 350.68715
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 4096,
+    "method": "triton_unfused_alloc",
+    "repeats": 20,
+    "gpu_ops": 80,
+    "kernels_per_call": 4.0,
+    "projected_us_per_call": 298.0717,
+    "host_range_us_per_call": 307.13555
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 4096,
+    "method": "triton_fused_alloc",
+    "repeats": 20,
+    "gpu_ops": 40,
+    "kernels_per_call": 2.0,
+    "projected_us_per_call": 218.12695,
+    "host_range_us_per_call": 223.83185
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 4096,
+    "method": "triton_fused_prealloc",
+    "repeats": 20,
+    "gpu_ops": 40,
+    "kernels_per_call": 2.0,
+    "projected_us_per_call": 218.11135,
+    "host_range_us_per_call": 224.87925
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 4096,
+    "method": "torch_compiled",
+    "repeats": 20,
+    "gpu_ops": 40,
+    "kernels_per_call": 2.0,
+    "projected_us_per_call": 168.6529,
+    "host_range_us_per_call": 196.433
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 1,
+    "method": "triton_unfused_alloc",
+    "repeats": 20,
+    "gpu_ops": 80,
+    "kernels_per_call": 4.0,
+    "projected_us_per_call": 116.669,
+    "host_range_us_per_call": 123.1621
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 1,
+    "method": "triton_unfused_prealloc",
+    "repeats": 20,
+    "gpu_ops": 80,
+    "kernels_per_call": 4.0,
+    "projected_us_per_call": 88.35975,
+    "host_range_us_per_call": 90.878
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 1,
+    "method": "torch_compiled",
+    "repeats": 20,
+    "gpu_ops": 40,
+    "kernels_per_call": 2.0,
+    "projected_us_per_call": 71.04445,
+    "host_range_us_per_call": 2704.27135
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 1,
+    "method": "triton_fused_prealloc",
+    "repeats": 20,
+    "gpu_ops": 40,
+    "kernels_per_call": 2.0,
+    "projected_us_per_call": 47.12035,
+    "host_range_us_per_call": 49.71435
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 1,
+    "method": "triton_fused_alloc",
+    "repeats": 20,
+    "gpu_ops": 40,
+    "kernels_per_call": 2.0,
+    "projected_us_per_call": 37.84045,
+    "host_range_us_per_call": 64.5915
+  }
+]

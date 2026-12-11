@@ -1,0 +1,30 @@
+{
+  "profile": [
+    "/opt/nvidia/nsight-systems/2025.6.3/bin/nsys",
+    "profile",
+    "--trace=cuda,nvtx",
+    "--sample=none",
+    "--cpuctxsw=none",
+    "--capture-range=cudaProfilerApi",
+    "--capture-range-end=stop",
+    "--kill=none",
+    "-o",
+    "/home/user_uni/llm-workspace/vlm-inference/results/profile/vlm",
+    "/home/user_uni/llm-workspace/.venv/bin/python",
+    "/home/user_uni/llm-workspace/vlm-inference/scripts/profile_vlm.py",
+    "--capture",
+    "--output",
+    "/home/user_uni/llm-workspace/vlm-inference/results/profile",
+    "--warmup",
+    "2",
+    "--repeats",
+    "3"
+  ],
+  "stats": [
+    "/opt/nvidia/nsight-systems/2025.6.3/bin/nsys",
+    "stats",
+    "--report",
+    "cuda_gpu_kern_sum,cuda_api_sum,nvtx_gpu_proj_sum",
+    "/home/user_uni/llm-workspace/vlm-inference/results/profile/vlm.nsys-rep"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "file": "/home/user_uni/llm-workspace/.venv/lib/python3.10/site-packages/transformers/models/qwen2_5_vl/modeling_qwen2_5_vl.py",
+  "sha256": "f5051523300145f66de080765c06bd8080350c15692c096d2c38e73fe9d03099",
+  "classes": [
+    {
+      "name": "Qwen2_5_VLAttention",
+      "start_line": 590,
+      "end_line": 681
+    },
+    {
+      "name": "Qwen2_5_VLCausalLMOutputWithPast",
+      "start_line": 1329,
+      "end_line": 1355
+    },
+    {
+      "name": "Qwen2_5_VLDecoderLayer",
+      "start_line": 684,
+      "end_line": 765
+    },
+    {
+      "name": "Qwen2_5_VLForConditionalGeneration",
+      "start_line": 1358,
+      "end_line": 1721
+    },
+    {
+      "name": "Qwen2_5_VLMLP",
+      "start_line": 53,
+      "end_line": 64
+    },
+    {
+      "name": "Qwen2_5_VLModel",
+      "start_line": 926,
+      "end_line": 1326
+    },
+    {
+      "name": "Qwen2_5_VLModelOutputWithPast",
+      "start_line": 467,
+      "end_line": 488
+    },
+    {
+      "name": "Qwen2_5_VLPatchMerger",
+      "start_line": 107,
+      "end_line": 120
+    },
+    {
+      "name": "Qwen2_5_VLPreTrainedModel",
+      "start_line": 292,
+      "end_line": 303
+    },
+    {
+      "name": "Qwen2_5_VLRotaryEmbedding",
+      "start_line": 491,
+      "end_line": 526
+    },
+    {
+      "name": "Qwen2_5_VLTextModel",
+      "start_line": 768,
+      "end_line": 923
+    },
+    {
+      "name": "Qwen2_5_VLVisionAttention",
+      "start_line": 182,
+      "end_line": 262
+    },
+    {
+      "name": "Qwen2_5_VLVisionBlock",
+      "start_line": 265,
+      "end_line": 289
+    },
+    {
+      "name": "Qwen2_5_VisionPatchEmbed",
+      "start_line": 67,
+      "end_line": 90
+    },
+    {
+      "name": "Qwen2_5_VisionRotaryEmbedding",
+      "start_line": 93,
+      "end_line": 104
+    },
+    {
+      "name": "Qwen2_5_VisionTransformerPretrainedModel",
+      "start_line": 306,
+      "end_line": 464
+    }
+  ]
+}

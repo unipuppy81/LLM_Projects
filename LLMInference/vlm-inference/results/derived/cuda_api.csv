@@ -1,0 +1,15 @@
+api,calls,total_ns
+cudaLaunchKernel_v7000,522975,3331047930
+cudaMemcpyAsync_v3020,7140,2546673273
+cudaStreamSynchronize_v3020,4728,156332415
+cuLaunchKernel,23565,147333880
+cudaMemsetAsync_v3020,12966,88649807
+cuKernelGetFunction,23547,11579346
+cudaEventRecordWithFlags_v11010,612,5836825
+cudaEventCreateWithFlags_v3020,612,1853502
+cudaDeviceSynchronize_v3020,55,1272986
+cudaEventDestroy_v3020,612,1142679
+cudaStreamIsCapturing_v10000,612,564995
+cudaEventQuery_v3020,612,307741
+cudaLaunchKernelExC_v11060,18,169942
+cuProfilerStart,1,6800

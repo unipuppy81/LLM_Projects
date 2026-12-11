@@ -1,0 +1,4610 @@
+[
+  {
+    "rows": 1,
+    "topk": 1,
+    "expert": 0,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 1,
+    "expert": 1,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 1,
+    "expert": 2,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 1,
+    "expert": 3,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 1,
+    "expert": 4,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 1,
+    "expert": 5,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 1,
+    "expert": 6,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 1,
+    "expert": 7,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 1,
+    "expert": 8,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 1,
+    "expert": 9,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 1,
+    "expert": 10,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 1,
+    "expert": 11,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 1,
+    "expert": 12,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 1,
+    "expert": 13,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 1,
+    "expert": 14,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 1,
+    "expert": 15,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 1,
+    "expert": 16,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 1,
+    "expert": 17,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 1,
+    "expert": 18,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 1,
+    "expert": 19,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 1,
+    "expert": 20,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 1,
+    "expert": 21,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 1,
+    "expert": 22,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 1,
+    "expert": 23,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 1,
+    "expert": 24,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 1,
+    "expert": 25,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 1,
+    "expert": 26,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 1,
+    "expert": 27,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 1,
+    "expert": 28,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 1,
+    "expert": 29,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 1,
+    "expert": 30,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 1,
+    "expert": 31,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 2,
+    "expert": 0,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 2,
+    "expert": 1,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 2,
+    "expert": 2,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 2,
+    "expert": 3,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 2,
+    "expert": 4,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 2,
+    "expert": 5,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 2,
+    "expert": 6,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 2,
+    "expert": 7,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 2,
+    "expert": 8,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 2,
+    "expert": 9,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 2,
+    "expert": 10,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 2,
+    "expert": 11,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 2,
+    "expert": 12,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 2,
+    "expert": 13,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 2,
+    "expert": 14,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 2,
+    "expert": 15,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 2,
+    "expert": 16,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 2,
+    "expert": 17,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 2,
+    "expert": 18,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 2,
+    "expert": 19,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 2,
+    "expert": 20,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 2,
+    "expert": 21,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 2,
+    "expert": 22,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 2,
+    "expert": 23,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 2,
+    "expert": 24,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 2,
+    "expert": 25,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 2,
+    "expert": 26,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 2,
+    "expert": 27,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 2,
+    "expert": 28,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 2,
+    "expert": 29,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 2,
+    "expert": 30,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 2,
+    "expert": 31,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 4,
+    "expert": 0,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 4,
+    "expert": 1,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 4,
+    "expert": 2,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 4,
+    "expert": 3,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 4,
+    "expert": 4,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 4,
+    "expert": 5,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 4,
+    "expert": 6,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 4,
+    "expert": 7,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 4,
+    "expert": 8,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 4,
+    "expert": 9,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 4,
+    "expert": 10,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 4,
+    "expert": 11,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 4,
+    "expert": 12,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 4,
+    "expert": 13,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 4,
+    "expert": 14,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 4,
+    "expert": 15,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 4,
+    "expert": 16,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 4,
+    "expert": 17,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 4,
+    "expert": 18,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 4,
+    "expert": 19,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 4,
+    "expert": 20,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 4,
+    "expert": 21,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 4,
+    "expert": 22,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 4,
+    "expert": 23,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 4,
+    "expert": 24,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 4,
+    "expert": 25,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 4,
+    "expert": 26,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 4,
+    "expert": 27,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 4,
+    "expert": 28,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 4,
+    "expert": 29,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 4,
+    "expert": 30,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 4,
+    "expert": 31,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 8,
+    "expert": 0,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 8,
+    "expert": 1,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 8,
+    "expert": 2,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 8,
+    "expert": 3,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 8,
+    "expert": 4,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 8,
+    "expert": 5,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 8,
+    "expert": 6,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 8,
+    "expert": 7,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 8,
+    "expert": 8,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 8,
+    "expert": 9,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 8,
+    "expert": 10,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 8,
+    "expert": 11,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 8,
+    "expert": 12,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 8,
+    "expert": 13,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 8,
+    "expert": 14,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 8,
+    "expert": 15,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 8,
+    "expert": 16,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 8,
+    "expert": 17,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 8,
+    "expert": 18,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 8,
+    "expert": 19,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 8,
+    "expert": 20,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 8,
+    "expert": 21,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 8,
+    "expert": 22,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 8,
+    "expert": 23,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 8,
+    "expert": 24,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 8,
+    "expert": 25,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 8,
+    "expert": 26,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 8,
+    "expert": 27,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 8,
+    "expert": 28,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 8,
+    "expert": 29,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 8,
+    "expert": 30,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 8,
+    "expert": 31,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 16,
+    "expert": 0,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 16,
+    "expert": 1,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 16,
+    "expert": 2,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 16,
+    "expert": 3,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 16,
+    "expert": 4,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 16,
+    "expert": 5,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 16,
+    "expert": 6,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 16,
+    "expert": 7,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 16,
+    "expert": 8,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 16,
+    "expert": 9,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 16,
+    "expert": 10,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 16,
+    "expert": 11,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 16,
+    "expert": 12,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 16,
+    "expert": 13,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 16,
+    "expert": 14,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 16,
+    "expert": 15,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 16,
+    "expert": 16,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 16,
+    "expert": 17,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 16,
+    "expert": 18,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 16,
+    "expert": 19,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 16,
+    "expert": 20,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 16,
+    "expert": 21,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 16,
+    "expert": 22,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 16,
+    "expert": 23,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 16,
+    "expert": 24,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 16,
+    "expert": 25,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 16,
+    "expert": 26,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 16,
+    "expert": 27,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 16,
+    "expert": 28,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 16,
+    "expert": 29,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 16,
+    "expert": 30,
+    "assignments": 0
+  },
+  {
+    "rows": 1,
+    "topk": 16,
+    "expert": 31,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 32,
+    "expert": 0,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 32,
+    "expert": 1,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 32,
+    "expert": 2,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 32,
+    "expert": 3,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 32,
+    "expert": 4,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 32,
+    "expert": 5,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 32,
+    "expert": 6,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 32,
+    "expert": 7,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 32,
+    "expert": 8,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 32,
+    "expert": 9,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 32,
+    "expert": 10,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 32,
+    "expert": 11,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 32,
+    "expert": 12,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 32,
+    "expert": 13,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 32,
+    "expert": 14,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 32,
+    "expert": 15,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 32,
+    "expert": 16,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 32,
+    "expert": 17,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 32,
+    "expert": 18,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 32,
+    "expert": 19,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 32,
+    "expert": 20,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 32,
+    "expert": 21,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 32,
+    "expert": 22,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 32,
+    "expert": 23,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 32,
+    "expert": 24,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 32,
+    "expert": 25,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 32,
+    "expert": 26,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 32,
+    "expert": 27,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 32,
+    "expert": 28,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 32,
+    "expert": 29,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 32,
+    "expert": 30,
+    "assignments": 1
+  },
+  {
+    "rows": 1,
+    "topk": 32,
+    "expert": 31,
+    "assignments": 1
+  },
+  {
+    "rows": 16,
+    "topk": 1,
+    "expert": 0,
+    "assignments": 0
+  },
+  {
+    "rows": 16,
+    "topk": 1,
+    "expert": 1,
+    "assignments": 1
+  },
+  {
+    "rows": 16,
+    "topk": 1,
+    "expert": 2,
+    "assignments": 2
+  },
+  {
+    "rows": 16,
+    "topk": 1,
+    "expert": 3,
+    "assignments": 2
+  },
+  {
+    "rows": 16,
+    "topk": 1,
+    "expert": 4,
+    "assignments": 1
+  },
+  {
+    "rows": 16,
+    "topk": 1,
+    "expert": 5,
+    "assignments": 0
+  },
+  {
+    "rows": 16,
+    "topk": 1,
+    "expert": 6,
+    "assignments": 0
+  },
+  {
+    "rows": 16,
+    "topk": 1,
+    "expert": 7,
+    "assignments": 1
+  },
+  {
+    "rows": 16,
+    "topk": 1,
+    "expert": 8,
+    "assignments": 0
+  },
+  {
+    "rows": 16,
+    "topk": 1,
+    "expert": 9,
+    "assignments": 1
+  },
+  {
+    "rows": 16,
+    "topk": 1,
+    "expert": 10,
+    "assignments": 2
+  },
+  {
+    "rows": 16,
+    "topk": 1,
+    "expert": 11,
+    "assignments": 0
+  },
+  {
+    "rows": 16,
+    "topk": 1,
+    "expert": 12,
+    "assignments": 0
+  },
+  {
+    "rows": 16,
+    "topk": 1,
+    "expert": 13,
+    "assignments": 0
+  },
+  {
+    "rows": 16,
+    "topk": 1,
+    "expert": 14,
+    "assignments": 0
+  },
+  {
+    "rows": 16,
+    "topk": 1,
+    "expert": 15,
+    "assignments": 0
+  },
+  {
+    "rows": 16,
+    "topk": 1,
+    "expert": 16,
+    "assignments": 0
+  },
+  {
+    "rows": 16,
+    "topk": 1,
+    "expert": 17,
+    "assignments": 0
+  },
+  {
+    "rows": 16,
+    "topk": 1,
+    "expert": 18,
+    "assignments": 0
+  },
+  {
+    "rows": 16,
+    "topk": 1,
+    "expert": 19,
+    "assignments": 0
+  },
+  {
+    "rows": 16,
+    "topk": 1,
+    "expert": 20,
+    "assignments": 1
+  },
+  {
+    "rows": 16,
+    "topk": 1,
+    "expert": 21,
+    "assignments": 1
+  },
+  {
+    "rows": 16,
+    "topk": 1,
+    "expert": 22,
+    "assignments": 0
+  },
+  {
+    "rows": 16,
+    "topk": 1,
+    "expert": 23,
+    "assignments": 0
+  },
+  {
+    "rows": 16,
+    "topk": 1,
+    "expert": 24,
+    "assignments": 0
+  },
+  {
+    "rows": 16,
+    "topk": 1,
+    "expert": 25,
+    "assignments": 0
+  },
+  {
+    "rows": 16,
+    "topk": 1,
+    "expert": 26,
+    "assignments": 0
+  },
+  {
+    "rows": 16,
+    "topk": 1,
+    "expert": 27,
+    "assignments": 3
+  },
+  {
+    "rows": 16,
+    "topk": 1,
+    "expert": 28,
+    "assignments": 0
+  },
+  {
+    "rows": 16,
+    "topk": 1,
+    "expert": 29,
+    "assignments": 0
+  },
+  {
+    "rows": 16,
+    "topk": 1,
+    "expert": 30,
+    "assignments": 0
+  },
+  {
+    "rows": 16,
+    "topk": 1,
+    "expert": 31,
+    "assignments": 1
+  },
+  {
+    "rows": 16,
+    "topk": 2,
+    "expert": 0,
+    "assignments": 0
+  },
+  {
+    "rows": 16,
+    "topk": 2,
+    "expert": 1,
+    "assignments": 2
+  },
+  {
+    "rows": 16,
+    "topk": 2,
+    "expert": 2,
+    "assignments": 3
+  },
+  {
+    "rows": 16,
+    "topk": 2,
+    "expert": 3,
+    "assignments": 2
+  },
+  {
+    "rows": 16,
+    "topk": 2,
+    "expert": 4,
+    "assignments": 1
+  },
+  {
+    "rows": 16,
+    "topk": 2,
+    "expert": 5,
+    "assignments": 0
+  },
+  {
+    "rows": 16,
+    "topk": 2,
+    "expert": 6,
+    "assignments": 0
+  },
+  {
+    "rows": 16,
+    "topk": 2,
+    "expert": 7,
+    "assignments": 2
+  },
+  {
+    "rows": 16,
+    "topk": 2,
+    "expert": 8,
+    "assignments": 0
+  },
+  {
+    "rows": 16,
+    "topk": 2,
+    "expert": 9,
+    "assignments": 1
+  },
+  {
+    "rows": 16,
+    "topk": 2,
+    "expert": 10,
+    "assignments": 2
+  },
+  {
+    "rows": 16,
+    "topk": 2,
+    "expert": 11,
+    "assignments": 0
+  },
+  {
+    "rows": 16,
+    "topk": 2,
+    "expert": 12,
+    "assignments": 1
+  },
+  {
+    "rows": 16,
+    "topk": 2,
+    "expert": 13,
+    "assignments": 0
+  },
+  {
+    "rows": 16,
+    "topk": 2,
+    "expert": 14,
+    "assignments": 1
+  },
+  {
+    "rows": 16,
+    "topk": 2,
+    "expert": 15,
+    "assignments": 0
+  },
+  {
+    "rows": 16,
+    "topk": 2,
+    "expert": 16,
+    "assignments": 0
+  },
+  {
+    "rows": 16,
+    "topk": 2,
+    "expert": 17,
+    "assignments": 0
+  },
+  {
+    "rows": 16,
+    "topk": 2,
+    "expert": 18,
+    "assignments": 0
+  },
+  {
+    "rows": 16,
+    "topk": 2,
+    "expert": 19,
+    "assignments": 1
+  },
+  {
+    "rows": 16,
+    "topk": 2,
+    "expert": 20,
+    "assignments": 1
+  },
+  {
+    "rows": 16,
+    "topk": 2,
+    "expert": 21,
+    "assignments": 1
+  },
+  {
+    "rows": 16,
+    "topk": 2,
+    "expert": 22,
+    "assignments": 1
+  },
+  {
+    "rows": 16,
+    "topk": 2,
+    "expert": 23,
+    "assignments": 0
+  },
+  {
+    "rows": 16,
+    "topk": 2,
+    "expert": 24,
+    "assignments": 1
+  },
+  {
+    "rows": 16,
+    "topk": 2,
+    "expert": 25,
+    "assignments": 1
+  },
+  {
+    "rows": 16,
+    "topk": 2,
+    "expert": 26,
+    "assignments": 2
+  },
+  {
+    "rows": 16,
+    "topk": 2,
+    "expert": 27,
+    "assignments": 3
+  },
+  {
+    "rows": 16,
+    "topk": 2,
+    "expert": 28,
+    "assignments": 0
+  },
+  {
+    "rows": 16,
+    "topk": 2,
+    "expert": 29,
+    "assignments": 1
+  },
+  {
+    "rows": 16,
+    "topk": 2,
+    "expert": 30,
+    "assignments": 3
+  },
+  {
+    "rows": 16,
+    "topk": 2,
+    "expert": 31,
+    "assignments": 2
+  },
+  {
+    "rows": 16,
+    "topk": 4,
+    "expert": 0,
+    "assignments": 2
+  },
+  {
+    "rows": 16,
+    "topk": 4,
+    "expert": 1,
+    "assignments": 3
+  },
+  {
+    "rows": 16,
+    "topk": 4,
+    "expert": 2,
+    "assignments": 3
+  },
+  {
+    "rows": 16,
+    "topk": 4,
+    "expert": 3,
+    "assignments": 3
+  },
+  {
+    "rows": 16,
+    "topk": 4,
+    "expert": 4,
+    "assignments": 1
+  },
+  {
+    "rows": 16,
+    "topk": 4,
+    "expert": 5,
+    "assignments": 1
+  },
+  {
+    "rows": 16,
+    "topk": 4,
+    "expert": 6,
+    "assignments": 0
+  },
+  {
+    "rows": 16,
+    "topk": 4,
+    "expert": 7,
+    "assignments": 2
+  },
+  {
+    "rows": 16,
+    "topk": 4,
+    "expert": 8,
+    "assignments": 0
+  },
+  {
+    "rows": 16,
+    "topk": 4,
+    "expert": 9,
+    "assignments": 3
+  },
+  {
+    "rows": 16,
+    "topk": 4,
+    "expert": 10,
+    "assignments": 2
+  },
+  {
+    "rows": 16,
+    "topk": 4,
+    "expert": 11,
+    "assignments": 2
+  },
+  {
+    "rows": 16,
+    "topk": 4,
+    "expert": 12,
+    "assignments": 5
+  },
+  {
+    "rows": 16,
+    "topk": 4,
+    "expert": 13,
+    "assignments": 1
+  },
+  {
+    "rows": 16,
+    "topk": 4,
+    "expert": 14,
+    "assignments": 3
+  },
+  {
+    "rows": 16,
+    "topk": 4,
+    "expert": 15,
+    "assignments": 2
+  },
+  {
+    "rows": 16,
+    "topk": 4,
+    "expert": 16,
+    "assignments": 1
+  },
+  {
+    "rows": 16,
+    "topk": 4,
+    "expert": 17,
+    "assignments": 1
+  },
+  {
+    "rows": 16,
+    "topk": 4,
+    "expert": 18,
+    "assignments": 1
+  },
+  {
+    "rows": 16,
+    "topk": 4,
+    "expert": 19,
+    "assignments": 1
+  },
+  {
+    "rows": 16,
+    "topk": 4,
+    "expert": 20,
+    "assignments": 3
+  },
+  {
+    "rows": 16,
+    "topk": 4,
+    "expert": 21,
+    "assignments": 3
+  },
+  {
+    "rows": 16,
+    "topk": 4,
+    "expert": 22,
+    "assignments": 1
+  },
+  {
+    "rows": 16,
+    "topk": 4,
+    "expert": 23,
+    "assignments": 2
+  },
+  {
+    "rows": 16,
+    "topk": 4,
+    "expert": 24,
+    "assignments": 1
+  },
+  {
+    "rows": 16,
+    "topk": 4,
+    "expert": 25,
+    "assignments": 1
+  },
+  {
+    "rows": 16,
+    "topk": 4,
+    "expert": 26,
+    "assignments": 2
+  },
+  {
+    "rows": 16,
+    "topk": 4,
+    "expert": 27,
+    "assignments": 5
+  },
+  {
+    "rows": 16,
+    "topk": 4,
+    "expert": 28,
+    "assignments": 1
+  },
+  {
+    "rows": 16,
+    "topk": 4,
+    "expert": 29,
+    "assignments": 2
+  },
+  {
+    "rows": 16,
+    "topk": 4,
+    "expert": 30,
+    "assignments": 4
+  },
+  {
+    "rows": 16,
+    "topk": 4,
+    "expert": 31,
+    "assignments": 2
+  },
+  {
+    "rows": 16,
+    "topk": 8,
+    "expert": 0,
+    "assignments": 4
+  },
+  {
+    "rows": 16,
+    "topk": 8,
+    "expert": 1,
+    "assignments": 5
+  },
+  {
+    "rows": 16,
+    "topk": 8,
+    "expert": 2,
+    "assignments": 5
+  },
+  {
+    "rows": 16,
+    "topk": 8,
+    "expert": 3,
+    "assignments": 9
+  },
+  {
+    "rows": 16,
+    "topk": 8,
+    "expert": 4,
+    "assignments": 4
+  },
+  {
+    "rows": 16,
+    "topk": 8,
+    "expert": 5,
+    "assignments": 2
+  },
+  {
+    "rows": 16,
+    "topk": 8,
+    "expert": 6,
+    "assignments": 3
+  },
+  {
+    "rows": 16,
+    "topk": 8,
+    "expert": 7,
+    "assignments": 4
+  },
+  {
+    "rows": 16,
+    "topk": 8,
+    "expert": 8,
+    "assignments": 2
+  },
+  {
+    "rows": 16,
+    "topk": 8,
+    "expert": 9,
+    "assignments": 4
+  },
+  {
+    "rows": 16,
+    "topk": 8,
+    "expert": 10,
+    "assignments": 6
+  },
+  {
+    "rows": 16,
+    "topk": 8,
+    "expert": 11,
+    "assignments": 3
+  },
+  {
+    "rows": 16,
+    "topk": 8,
+    "expert": 12,
+    "assignments": 5
+  },
+  {
+    "rows": 16,
+    "topk": 8,
+    "expert": 13,
+    "assignments": 1
+  },
+  {
+    "rows": 16,
+    "topk": 8,
+    "expert": 14,
+    "assignments": 8
+  },
+  {
+    "rows": 16,
+    "topk": 8,
+    "expert": 15,
+    "assignments": 4
+  },
+  {
+    "rows": 16,
+    "topk": 8,
+    "expert": 16,
+    "assignments": 4
+  },
+  {
+    "rows": 16,
+    "topk": 8,
+    "expert": 17,
+    "assignments": 2
+  },
+  {
+    "rows": 16,
+    "topk": 8,
+    "expert": 18,
+    "assignments": 1
+  },
+  {
+    "rows": 16,
+    "topk": 8,
+    "expert": 19,
+    "assignments": 1
+  },
+  {
+    "rows": 16,
+    "topk": 8,
+    "expert": 20,
+    "assignments": 6
+  },
+  {
+    "rows": 16,
+    "topk": 8,
+    "expert": 21,
+    "assignments": 5
+  },
+  {
+    "rows": 16,
+    "topk": 8,
+    "expert": 22,
+    "assignments": 3
+  },
+  {
+    "rows": 16,
+    "topk": 8,
+    "expert": 23,
+    "assignments": 2
+  },
+  {
+    "rows": 16,
+    "topk": 8,
+    "expert": 24,
+    "assignments": 5
+  },
+  {
+    "rows": 16,
+    "topk": 8,
+    "expert": 25,
+    "assignments": 3
+  },
+  {
+    "rows": 16,
+    "topk": 8,
+    "expert": 26,
+    "assignments": 4
+  },
+  {
+    "rows": 16,
+    "topk": 8,
+    "expert": 27,
+    "assignments": 6
+  },
+  {
+    "rows": 16,
+    "topk": 8,
+    "expert": 28,
+    "assignments": 3
+  },
+  {
+    "rows": 16,
+    "topk": 8,
+    "expert": 29,
+    "assignments": 4
+  },
+  {
+    "rows": 16,
+    "topk": 8,
+    "expert": 30,
+    "assignments": 4
+  },
+  {
+    "rows": 16,
+    "topk": 8,
+    "expert": 31,
+    "assignments": 6
+  },
+  {
+    "rows": 16,
+    "topk": 16,
+    "expert": 0,
+    "assignments": 7
+  },
+  {
+    "rows": 16,
+    "topk": 16,
+    "expert": 1,
+    "assignments": 8
+  },
+  {
+    "rows": 16,
+    "topk": 16,
+    "expert": 2,
+    "assignments": 11
+  },
+  {
+    "rows": 16,
+    "topk": 16,
+    "expert": 3,
+    "assignments": 9
+  },
+  {
+    "rows": 16,
+    "topk": 16,
+    "expert": 4,
+    "assignments": 8
+  },
+  {
+    "rows": 16,
+    "topk": 16,
+    "expert": 5,
+    "assignments": 6
+  },
+  {
+    "rows": 16,
+    "topk": 16,
+    "expert": 6,
+    "assignments": 8
+  },
+  {
+    "rows": 16,
+    "topk": 16,
+    "expert": 7,
+    "assignments": 8
+  },
+  {
+    "rows": 16,
+    "topk": 16,
+    "expert": 8,
+    "assignments": 7
+  },
+  {
+    "rows": 16,
+    "topk": 16,
+    "expert": 9,
+    "assignments": 8
+  },
+  {
+    "rows": 16,
+    "topk": 16,
+    "expert": 10,
+    "assignments": 9
+  },
+  {
+    "rows": 16,
+    "topk": 16,
+    "expert": 11,
+    "assignments": 8
+  },
+  {
+    "rows": 16,
+    "topk": 16,
+    "expert": 12,
+    "assignments": 8
+  },
+  {
+    "rows": 16,
+    "topk": 16,
+    "expert": 13,
+    "assignments": 5
+  },
+  {
+    "rows": 16,
+    "topk": 16,
+    "expert": 14,
+    "assignments": 12
+  },
+  {
+    "rows": 16,
+    "topk": 16,
+    "expert": 15,
+    "assignments": 9
+  },
+  {
+    "rows": 16,
+    "topk": 16,
+    "expert": 16,
+    "assignments": 11
+  },
+  {
+    "rows": 16,
+    "topk": 16,
+    "expert": 17,
+    "assignments": 4
+  },
+  {
+    "rows": 16,
+    "topk": 16,
+    "expert": 18,
+    "assignments": 7
+  },
+  {
+    "rows": 16,
+    "topk": 16,
+    "expert": 19,
+    "assignments": 6
+  },
+  {
+    "rows": 16,
+    "topk": 16,
+    "expert": 20,
+    "assignments": 10
+  },
+  {
+    "rows": 16,
+    "topk": 16,
+    "expert": 21,
+    "assignments": 8
+  },
+  {
+    "rows": 16,
+    "topk": 16,
+    "expert": 22,
+    "assignments": 5
+  },
+  {
+    "rows": 16,
+    "topk": 16,
+    "expert": 23,
+    "assignments": 6
+  },
+  {
+    "rows": 16,
+    "topk": 16,
+    "expert": 24,
+    "assignments": 10
+  },
+  {
+    "rows": 16,
+    "topk": 16,
+    "expert": 25,
+    "assignments": 5
+  },
+  {
+    "rows": 16,
+    "topk": 16,
+    "expert": 26,
+    "assignments": 8
+  },
+  {
+    "rows": 16,
+    "topk": 16,
+    "expert": 27,
+    "assignments": 10
+  },
+  {
+    "rows": 16,
+    "topk": 16,
+    "expert": 28,
+    "assignments": 6
+  },
+  {
+    "rows": 16,
+    "topk": 16,
+    "expert": 29,
+    "assignments": 9
+  },
+  {
+    "rows": 16,
+    "topk": 16,
+    "expert": 30,
+    "assignments": 8
+  },
+  {
+    "rows": 16,
+    "topk": 16,
+    "expert": 31,
+    "assignments": 12
+  },
+  {
+    "rows": 16,
+    "topk": 32,
+    "expert": 0,
+    "assignments": 16
+  },
+  {
+    "rows": 16,
+    "topk": 32,
+    "expert": 1,
+    "assignments": 16
+  },
+  {
+    "rows": 16,
+    "topk": 32,
+    "expert": 2,
+    "assignments": 16
+  },
+  {
+    "rows": 16,
+    "topk": 32,
+    "expert": 3,
+    "assignments": 16
+  },
+  {
+    "rows": 16,
+    "topk": 32,
+    "expert": 4,
+    "assignments": 16
+  },
+  {
+    "rows": 16,
+    "topk": 32,
+    "expert": 5,
+    "assignments": 16
+  },
+  {
+    "rows": 16,
+    "topk": 32,
+    "expert": 6,
+    "assignments": 16
+  },
+  {
+    "rows": 16,
+    "topk": 32,
+    "expert": 7,
+    "assignments": 16
+  },
+  {
+    "rows": 16,
+    "topk": 32,
+    "expert": 8,
+    "assignments": 16
+  },
+  {
+    "rows": 16,
+    "topk": 32,
+    "expert": 9,
+    "assignments": 16
+  },
+  {
+    "rows": 16,
+    "topk": 32,
+    "expert": 10,
+    "assignments": 16
+  },
+  {
+    "rows": 16,
+    "topk": 32,
+    "expert": 11,
+    "assignments": 16
+  },
+  {
+    "rows": 16,
+    "topk": 32,
+    "expert": 12,
+    "assignments": 16
+  },
+  {
+    "rows": 16,
+    "topk": 32,
+    "expert": 13,
+    "assignments": 16
+  },
+  {
+    "rows": 16,
+    "topk": 32,
+    "expert": 14,
+    "assignments": 16
+  },
+  {
+    "rows": 16,
+    "topk": 32,
+    "expert": 15,
+    "assignments": 16
+  },
+  {
+    "rows": 16,
+    "topk": 32,
+    "expert": 16,
+    "assignments": 16
+  },
+  {
+    "rows": 16,
+    "topk": 32,
+    "expert": 17,
+    "assignments": 16
+  },
+  {
+    "rows": 16,
+    "topk": 32,
+    "expert": 18,
+    "assignments": 16
+  },
+  {
+    "rows": 16,
+    "topk": 32,
+    "expert": 19,
+    "assignments": 16
+  },
+  {
+    "rows": 16,
+    "topk": 32,
+    "expert": 20,
+    "assignments": 16
+  },
+  {
+    "rows": 16,
+    "topk": 32,
+    "expert": 21,
+    "assignments": 16
+  },
+  {
+    "rows": 16,
+    "topk": 32,
+    "expert": 22,
+    "assignments": 16
+  },
+  {
+    "rows": 16,
+    "topk": 32,
+    "expert": 23,
+    "assignments": 16
+  },
+  {
+    "rows": 16,
+    "topk": 32,
+    "expert": 24,
+    "assignments": 16
+  },
+  {
+    "rows": 16,
+    "topk": 32,
+    "expert": 25,
+    "assignments": 16
+  },
+  {
+    "rows": 16,
+    "topk": 32,
+    "expert": 26,
+    "assignments": 16
+  },
+  {
+    "rows": 16,
+    "topk": 32,
+    "expert": 27,
+    "assignments": 16
+  },
+  {
+    "rows": 16,
+    "topk": 32,
+    "expert": 28,
+    "assignments": 16
+  },
+  {
+    "rows": 16,
+    "topk": 32,
+    "expert": 29,
+    "assignments": 16
+  },
+  {
+    "rows": 16,
+    "topk": 32,
+    "expert": 30,
+    "assignments": 16
+  },
+  {
+    "rows": 16,
+    "topk": 32,
+    "expert": 31,
+    "assignments": 16
+  },
+  {
+    "rows": 128,
+    "topk": 1,
+    "expert": 0,
+    "assignments": 3
+  },
+  {
+    "rows": 128,
+    "topk": 1,
+    "expert": 1,
+    "assignments": 4
+  },
+  {
+    "rows": 128,
+    "topk": 1,
+    "expert": 2,
+    "assignments": 8
+  },
+  {
+    "rows": 128,
+    "topk": 1,
+    "expert": 3,
+    "assignments": 9
+  },
+  {
+    "rows": 128,
+    "topk": 1,
+    "expert": 4,
+    "assignments": 8
+  },
+  {
+    "rows": 128,
+    "topk": 1,
+    "expert": 5,
+    "assignments": 5
+  },
+  {
+    "rows": 128,
+    "topk": 1,
+    "expert": 6,
+    "assignments": 2
+  },
+  {
+    "rows": 128,
+    "topk": 1,
+    "expert": 7,
+    "assignments": 4
+  },
+  {
+    "rows": 128,
+    "topk": 1,
+    "expert": 8,
+    "assignments": 1
+  },
+  {
+    "rows": 128,
+    "topk": 1,
+    "expert": 9,
+    "assignments": 7
+  },
+  {
+    "rows": 128,
+    "topk": 1,
+    "expert": 10,
+    "assignments": 5
+  },
+  {
+    "rows": 128,
+    "topk": 1,
+    "expert": 11,
+    "assignments": 1
+  },
+  {
+    "rows": 128,
+    "topk": 1,
+    "expert": 12,
+    "assignments": 8
+  },
+  {
+    "rows": 128,
+    "topk": 1,
+    "expert": 13,
+    "assignments": 1
+  },
+  {
+    "rows": 128,
+    "topk": 1,
+    "expert": 14,
+    "assignments": 7
+  },
+  {
+    "rows": 128,
+    "topk": 1,
+    "expert": 15,
+    "assignments": 2
+  },
+  {
+    "rows": 128,
+    "topk": 1,
+    "expert": 16,
+    "assignments": 1
+  },
+  {
+    "rows": 128,
+    "topk": 1,
+    "expert": 17,
+    "assignments": 7
+  },
+  {
+    "rows": 128,
+    "topk": 1,
+    "expert": 18,
+    "assignments": 4
+  },
+  {
+    "rows": 128,
+    "topk": 1,
+    "expert": 19,
+    "assignments": 0
+  },
+  {
+    "rows": 128,
+    "topk": 1,
+    "expert": 20,
+    "assignments": 5
+  },
+  {
+    "rows": 128,
+    "topk": 1,
+    "expert": 21,
+    "assignments": 6
+  },
+  {
+    "rows": 128,
+    "topk": 1,
+    "expert": 22,
+    "assignments": 5
+  },
+  {
+    "rows": 128,
+    "topk": 1,
+    "expert": 23,
+    "assignments": 4
+  },
+  {
+    "rows": 128,
+    "topk": 1,
+    "expert": 24,
+    "assignments": 0
+  },
+  {
+    "rows": 128,
+    "topk": 1,
+    "expert": 25,
+    "assignments": 4
+  },
+  {
+    "rows": 128,
+    "topk": 1,
+    "expert": 26,
+    "assignments": 2
+  },
+  {
+    "rows": 128,
+    "topk": 1,
+    "expert": 27,
+    "assignments": 2
+  },
+  {
+    "rows": 128,
+    "topk": 1,
+    "expert": 28,
+    "assignments": 2
+  },
+  {
+    "rows": 128,
+    "topk": 1,
+    "expert": 29,
+    "assignments": 5
+  },
+  {
+    "rows": 128,
+    "topk": 1,
+    "expert": 30,
+    "assignments": 3
+  },
+  {
+    "rows": 128,
+    "topk": 1,
+    "expert": 31,
+    "assignments": 3
+  },
+  {
+    "rows": 128,
+    "topk": 2,
+    "expert": 0,
+    "assignments": 5
+  },
+  {
+    "rows": 128,
+    "topk": 2,
+    "expert": 1,
+    "assignments": 5
+  },
+  {
+    "rows": 128,
+    "topk": 2,
+    "expert": 2,
+    "assignments": 12
+  },
+  {
+    "rows": 128,
+    "topk": 2,
+    "expert": 3,
+    "assignments": 17
+  },
+  {
+    "rows": 128,
+    "topk": 2,
+    "expert": 4,
+    "assignments": 16
+  },
+  {
+    "rows": 128,
+    "topk": 2,
+    "expert": 5,
+    "assignments": 7
+  },
+  {
+    "rows": 128,
+    "topk": 2,
+    "expert": 6,
+    "assignments": 9
+  },
+  {
+    "rows": 128,
+    "topk": 2,
+    "expert": 7,
+    "assignments": 8
+  },
+  {
+    "rows": 128,
+    "topk": 2,
+    "expert": 8,
+    "assignments": 3
+  },
+  {
+    "rows": 128,
+    "topk": 2,
+    "expert": 9,
+    "assignments": 12
+  },
+  {
+    "rows": 128,
+    "topk": 2,
+    "expert": 10,
+    "assignments": 12
+  },
+  {
+    "rows": 128,
+    "topk": 2,
+    "expert": 11,
+    "assignments": 1
+  },
+  {
+    "rows": 128,
+    "topk": 2,
+    "expert": 12,
+    "assignments": 11
+  },
+  {
+    "rows": 128,
+    "topk": 2,
+    "expert": 13,
+    "assignments": 2
+  },
+  {
+    "rows": 128,
+    "topk": 2,
+    "expert": 14,
+    "assignments": 10
+  },
+  {
+    "rows": 128,
+    "topk": 2,
+    "expert": 15,
+    "assignments": 5
+  },
+  {
+    "rows": 128,
+    "topk": 2,
+    "expert": 16,
+    "assignments": 7
+  },
+  {
+    "rows": 128,
+    "topk": 2,
+    "expert": 17,
+    "assignments": 9
+  },
+  {
+    "rows": 128,
+    "topk": 2,
+    "expert": 18,
+    "assignments": 10
+  },
+  {
+    "rows": 128,
+    "topk": 2,
+    "expert": 19,
+    "assignments": 1
+  },
+  {
+    "rows": 128,
+    "topk": 2,
+    "expert": 20,
+    "assignments": 9
+  },
+  {
+    "rows": 128,
+    "topk": 2,
+    "expert": 21,
+    "assignments": 10
+  },
+  {
+    "rows": 128,
+    "topk": 2,
+    "expert": 22,
+    "assignments": 9
+  },
+  {
+    "rows": 128,
+    "topk": 2,
+    "expert": 23,
+    "assignments": 7
+  },
+  {
+    "rows": 128,
+    "topk": 2,
+    "expert": 24,
+    "assignments": 1
+  },
+  {
+    "rows": 128,
+    "topk": 2,
+    "expert": 25,
+    "assignments": 11
+  },
+  {
+    "rows": 128,
+    "topk": 2,
+    "expert": 26,
+    "assignments": 7
+  },
+  {
+    "rows": 128,
+    "topk": 2,
+    "expert": 27,
+    "assignments": 9
+  },
+  {
+    "rows": 128,
+    "topk": 2,
+    "expert": 28,
+    "assignments": 4
+  },
+  {
+    "rows": 128,
+    "topk": 2,
+    "expert": 29,
+    "assignments": 9
+  },
+  {
+    "rows": 128,
+    "topk": 2,
+    "expert": 30,
+    "assignments": 10
+  },
+  {
+    "rows": 128,
+    "topk": 2,
+    "expert": 31,
+    "assignments": 8
+  },
+  {
+    "rows": 128,
+    "topk": 4,
+    "expert": 0,
+    "assignments": 10
+  },
+  {
+    "rows": 128,
+    "topk": 4,
+    "expert": 1,
+    "assignments": 17
+  },
+  {
+    "rows": 128,
+    "topk": 4,
+    "expert": 2,
+    "assignments": 24
+  },
+  {
+    "rows": 128,
+    "topk": 4,
+    "expert": 3,
+    "assignments": 28
+  },
+  {
+    "rows": 128,
+    "topk": 4,
+    "expert": 4,
+    "assignments": 23
+  },
+  {
+    "rows": 128,
+    "topk": 4,
+    "expert": 5,
+    "assignments": 13
+  },
+  {
+    "rows": 128,
+    "topk": 4,
+    "expert": 6,
+    "assignments": 19
+  },
+  {
+    "rows": 128,
+    "topk": 4,
+    "expert": 7,
+    "assignments": 16
+  },
+  {
+    "rows": 128,
+    "topk": 4,
+    "expert": 8,
+    "assignments": 6
+  },
+  {
+    "rows": 128,
+    "topk": 4,
+    "expert": 9,
+    "assignments": 25
+  },
+  {
+    "rows": 128,
+    "topk": 4,
+    "expert": 10,
+    "assignments": 24
+  },
+  {
+    "rows": 128,
+    "topk": 4,
+    "expert": 11,
+    "assignments": 2
+  },
+  {
+    "rows": 128,
+    "topk": 4,
+    "expert": 12,
+    "assignments": 19
+  },
+  {
+    "rows": 128,
+    "topk": 4,
+    "expert": 13,
+    "assignments": 4
+  },
+  {
+    "rows": 128,
+    "topk": 4,
+    "expert": 14,
+    "assignments": 21
+  },
+  {
+    "rows": 128,
+    "topk": 4,
+    "expert": 15,
+    "assignments": 15
+  },
+  {
+    "rows": 128,
+    "topk": 4,
+    "expert": 16,
+    "assignments": 18
+  },
+  {
+    "rows": 128,
+    "topk": 4,
+    "expert": 17,
+    "assignments": 19
+  },
+  {
+    "rows": 128,
+    "topk": 4,
+    "expert": 18,
+    "assignments": 17
+  },
+  {
+    "rows": 128,
+    "topk": 4,
+    "expert": 19,
+    "assignments": 8
+  },
+  {
+    "rows": 128,
+    "topk": 4,
+    "expert": 20,
+    "assignments": 15
+  },
+  {
+    "rows": 128,
+    "topk": 4,
+    "expert": 21,
+    "assignments": 15
+  },
+  {
+    "rows": 128,
+    "topk": 4,
+    "expert": 22,
+    "assignments": 15
+  },
+  {
+    "rows": 128,
+    "topk": 4,
+    "expert": 23,
+    "assignments": 12
+  },
+  {
+    "rows": 128,
+    "topk": 4,
+    "expert": 24,
+    "assignments": 10
+  },
+  {
+    "rows": 128,
+    "topk": 4,
+    "expert": 25,
+    "assignments": 21
+  },
+  {
+    "rows": 128,
+    "topk": 4,
+    "expert": 26,
+    "assignments": 13
+  },
+  {
+    "rows": 128,
+    "topk": 4,
+    "expert": 27,
+    "assignments": 15
+  },
+  {
+    "rows": 128,
+    "topk": 4,
+    "expert": 28,
+    "assignments": 10
+  },
+  {
+    "rows": 128,
+    "topk": 4,
+    "expert": 29,
+    "assignments": 18
+  },
+  {
+    "rows": 128,
+    "topk": 4,
+    "expert": 30,
+    "assignments": 18
+  },
+  {
+    "rows": 128,
+    "topk": 4,
+    "expert": 31,
+    "assignments": 22
+  },
+  {
+    "rows": 128,
+    "topk": 8,
+    "expert": 0,
+    "assignments": 32
+  },
+  {
+    "rows": 128,
+    "topk": 8,
+    "expert": 1,
+    "assignments": 38
+  },
+  {
+    "rows": 128,
+    "topk": 8,
+    "expert": 2,
+    "assignments": 39
+  },
+  {
+    "rows": 128,
+    "topk": 8,
+    "expert": 3,
+    "assignments": 43
+  },
+  {
+    "rows": 128,
+    "topk": 8,
+    "expert": 4,
+    "assignments": 35
+  },
+  {
+    "rows": 128,
+    "topk": 8,
+    "expert": 5,
+    "assignments": 31
+  },
+  {
+    "rows": 128,
+    "topk": 8,
+    "expert": 6,
+    "assignments": 32
+  },
+  {
+    "rows": 128,
+    "topk": 8,
+    "expert": 7,
+    "assignments": 30
+  },
+  {
+    "rows": 128,
+    "topk": 8,
+    "expert": 8,
+    "assignments": 23
+  },
+  {
+    "rows": 128,
+    "topk": 8,
+    "expert": 9,
+    "assignments": 36
+  },
+  {
+    "rows": 128,
+    "topk": 8,
+    "expert": 10,
+    "assignments": 42
+  },
+  {
+    "rows": 128,
+    "topk": 8,
+    "expert": 11,
+    "assignments": 22
+  },
+  {
+    "rows": 128,
+    "topk": 8,
+    "expert": 12,
+    "assignments": 37
+  },
+  {
+    "rows": 128,
+    "topk": 8,
+    "expert": 13,
+    "assignments": 22
+  },
+  {
+    "rows": 128,
+    "topk": 8,
+    "expert": 14,
+    "assignments": 36
+  },
+  {
+    "rows": 128,
+    "topk": 8,
+    "expert": 15,
+    "assignments": 28
+  },
+  {
+    "rows": 128,
+    "topk": 8,
+    "expert": 16,
+    "assignments": 38
+  },
+  {
+    "rows": 128,
+    "topk": 8,
+    "expert": 17,
+    "assignments": 34
+  },
+  {
+    "rows": 128,
+    "topk": 8,
+    "expert": 18,
+    "assignments": 30
+  },
+  {
+    "rows": 128,
+    "topk": 8,
+    "expert": 19,
+    "assignments": 19
+  },
+  {
+    "rows": 128,
+    "topk": 8,
+    "expert": 20,
+    "assignments": 30
+  },
+  {
+    "rows": 128,
+    "topk": 8,
+    "expert": 21,
+    "assignments": 26
+  },
+  {
+    "rows": 128,
+    "topk": 8,
+    "expert": 22,
+    "assignments": 33
+  },
+  {
+    "rows": 128,
+    "topk": 8,
+    "expert": 23,
+    "assignments": 30
+  },
+  {
+    "rows": 128,
+    "topk": 8,
+    "expert": 24,
+    "assignments": 29
+  },
+  {
+    "rows": 128,
+    "topk": 8,
+    "expert": 25,
+    "assignments": 31
+  },
+  {
+    "rows": 128,
+    "topk": 8,
+    "expert": 26,
+    "assignments": 25
+  },
+  {
+    "rows": 128,
+    "topk": 8,
+    "expert": 27,
+    "assignments": 31
+  },
+  {
+    "rows": 128,
+    "topk": 8,
+    "expert": 28,
+    "assignments": 30
+  },
+  {
+    "rows": 128,
+    "topk": 8,
+    "expert": 29,
+    "assignments": 34
+  },
+  {
+    "rows": 128,
+    "topk": 8,
+    "expert": 30,
+    "assignments": 37
+  },
+  {
+    "rows": 128,
+    "topk": 8,
+    "expert": 31,
+    "assignments": 41
+  },
+  {
+    "rows": 128,
+    "topk": 16,
+    "expert": 0,
+    "assignments": 68
+  },
+  {
+    "rows": 128,
+    "topk": 16,
+    "expert": 1,
+    "assignments": 59
+  },
+  {
+    "rows": 128,
+    "topk": 16,
+    "expert": 2,
+    "assignments": 70
+  },
+  {
+    "rows": 128,
+    "topk": 16,
+    "expert": 3,
+    "assignments": 67
+  },
+  {
+    "rows": 128,
+    "topk": 16,
+    "expert": 4,
+    "assignments": 68
+  },
+  {
+    "rows": 128,
+    "topk": 16,
+    "expert": 5,
+    "assignments": 60
+  },
+  {
+    "rows": 128,
+    "topk": 16,
+    "expert": 6,
+    "assignments": 66
+  },
+  {
+    "rows": 128,
+    "topk": 16,
+    "expert": 7,
+    "assignments": 71
+  },
+  {
+    "rows": 128,
+    "topk": 16,
+    "expert": 8,
+    "assignments": 65
+  },
+  {
+    "rows": 128,
+    "topk": 16,
+    "expert": 9,
+    "assignments": 57
+  },
+  {
+    "rows": 128,
+    "topk": 16,
+    "expert": 10,
+    "assignments": 74
+  },
+  {
+    "rows": 128,
+    "topk": 16,
+    "expert": 11,
+    "assignments": 62
+  },
+  {
+    "rows": 128,
+    "topk": 16,
+    "expert": 12,
+    "assignments": 67
+  },
+  {
+    "rows": 128,
+    "topk": 16,
+    "expert": 13,
+    "assignments": 55
+  },
+  {
+    "rows": 128,
+    "topk": 16,
+    "expert": 14,
+    "assignments": 61
+  },
+  {
+    "rows": 128,
+    "topk": 16,
+    "expert": 15,
+    "assignments": 68
+  },
+  {
+    "rows": 128,
+    "topk": 16,
+    "expert": 16,
+    "assignments": 70
+  },
+  {
+    "rows": 128,
+    "topk": 16,
+    "expert": 17,
+    "assignments": 65
+  },
+  {
+    "rows": 128,
+    "topk": 16,
+    "expert": 18,
+    "assignments": 62
+  },
+  {
+    "rows": 128,
+    "topk": 16,
+    "expert": 19,
+    "assignments": 54
+  },
+  {
+    "rows": 128,
+    "topk": 16,
+    "expert": 20,
+    "assignments": 58
+  },
+  {
+    "rows": 128,
+    "topk": 16,
+    "expert": 21,
+    "assignments": 53
+  },
+  {
+    "rows": 128,
+    "topk": 16,
+    "expert": 22,
+    "assignments": 67
+  },
+  {
+    "rows": 128,
+    "topk": 16,
+    "expert": 23,
+    "assignments": 64
+  },
+  {
+    "rows": 128,
+    "topk": 16,
+    "expert": 24,
+    "assignments": 67
+  },
+  {
+    "rows": 128,
+    "topk": 16,
+    "expert": 25,
+    "assignments": 57
+  },
+  {
+    "rows": 128,
+    "topk": 16,
+    "expert": 26,
+    "assignments": 60
+  },
+  {
+    "rows": 128,
+    "topk": 16,
+    "expert": 27,
+    "assignments": 66
+  },
+  {
+    "rows": 128,
+    "topk": 16,
+    "expert": 28,
+    "assignments": 58
+  },
+  {
+    "rows": 128,
+    "topk": 16,
+    "expert": 29,
+    "assignments": 69
+  },
+  {
+    "rows": 128,
+    "topk": 16,
+    "expert": 30,
+    "assignments": 70
+  },
+  {
+    "rows": 128,
+    "topk": 16,
+    "expert": 31,
+    "assignments": 70
+  },
+  {
+    "rows": 128,
+    "topk": 32,
+    "expert": 0,
+    "assignments": 128
+  },
+  {
+    "rows": 128,
+    "topk": 32,
+    "expert": 1,
+    "assignments": 128
+  },
+  {
+    "rows": 128,
+    "topk": 32,
+    "expert": 2,
+    "assignments": 128
+  },
+  {
+    "rows": 128,
+    "topk": 32,
+    "expert": 3,
+    "assignments": 128
+  },
+  {
+    "rows": 128,
+    "topk": 32,
+    "expert": 4,
+    "assignments": 128
+  },
+  {
+    "rows": 128,
+    "topk": 32,
+    "expert": 5,
+    "assignments": 128
+  },
+  {
+    "rows": 128,
+    "topk": 32,
+    "expert": 6,
+    "assignments": 128
+  },
+  {
+    "rows": 128,
+    "topk": 32,
+    "expert": 7,
+    "assignments": 128
+  },
+  {
+    "rows": 128,
+    "topk": 32,
+    "expert": 8,
+    "assignments": 128
+  },
+  {
+    "rows": 128,
+    "topk": 32,
+    "expert": 9,
+    "assignments": 128
+  },
+  {
+    "rows": 128,
+    "topk": 32,
+    "expert": 10,
+    "assignments": 128
+  },
+  {
+    "rows": 128,
+    "topk": 32,
+    "expert": 11,
+    "assignments": 128
+  },
+  {
+    "rows": 128,
+    "topk": 32,
+    "expert": 12,
+    "assignments": 128
+  },
+  {
+    "rows": 128,
+    "topk": 32,
+    "expert": 13,
+    "assignments": 128
+  },
+  {
+    "rows": 128,
+    "topk": 32,
+    "expert": 14,
+    "assignments": 128
+  },
+  {
+    "rows": 128,
+    "topk": 32,
+    "expert": 15,
+    "assignments": 128
+  },
+  {
+    "rows": 128,
+    "topk": 32,
+    "expert": 16,
+    "assignments": 128
+  },
+  {
+    "rows": 128,
+    "topk": 32,
+    "expert": 17,
+    "assignments": 128
+  },
+  {
+    "rows": 128,
+    "topk": 32,
+    "expert": 18,
+    "assignments": 128
+  },
+  {
+    "rows": 128,
+    "topk": 32,
+    "expert": 19,
+    "assignments": 128
+  },
+  {
+    "rows": 128,
+    "topk": 32,
+    "expert": 20,
+    "assignments": 128
+  },
+  {
+    "rows": 128,
+    "topk": 32,
+    "expert": 21,
+    "assignments": 128
+  },
+  {
+    "rows": 128,
+    "topk": 32,
+    "expert": 22,
+    "assignments": 128
+  },
+  {
+    "rows": 128,
+    "topk": 32,
+    "expert": 23,
+    "assignments": 128
+  },
+  {
+    "rows": 128,
+    "topk": 32,
+    "expert": 24,
+    "assignments": 128
+  },
+  {
+    "rows": 128,
+    "topk": 32,
+    "expert": 25,
+    "assignments": 128
+  },
+  {
+    "rows": 128,
+    "topk": 32,
+    "expert": 26,
+    "assignments": 128
+  },
+  {
+    "rows": 128,
+    "topk": 32,
+    "expert": 27,
+    "assignments": 128
+  },
+  {
+    "rows": 128,
+    "topk": 32,
+    "expert": 28,
+    "assignments": 128
+  },
+  {
+    "rows": 128,
+    "topk": 32,
+    "expert": 29,
+    "assignments": 128
+  },
+  {
+    "rows": 128,
+    "topk": 32,
+    "expert": 30,
+    "assignments": 128
+  },
+  {
+    "rows": 128,
+    "topk": 32,
+    "expert": 31,
+    "assignments": 128
+  },
+  {
+    "rows": 512,
+    "topk": 1,
+    "expert": 0,
+    "assignments": 3
+  },
+  {
+    "rows": 512,
+    "topk": 1,
+    "expert": 1,
+    "assignments": 30
+  },
+  {
+    "rows": 512,
+    "topk": 1,
+    "expert": 2,
+    "assignments": 27
+  },
+  {
+    "rows": 512,
+    "topk": 1,
+    "expert": 3,
+    "assignments": 26
+  },
+  {
+    "rows": 512,
+    "topk": 1,
+    "expert": 4,
+    "assignments": 16
+  },
+  {
+    "rows": 512,
+    "topk": 1,
+    "expert": 5,
+    "assignments": 14
+  },
+  {
+    "rows": 512,
+    "topk": 1,
+    "expert": 6,
+    "assignments": 27
+  },
+  {
+    "rows": 512,
+    "topk": 1,
+    "expert": 7,
+    "assignments": 9
+  },
+  {
+    "rows": 512,
+    "topk": 1,
+    "expert": 8,
+    "assignments": 8
+  },
+  {
+    "rows": 512,
+    "topk": 1,
+    "expert": 9,
+    "assignments": 31
+  },
+  {
+    "rows": 512,
+    "topk": 1,
+    "expert": 10,
+    "assignments": 19
+  },
+  {
+    "rows": 512,
+    "topk": 1,
+    "expert": 11,
+    "assignments": 6
+  },
+  {
+    "rows": 512,
+    "topk": 1,
+    "expert": 12,
+    "assignments": 25
+  },
+  {
+    "rows": 512,
+    "topk": 1,
+    "expert": 13,
+    "assignments": 1
+  },
+  {
+    "rows": 512,
+    "topk": 1,
+    "expert": 14,
+    "assignments": 30
+  },
+  {
+    "rows": 512,
+    "topk": 1,
+    "expert": 15,
+    "assignments": 6
+  },
+  {
+    "rows": 512,
+    "topk": 1,
+    "expert": 16,
+    "assignments": 11
+  },
+  {
+    "rows": 512,
+    "topk": 1,
+    "expert": 17,
+    "assignments": 17
+  },
+  {
+    "rows": 512,
+    "topk": 1,
+    "expert": 18,
+    "assignments": 13
+  },
+  {
+    "rows": 512,
+    "topk": 1,
+    "expert": 19,
+    "assignments": 4
+  },
+  {
+    "rows": 512,
+    "topk": 1,
+    "expert": 20,
+    "assignments": 16
+  },
+  {
+    "rows": 512,
+    "topk": 1,
+    "expert": 21,
+    "assignments": 21
+  },
+  {
+    "rows": 512,
+    "topk": 1,
+    "expert": 22,
+    "assignments": 22
+  },
+  {
+    "rows": 512,
+    "topk": 1,
+    "expert": 23,
+    "assignments": 9
+  },
+  {
+    "rows": 512,
+    "topk": 1,
+    "expert": 24,
+    "assignments": 10
+  },
+  {
+    "rows": 512,
+    "topk": 1,
+    "expert": 25,
+    "assignments": 15
+  },
+  {
+    "rows": 512,
+    "topk": 1,
+    "expert": 26,
+    "assignments": 12
+  },
+  {
+    "rows": 512,
+    "topk": 1,
+    "expert": 27,
+    "assignments": 20
+  },
+  {
+    "rows": 512,
+    "topk": 1,
+    "expert": 28,
+    "assignments": 12
+  },
+  {
+    "rows": 512,
+    "topk": 1,
+    "expert": 29,
+    "assignments": 17
+  },
+  {
+    "rows": 512,
+    "topk": 1,
+    "expert": 30,
+    "assignments": 20
+  },
+  {
+    "rows": 512,
+    "topk": 1,
+    "expert": 31,
+    "assignments": 15
+  },
+  {
+    "rows": 512,
+    "topk": 2,
+    "expert": 0,
+    "assignments": 11
+  },
+  {
+    "rows": 512,
+    "topk": 2,
+    "expert": 1,
+    "assignments": 56
+  },
+  {
+    "rows": 512,
+    "topk": 2,
+    "expert": 2,
+    "assignments": 44
+  },
+  {
+    "rows": 512,
+    "topk": 2,
+    "expert": 3,
+    "assignments": 54
+  },
+  {
+    "rows": 512,
+    "topk": 2,
+    "expert": 4,
+    "assignments": 29
+  },
+  {
+    "rows": 512,
+    "topk": 2,
+    "expert": 5,
+    "assignments": 41
+  },
+  {
+    "rows": 512,
+    "topk": 2,
+    "expert": 6,
+    "assignments": 47
+  },
+  {
+    "rows": 512,
+    "topk": 2,
+    "expert": 7,
+    "assignments": 20
+  },
+  {
+    "rows": 512,
+    "topk": 2,
+    "expert": 8,
+    "assignments": 17
+  },
+  {
+    "rows": 512,
+    "topk": 2,
+    "expert": 9,
+    "assignments": 50
+  },
+  {
+    "rows": 512,
+    "topk": 2,
+    "expert": 10,
+    "assignments": 38
+  },
+  {
+    "rows": 512,
+    "topk": 2,
+    "expert": 11,
+    "assignments": 14
+  },
+  {
+    "rows": 512,
+    "topk": 2,
+    "expert": 12,
+    "assignments": 44
+  },
+  {
+    "rows": 512,
+    "topk": 2,
+    "expert": 13,
+    "assignments": 6
+  },
+  {
+    "rows": 512,
+    "topk": 2,
+    "expert": 14,
+    "assignments": 43
+  },
+  {
+    "rows": 512,
+    "topk": 2,
+    "expert": 15,
+    "assignments": 17
+  },
+  {
+    "rows": 512,
+    "topk": 2,
+    "expert": 16,
+    "assignments": 24
+  },
+  {
+    "rows": 512,
+    "topk": 2,
+    "expert": 17,
+    "assignments": 36
+  },
+  {
+    "rows": 512,
+    "topk": 2,
+    "expert": 18,
+    "assignments": 22
+  },
+  {
+    "rows": 512,
+    "topk": 2,
+    "expert": 19,
+    "assignments": 11
+  },
+  {
+    "rows": 512,
+    "topk": 2,
+    "expert": 20,
+    "assignments": 38
+  },
+  {
+    "rows": 512,
+    "topk": 2,
+    "expert": 21,
+    "assignments": 37
+  },
+  {
+    "rows": 512,
+    "topk": 2,
+    "expert": 22,
+    "assignments": 45
+  },
+  {
+    "rows": 512,
+    "topk": 2,
+    "expert": 23,
+    "assignments": 26
+  },
+  {
+    "rows": 512,
+    "topk": 2,
+    "expert": 24,
+    "assignments": 22
+  },
+  {
+    "rows": 512,
+    "topk": 2,
+    "expert": 25,
+    "assignments": 26
+  },
+  {
+    "rows": 512,
+    "topk": 2,
+    "expert": 26,
+    "assignments": 25
+  },
+  {
+    "rows": 512,
+    "topk": 2,
+    "expert": 27,
+    "assignments": 39
+  },
+  {
+    "rows": 512,
+    "topk": 2,
+    "expert": 28,
+    "assignments": 34
+  },
+  {
+    "rows": 512,
+    "topk": 2,
+    "expert": 29,
+    "assignments": 38
+  },
+  {
+    "rows": 512,
+    "topk": 2,
+    "expert": 30,
+    "assignments": 37
+  },
+  {
+    "rows": 512,
+    "topk": 2,
+    "expert": 31,
+    "assignments": 33
+  },
+  {
+    "rows": 512,
+    "topk": 4,
+    "expert": 0,
+    "assignments": 38
+  },
+  {
+    "rows": 512,
+    "topk": 4,
+    "expert": 1,
+    "assignments": 90
+  },
+  {
+    "rows": 512,
+    "topk": 4,
+    "expert": 2,
+    "assignments": 89
+  },
+  {
+    "rows": 512,
+    "topk": 4,
+    "expert": 3,
+    "assignments": 79
+  },
+  {
+    "rows": 512,
+    "topk": 4,
+    "expert": 4,
+    "assignments": 64
+  },
+  {
+    "rows": 512,
+    "topk": 4,
+    "expert": 5,
+    "assignments": 73
+  },
+  {
+    "rows": 512,
+    "topk": 4,
+    "expert": 6,
+    "assignments": 84
+  },
+  {
+    "rows": 512,
+    "topk": 4,
+    "expert": 7,
+    "assignments": 48
+  },
+  {
+    "rows": 512,
+    "topk": 4,
+    "expert": 8,
+    "assignments": 47
+  },
+  {
+    "rows": 512,
+    "topk": 4,
+    "expert": 9,
+    "assignments": 79
+  },
+  {
+    "rows": 512,
+    "topk": 4,
+    "expert": 10,
+    "assignments": 73
+  },
+  {
+    "rows": 512,
+    "topk": 4,
+    "expert": 11,
+    "assignments": 42
+  },
+  {
+    "rows": 512,
+    "topk": 4,
+    "expert": 12,
+    "assignments": 82
+  },
+  {
+    "rows": 512,
+    "topk": 4,
+    "expert": 13,
+    "assignments": 23
+  },
+  {
+    "rows": 512,
+    "topk": 4,
+    "expert": 14,
+    "assignments": 80
+  },
+  {
+    "rows": 512,
+    "topk": 4,
+    "expert": 15,
+    "assignments": 47
+  },
+  {
+    "rows": 512,
+    "topk": 4,
+    "expert": 16,
+    "assignments": 63
+  },
+  {
+    "rows": 512,
+    "topk": 4,
+    "expert": 17,
+    "assignments": 74
+  },
+  {
+    "rows": 512,
+    "topk": 4,
+    "expert": 18,
+    "assignments": 58
+  },
+  {
+    "rows": 512,
+    "topk": 4,
+    "expert": 19,
+    "assignments": 32
+  },
+  {
+    "rows": 512,
+    "topk": 4,
+    "expert": 20,
+    "assignments": 63
+  },
+  {
+    "rows": 512,
+    "topk": 4,
+    "expert": 21,
+    "assignments": 65
+  },
+  {
+    "rows": 512,
+    "topk": 4,
+    "expert": 22,
+    "assignments": 84
+  },
+  {
+    "rows": 512,
+    "topk": 4,
+    "expert": 23,
+    "assignments": 52
+  },
+  {
+    "rows": 512,
+    "topk": 4,
+    "expert": 24,
+    "assignments": 50
+  },
+  {
+    "rows": 512,
+    "topk": 4,
+    "expert": 25,
+    "assignments": 51
+  },
+  {
+    "rows": 512,
+    "topk": 4,
+    "expert": 26,
+    "assignments": 58
+  },
+  {
+    "rows": 512,
+    "topk": 4,
+    "expert": 27,
+    "assignments": 67
+  },
+  {
+    "rows": 512,
+    "topk": 4,
+    "expert": 28,
+    "assignments": 76
+  },
+  {
+    "rows": 512,
+    "topk": 4,
+    "expert": 29,
+    "assignments": 72
+  },
+  {
+    "rows": 512,
+    "topk": 4,
+    "expert": 30,
+    "assignments": 77
+  },
+  {
+    "rows": 512,
+    "topk": 4,
+    "expert": 31,
+    "assignments": 68
+  },
+  {
+    "rows": 512,
+    "topk": 8,
+    "expert": 0,
+    "assignments": 110
+  },
+  {
+    "rows": 512,
+    "topk": 8,
+    "expert": 1,
+    "assignments": 144
+  },
+  {
+    "rows": 512,
+    "topk": 8,
+    "expert": 2,
+    "assignments": 151
+  },
+  {
+    "rows": 512,
+    "topk": 8,
+    "expert": 3,
+    "assignments": 138
+  },
+  {
+    "rows": 512,
+    "topk": 8,
+    "expert": 4,
+    "assignments": 127
+  },
+  {
+    "rows": 512,
+    "topk": 8,
+    "expert": 5,
+    "assignments": 140
+  },
+  {
+    "rows": 512,
+    "topk": 8,
+    "expert": 6,
+    "assignments": 146
+  },
+  {
+    "rows": 512,
+    "topk": 8,
+    "expert": 7,
+    "assignments": 107
+  },
+  {
+    "rows": 512,
+    "topk": 8,
+    "expert": 8,
+    "assignments": 122
+  },
+  {
+    "rows": 512,
+    "topk": 8,
+    "expert": 9,
+    "assignments": 141
+  },
+  {
+    "rows": 512,
+    "topk": 8,
+    "expert": 10,
+    "assignments": 138
+  },
+  {
+    "rows": 512,
+    "topk": 8,
+    "expert": 11,
+    "assignments": 102
+  },
+  {
+    "rows": 512,
+    "topk": 8,
+    "expert": 12,
+    "assignments": 139
+  },
+  {
+    "rows": 512,
+    "topk": 8,
+    "expert": 13,
+    "assignments": 89
+  },
+  {
+    "rows": 512,
+    "topk": 8,
+    "expert": 14,
+    "assignments": 139
+  },
+  {
+    "rows": 512,
+    "topk": 8,
+    "expert": 15,
+    "assignments": 128
+  },
+  {
+    "rows": 512,
+    "topk": 8,
+    "expert": 16,
+    "assignments": 119
+  },
+  {
+    "rows": 512,
+    "topk": 8,
+    "expert": 17,
+    "assignments": 144
+  },
+  {
+    "rows": 512,
+    "topk": 8,
+    "expert": 18,
+    "assignments": 121
+  },
+  {
+    "rows": 512,
+    "topk": 8,
+    "expert": 19,
+    "assignments": 94
+  },
+  {
+    "rows": 512,
+    "topk": 8,
+    "expert": 20,
+    "assignments": 136
+  },
+  {
+    "rows": 512,
+    "topk": 8,
+    "expert": 21,
+    "assignments": 123
+  },
+  {
+    "rows": 512,
+    "topk": 8,
+    "expert": 22,
+    "assignments": 147
+  },
+  {
+    "rows": 512,
+    "topk": 8,
+    "expert": 23,
+    "assignments": 102
+  },
+  {
+    "rows": 512,
+    "topk": 8,
+    "expert": 24,
+    "assignments": 126
+  },
+  {
+    "rows": 512,
+    "topk": 8,
+    "expert": 25,
+    "assignments": 113
+  },
+  {
+    "rows": 512,
+    "topk": 8,
+    "expert": 26,
+    "assignments": 120
+  },
+  {
+    "rows": 512,
+    "topk": 8,
+    "expert": 27,
+    "assignments": 136
+  },
+  {
+    "rows": 512,
+    "topk": 8,
+    "expert": 28,
+    "assignments": 158
+  },
+  {
+    "rows": 512,
+    "topk": 8,
+    "expert": 29,
+    "assignments": 132
+  },
+  {
+    "rows": 512,
+    "topk": 8,
+    "expert": 30,
+    "assignments": 135
+  },
+  {
+    "rows": 512,
+    "topk": 8,
+    "expert": 31,
+    "assignments": 129
+  },
+  {
+    "rows": 512,
+    "topk": 16,
+    "expert": 0,
+    "assignments": 264
+  },
+  {
+    "rows": 512,
+    "topk": 16,
+    "expert": 1,
+    "assignments": 256
+  },
+  {
+    "rows": 512,
+    "topk": 16,
+    "expert": 2,
+    "assignments": 269
+  },
+  {
+    "rows": 512,
+    "topk": 16,
+    "expert": 3,
+    "assignments": 241
+  },
+  {
+    "rows": 512,
+    "topk": 16,
+    "expert": 4,
+    "assignments": 241
+  },
+  {
+    "rows": 512,
+    "topk": 16,
+    "expert": 5,
+    "assignments": 279
+  },
+  {
+    "rows": 512,
+    "topk": 16,
+    "expert": 6,
+    "assignments": 252
+  },
+  {
+    "rows": 512,
+    "topk": 16,
+    "expert": 7,
+    "assignments": 272
+  },
+  {
+    "rows": 512,
+    "topk": 16,
+    "expert": 8,
+    "assignments": 258
+  },
+  {
+    "rows": 512,
+    "topk": 16,
+    "expert": 9,
+    "assignments": 258
+  },
+  {
+    "rows": 512,
+    "topk": 16,
+    "expert": 10,
+    "assignments": 269
+  },
+  {
+    "rows": 512,
+    "topk": 16,
+    "expert": 11,
+    "assignments": 258
+  },
+  {
+    "rows": 512,
+    "topk": 16,
+    "expert": 12,
+    "assignments": 239
+  },
+  {
+    "rows": 512,
+    "topk": 16,
+    "expert": 13,
+    "assignments": 259
+  },
+  {
+    "rows": 512,
+    "topk": 16,
+    "expert": 14,
+    "assignments": 251
+  },
+  {
+    "rows": 512,
+    "topk": 16,
+    "expert": 15,
+    "assignments": 268
+  },
+  {
+    "rows": 512,
+    "topk": 16,
+    "expert": 16,
+    "assignments": 240
+  },
+  {
+    "rows": 512,
+    "topk": 16,
+    "expert": 17,
+    "assignments": 269
+  },
+  {
+    "rows": 512,
+    "topk": 16,
+    "expert": 18,
+    "assignments": 256
+  },
+  {
+    "rows": 512,
+    "topk": 16,
+    "expert": 19,
+    "assignments": 258
+  },
+  {
+    "rows": 512,
+    "topk": 16,
+    "expert": 20,
+    "assignments": 255
+  },
+  {
+    "rows": 512,
+    "topk": 16,
+    "expert": 21,
+    "assignments": 235
+  },
+  {
+    "rows": 512,
+    "topk": 16,
+    "expert": 22,
+    "assignments": 251
+  },
+  {
+    "rows": 512,
+    "topk": 16,
+    "expert": 23,
+    "assignments": 235
+  },
+  {
+    "rows": 512,
+    "topk": 16,
+    "expert": 24,
+    "assignments": 264
+  },
+  {
+    "rows": 512,
+    "topk": 16,
+    "expert": 25,
+    "assignments": 257
+  },
+  {
+    "rows": 512,
+    "topk": 16,
+    "expert": 26,
+    "assignments": 264
+  },
+  {
+    "rows": 512,
+    "topk": 16,
+    "expert": 27,
+    "assignments": 263
+  },
+  {
+    "rows": 512,
+    "topk": 16,
+    "expert": 28,
+    "assignments": 269
+  },
+  {
+    "rows": 512,
+    "topk": 16,
+    "expert": 29,
+    "assignments": 248
+  },
+  {
+    "rows": 512,
+    "topk": 16,
+    "expert": 30,
+    "assignments": 253
+  },
+  {
+    "rows": 512,
+    "topk": 16,
+    "expert": 31,
+    "assignments": 241
+  },
+  {
+    "rows": 512,
+    "topk": 32,
+    "expert": 0,
+    "assignments": 512
+  },
+  {
+    "rows": 512,
+    "topk": 32,
+    "expert": 1,
+    "assignments": 512
+  },
+  {
+    "rows": 512,
+    "topk": 32,
+    "expert": 2,
+    "assignments": 512
+  },
+  {
+    "rows": 512,
+    "topk": 32,
+    "expert": 3,
+    "assignments": 512
+  },
+  {
+    "rows": 512,
+    "topk": 32,
+    "expert": 4,
+    "assignments": 512
+  },
+  {
+    "rows": 512,
+    "topk": 32,
+    "expert": 5,
+    "assignments": 512
+  },
+  {
+    "rows": 512,
+    "topk": 32,
+    "expert": 6,
+    "assignments": 512
+  },
+  {
+    "rows": 512,
+    "topk": 32,
+    "expert": 7,
+    "assignments": 512
+  },
+  {
+    "rows": 512,
+    "topk": 32,
+    "expert": 8,
+    "assignments": 512
+  },
+  {
+    "rows": 512,
+    "topk": 32,
+    "expert": 9,
+    "assignments": 512
+  },
+  {
+    "rows": 512,
+    "topk": 32,
+    "expert": 10,
+    "assignments": 512
+  },
+  {
+    "rows": 512,
+    "topk": 32,
+    "expert": 11,
+    "assignments": 512
+  },
+  {
+    "rows": 512,
+    "topk": 32,
+    "expert": 12,
+    "assignments": 512
+  },
+  {
+    "rows": 512,
+    "topk": 32,
+    "expert": 13,
+    "assignments": 512
+  },
+  {
+    "rows": 512,
+    "topk": 32,
+    "expert": 14,
+    "assignments": 512
+  },
+  {
+    "rows": 512,
+    "topk": 32,
+    "expert": 15,
+    "assignments": 512
+  },
+  {
+    "rows": 512,
+    "topk": 32,
+    "expert": 16,
+    "assignments": 512
+  },
+  {
+    "rows": 512,
+    "topk": 32,
+    "expert": 17,
+    "assignments": 512
+  },
+  {
+    "rows": 512,
+    "topk": 32,
+    "expert": 18,
+    "assignments": 512
+  },
+  {
+    "rows": 512,
+    "topk": 32,
+    "expert": 19,
+    "assignments": 512
+  },
+  {
+    "rows": 512,
+    "topk": 32,
+    "expert": 20,
+    "assignments": 512
+  },
+  {
+    "rows": 512,
+    "topk": 32,
+    "expert": 21,
+    "assignments": 512
+  },
+  {
+    "rows": 512,
+    "topk": 32,
+    "expert": 22,
+    "assignments": 512
+  },
+  {
+    "rows": 512,
+    "topk": 32,
+    "expert": 23,
+    "assignments": 512
+  },
+  {
+    "rows": 512,
+    "topk": 32,
+    "expert": 24,
+    "assignments": 512
+  },
+  {
+    "rows": 512,
+    "topk": 32,
+    "expert": 25,
+    "assignments": 512
+  },
+  {
+    "rows": 512,
+    "topk": 32,
+    "expert": 26,
+    "assignments": 512
+  },
+  {
+    "rows": 512,
+    "topk": 32,
+    "expert": 27,
+    "assignments": 512
+  },
+  {
+    "rows": 512,
+    "topk": 32,
+    "expert": 28,
+    "assignments": 512
+  },
+  {
+    "rows": 512,
+    "topk": 32,
+    "expert": 29,
+    "assignments": 512
+  },
+  {
+    "rows": 512,
+    "topk": 32,
+    "expert": 30,
+    "assignments": 512
+  },
+  {
+    "rows": 512,
+    "topk": 32,
+    "expert": 31,
+    "assignments": 512
+  }
+]

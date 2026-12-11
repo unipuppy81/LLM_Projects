@@ -1,0 +1,180 @@
+[
+  {
+    "size": 224,
+    "image_count": 1,
+    "grid": [
+      [
+        1,
+        16,
+        16
+      ]
+    ],
+    "visual_tokens": 64,
+    "input_tokens": 111,
+    "answer": "red",
+    "expected": [
+      "red"
+    ],
+    "correct": true,
+    "output_ids": [
+      1151,
+      151645
+    ]
+  },
+  {
+    "size": 448,
+    "image_count": 1,
+    "grid": [
+      [
+        1,
+        32,
+        32
+      ]
+    ],
+    "visual_tokens": 256,
+    "input_tokens": 303,
+    "answer": "red",
+    "expected": [
+      "red"
+    ],
+    "correct": true,
+    "output_ids": [
+      1151,
+      151645
+    ]
+  },
+  {
+    "size": 672,
+    "image_count": 1,
+    "grid": [
+      [
+        1,
+        48,
+        48
+      ]
+    ],
+    "visual_tokens": 576,
+    "input_tokens": 623,
+    "answer": "red",
+    "expected": [
+      "red"
+    ],
+    "correct": true,
+    "output_ids": [
+      1151,
+      151645
+    ]
+  },
+  {
+    "size": 896,
+    "image_count": 1,
+    "grid": [
+      [
+        1,
+        64,
+        64
+      ]
+    ],
+    "visual_tokens": 1024,
+    "input_tokens": 1071,
+    "answer": "red, red, red, red, red, red, red, red,",
+    "expected": [
+      "red"
+    ],
+    "correct": false,
+    "output_ids": [
+      1151,
+      11,
+      2518,
+      11,
+      2518,
+      11,
+      2518,
+      11,
+      2518,
+      11,
+      2518,
+      11,
+      2518,
+      11,
+      2518,
+      11
+    ]
+  },
+  {
+    "size": 448,
+    "image_count": 2,
+    "grid": [
+      [
+        1,
+        32,
+        32
+      ],
+      [
+        1,
+        32,
+        32
+      ]
+    ],
+    "visual_tokens": 512,
+    "input_tokens": 561,
+    "answer": "red, blue",
+    "expected": [
+      "red",
+      "blue"
+    ],
+    "correct": true,
+    "output_ids": [
+      1151,
+      11,
+      6303,
+      151645
+    ]
+  },
+  {
+    "size": 448,
+    "image_count": 4,
+    "grid": [
+      [
+        1,
+        32,
+        32
+      ],
+      [
+        1,
+        32,
+        32
+      ],
+      [
+        1,
+        32,
+        32
+      ],
+      [
+        1,
+        32,
+        32
+      ]
+    ],
+    "visual_tokens": 1024,
+    "input_tokens": 1077,
+    "answer": "red, blue, green, yellow",
+    "expected": [
+      "red",
+      "blue",
+      "green",
+      "yellow"
+    ],
+    "correct": true,
+    "output_ids": [
+      1151,
+      11,
+      6303,
+      11,
+      6176,
+      11,
+      13753,
+      151645
+    ]
+  }
+]

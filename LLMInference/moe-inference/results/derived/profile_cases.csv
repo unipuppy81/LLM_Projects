@@ -1,0 +1,13 @@
+rows,topk,method,nvtx,repeats,kernels,kernel_time_ns,kernels_per_call,kernel_time_us_per_call
+1,1,transformers,M1_K1_transformers,10,220,609767,22.0,60.976699999999994
+1,1,direct_sparse,M1_K1_direct_sparse,10,200,564965,20.0,56.4965
+1,8,transformers,M1_K8_transformers,10,380,1505486,38.0,150.5486
+1,8,direct_sparse,M1_K8_direct_sparse,10,510,1716526,51.0,171.6526
+1,32,transformers,M1_K32_transformers,10,860,4244603,86.0,424.46029999999996
+1,32,direct_sparse,M1_K32_direct_sparse,10,1470,5347857,147.0,534.7856999999999
+512,1,transformers,M512_K1_transformers,10,1030,6234708,103.0,623.4708
+512,1,direct_sparse,M512_K1_direct_sparse,10,1640,7834200,164.0,783.42
+512,8,transformers,M512_K8_transformers,10,920,10746585,92.0,1074.6585
+512,8,direct_sparse,M512_K8_direct_sparse,10,1530,11923127,153.0,1192.3127
+512,32,transformers,M512_K32_transformers,10,960,23902270,96.0,2390.227
+512,32,direct_sparse,M512_K32_direct_sparse,10,1570,23954555,157.0,2395.4555

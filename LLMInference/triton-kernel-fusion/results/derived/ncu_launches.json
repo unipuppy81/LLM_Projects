@@ -1,0 +1,542 @@
+[
+  {
+    "experiment": "residual",
+    "rows": 1,
+    "method": "unfused",
+    "repeat": 1,
+    "kernel": "residual_add_kernel",
+    "read_bytes": 9088,
+    "write_bytes": 0,
+    "duration_ns": 2784
+  },
+  {
+    "experiment": "residual",
+    "rows": 1,
+    "method": "unfused",
+    "repeat": 1,
+    "kernel": "rmsnorm_kernel",
+    "read_bytes": 29056,
+    "write_bytes": 0,
+    "duration_ns": 2976
+  },
+  {
+    "experiment": "residual",
+    "rows": 1,
+    "method": "unfused",
+    "repeat": 2,
+    "kernel": "residual_add_kernel",
+    "read_bytes": 9088,
+    "write_bytes": 0,
+    "duration_ns": 2592
+  },
+  {
+    "experiment": "residual",
+    "rows": 1,
+    "method": "unfused",
+    "repeat": 2,
+    "kernel": "rmsnorm_kernel",
+    "read_bytes": 11136,
+    "write_bytes": 0,
+    "duration_ns": 2976
+  },
+  {
+    "experiment": "residual",
+    "rows": 1,
+    "method": "unfused",
+    "repeat": 3,
+    "kernel": "residual_add_kernel",
+    "read_bytes": 9600,
+    "write_bytes": 0,
+    "duration_ns": 2656
+  },
+  {
+    "experiment": "residual",
+    "rows": 1,
+    "method": "unfused",
+    "repeat": 3,
+    "kernel": "rmsnorm_kernel",
+    "read_bytes": 31360,
+    "write_bytes": 0,
+    "duration_ns": 2944
+  },
+  {
+    "experiment": "residual",
+    "rows": 1,
+    "method": "fused",
+    "repeat": 1,
+    "kernel": "fused_kernel",
+    "read_bytes": 24576,
+    "write_bytes": 4096,
+    "duration_ns": 3360
+  },
+  {
+    "experiment": "residual",
+    "rows": 1,
+    "method": "fused",
+    "repeat": 2,
+    "kernel": "fused_kernel",
+    "read_bytes": 14720,
+    "write_bytes": 0,
+    "duration_ns": 3168
+  },
+  {
+    "experiment": "residual",
+    "rows": 1,
+    "method": "fused",
+    "repeat": 3,
+    "kernel": "fused_kernel",
+    "read_bytes": 23424,
+    "write_bytes": 384,
+    "duration_ns": 3232
+  },
+  {
+    "experiment": "residual",
+    "rows": 4096,
+    "method": "unfused",
+    "repeat": 1,
+    "kernel": "residual_add_kernel",
+    "read_bytes": 25251200,
+    "write_bytes": 11250304,
+    "duration_ns": 46560
+  },
+  {
+    "experiment": "residual",
+    "rows": 4096,
+    "method": "unfused",
+    "repeat": 1,
+    "kernel": "rmsnorm_kernel",
+    "read_bytes": 12601984,
+    "write_bytes": 9261184,
+    "duration_ns": 30048
+  },
+  {
+    "experiment": "residual",
+    "rows": 4096,
+    "method": "unfused",
+    "repeat": 2,
+    "kernel": "residual_add_kernel",
+    "read_bytes": 25168768,
+    "write_bytes": 9595648,
+    "duration_ns": 44000
+  },
+  {
+    "experiment": "residual",
+    "rows": 4096,
+    "method": "unfused",
+    "repeat": 2,
+    "kernel": "rmsnorm_kernel",
+    "read_bytes": 12616320,
+    "write_bytes": 9222016,
+    "duration_ns": 31040
+  },
+  {
+    "experiment": "residual",
+    "rows": 4096,
+    "method": "unfused",
+    "repeat": 3,
+    "kernel": "residual_add_kernel",
+    "read_bytes": 25229696,
+    "write_bytes": 9596032,
+    "duration_ns": 43776
+  },
+  {
+    "experiment": "residual",
+    "rows": 4096,
+    "method": "unfused",
+    "repeat": 3,
+    "kernel": "rmsnorm_kernel",
+    "read_bytes": 12592384,
+    "write_bytes": 9247616,
+    "duration_ns": 29984
+  },
+  {
+    "experiment": "residual",
+    "rows": 4096,
+    "method": "fused",
+    "repeat": 1,
+    "kernel": "fused_kernel",
+    "read_bytes": 25256576,
+    "write_bytes": 22191616,
+    "duration_ns": 60448
+  },
+  {
+    "experiment": "residual",
+    "rows": 4096,
+    "method": "fused",
+    "repeat": 2,
+    "kernel": "fused_kernel",
+    "read_bytes": 25177984,
+    "write_bytes": 21840512,
+    "duration_ns": 58816
+  },
+  {
+    "experiment": "residual",
+    "rows": 4096,
+    "method": "fused",
+    "repeat": 3,
+    "kernel": "fused_kernel",
+    "read_bytes": 25235328,
+    "write_bytes": 21845888,
+    "duration_ns": 59456
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 1,
+    "method": "unfused",
+    "repeat": 1,
+    "kernel": "qk_rmsnorm_kernel",
+    "read_bytes": 8064,
+    "write_bytes": 0,
+    "duration_ns": 2848
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 1,
+    "method": "unfused",
+    "repeat": 1,
+    "kernel": "qk_rope_kernel",
+    "read_bytes": 12672,
+    "write_bytes": 1024,
+    "duration_ns": 2624
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 1,
+    "method": "unfused",
+    "repeat": 1,
+    "kernel": "qk_rmsnorm_kernel",
+    "read_bytes": 8576,
+    "write_bytes": 0,
+    "duration_ns": 2688
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 1,
+    "method": "unfused",
+    "repeat": 1,
+    "kernel": "qk_rope_kernel",
+    "read_bytes": 5504,
+    "write_bytes": 0,
+    "duration_ns": 2528
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 1,
+    "method": "unfused",
+    "repeat": 2,
+    "kernel": "qk_rmsnorm_kernel",
+    "read_bytes": 7552,
+    "write_bytes": 0,
+    "duration_ns": 2688
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 1,
+    "method": "unfused",
+    "repeat": 2,
+    "kernel": "qk_rope_kernel",
+    "read_bytes": 22912,
+    "write_bytes": 0,
+    "duration_ns": 2624
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 1,
+    "method": "unfused",
+    "repeat": 2,
+    "kernel": "qk_rmsnorm_kernel",
+    "read_bytes": 16256,
+    "write_bytes": 0,
+    "duration_ns": 2688
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 1,
+    "method": "unfused",
+    "repeat": 2,
+    "kernel": "qk_rope_kernel",
+    "read_bytes": 5504,
+    "write_bytes": 0,
+    "duration_ns": 2560
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 1,
+    "method": "unfused",
+    "repeat": 3,
+    "kernel": "qk_rmsnorm_kernel",
+    "read_bytes": 7552,
+    "write_bytes": 0,
+    "duration_ns": 2720
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 1,
+    "method": "unfused",
+    "repeat": 3,
+    "kernel": "qk_rope_kernel",
+    "read_bytes": 7552,
+    "write_bytes": 0,
+    "duration_ns": 2592
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 1,
+    "method": "unfused",
+    "repeat": 3,
+    "kernel": "qk_rmsnorm_kernel",
+    "read_bytes": 5504,
+    "write_bytes": 0,
+    "duration_ns": 2720
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 1,
+    "method": "unfused",
+    "repeat": 3,
+    "kernel": "qk_rope_kernel",
+    "read_bytes": 5504,
+    "write_bytes": 0,
+    "duration_ns": 2528
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 1,
+    "method": "fused",
+    "repeat": 1,
+    "kernel": "qk_norm_rope_fused_kernel",
+    "read_bytes": 10496,
+    "write_bytes": 0,
+    "duration_ns": 3168
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 1,
+    "method": "fused",
+    "repeat": 1,
+    "kernel": "qk_norm_rope_fused_kernel",
+    "read_bytes": 10368,
+    "write_bytes": 0,
+    "duration_ns": 3040
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 1,
+    "method": "fused",
+    "repeat": 2,
+    "kernel": "qk_norm_rope_fused_kernel",
+    "read_bytes": 8320,
+    "write_bytes": 0,
+    "duration_ns": 3008
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 1,
+    "method": "fused",
+    "repeat": 2,
+    "kernel": "qk_norm_rope_fused_kernel",
+    "read_bytes": 6272,
+    "write_bytes": 0,
+    "duration_ns": 2976
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 1,
+    "method": "fused",
+    "repeat": 3,
+    "kernel": "qk_norm_rope_fused_kernel",
+    "read_bytes": 20096,
+    "write_bytes": 0,
+    "duration_ns": 3040
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 1,
+    "method": "fused",
+    "repeat": 3,
+    "kernel": "qk_norm_rope_fused_kernel",
+    "read_bytes": 6784,
+    "write_bytes": 0,
+    "duration_ns": 3008
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 4096,
+    "method": "unfused",
+    "repeat": 1,
+    "kernel": "qk_rmsnorm_kernel",
+    "read_bytes": 17508480,
+    "write_bytes": 14208128,
+    "duration_ns": 83584
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 4096,
+    "method": "unfused",
+    "repeat": 1,
+    "kernel": "qk_rope_kernel",
+    "read_bytes": 19011456,
+    "write_bytes": 13948544,
+    "duration_ns": 62496
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 4096,
+    "method": "unfused",
+    "repeat": 1,
+    "kernel": "qk_rmsnorm_kernel",
+    "read_bytes": 8407936,
+    "write_bytes": 5457024,
+    "duration_ns": 42944
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 4096,
+    "method": "unfused",
+    "repeat": 1,
+    "kernel": "qk_rope_kernel",
+    "read_bytes": 10492800,
+    "write_bytes": 8027136,
+    "duration_ns": 33056
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 4096,
+    "method": "unfused",
+    "repeat": 2,
+    "kernel": "qk_rmsnorm_kernel",
+    "read_bytes": 17046656,
+    "write_bytes": 13833344,
+    "duration_ns": 83200
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 4096,
+    "method": "unfused",
+    "repeat": 2,
+    "kernel": "qk_rope_kernel",
+    "read_bytes": 19050496,
+    "write_bytes": 13967360,
+    "duration_ns": 62656
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 4096,
+    "method": "unfused",
+    "repeat": 2,
+    "kernel": "qk_rmsnorm_kernel",
+    "read_bytes": 8511104,
+    "write_bytes": 8038656,
+    "duration_ns": 43200
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 4096,
+    "method": "unfused",
+    "repeat": 2,
+    "kernel": "qk_rope_kernel",
+    "read_bytes": 10488704,
+    "write_bytes": 5619840,
+    "duration_ns": 32288
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 4096,
+    "method": "unfused",
+    "repeat": 3,
+    "kernel": "qk_rmsnorm_kernel",
+    "read_bytes": 16964992,
+    "write_bytes": 13826304,
+    "duration_ns": 83200
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 4096,
+    "method": "unfused",
+    "repeat": 3,
+    "kernel": "qk_rope_kernel",
+    "read_bytes": 18908032,
+    "write_bytes": 13948800,
+    "duration_ns": 62528
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 4096,
+    "method": "unfused",
+    "repeat": 3,
+    "kernel": "qk_rmsnorm_kernel",
+    "read_bytes": 8392064,
+    "write_bytes": 5448832,
+    "duration_ns": 42880
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 4096,
+    "method": "unfused",
+    "repeat": 3,
+    "kernel": "qk_rope_kernel",
+    "read_bytes": 10545024,
+    "write_bytes": 5607936,
+    "duration_ns": 32224
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 4096,
+    "method": "fused",
+    "repeat": 1,
+    "kernel": "qk_norm_rope_fused_kernel",
+    "read_bytes": 19024768,
+    "write_bytes": 16674176,
+    "duration_ns": 104928
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 4096,
+    "method": "fused",
+    "repeat": 1,
+    "kernel": "qk_norm_rope_fused_kernel",
+    "read_bytes": 10543488,
+    "write_bytes": 5706752,
+    "duration_ns": 53344
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 4096,
+    "method": "fused",
+    "repeat": 2,
+    "kernel": "qk_norm_rope_fused_kernel",
+    "read_bytes": 18882432,
+    "write_bytes": 13969408,
+    "duration_ns": 104064
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 4096,
+    "method": "fused",
+    "repeat": 2,
+    "kernel": "qk_norm_rope_fused_kernel",
+    "read_bytes": 10619776,
+    "write_bytes": 5707008,
+    "duration_ns": 53408
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 4096,
+    "method": "fused",
+    "repeat": 3,
+    "kernel": "qk_norm_rope_fused_kernel",
+    "read_bytes": 19154560,
+    "write_bytes": 13961856,
+    "duration_ns": 104096
+  },
+  {
+    "experiment": "norm_rope",
+    "rows": 4096,
+    "method": "fused",
+    "repeat": 3,
+    "kernel": "qk_norm_rope_fused_kernel",
+    "read_bytes": 10489728,
+    "write_bytes": 5717760,
+    "duration_ns": 53344
+  }
+]

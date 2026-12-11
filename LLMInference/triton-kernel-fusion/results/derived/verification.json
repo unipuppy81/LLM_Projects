@@ -1,0 +1,30 @@
+{
+  "residual": {
+    "samples": 75600,
+    "summary_rows": 378,
+    "validation_passed": 378,
+    "exact_conditions": 54,
+    "ncu_kernels": 18,
+    "nsys_gpu_ops": 1080
+  },
+  "norm_rope": {
+    "samples": 25200,
+    "summary_rows": 126,
+    "validation_passed": 126,
+    "exact_conditions": 18,
+    "ncu_kernels": 36,
+    "nsys_gpu_ops": 2640
+  },
+  "correctness": {
+    "total": 108,
+    "passed": 108
+  },
+  "norm_rope_check": {
+    "total": 42,
+    "passed": 42
+  },
+  "norm_rope_default_check/norm_rope_check": {
+    "total": 42,
+    "passed": 40
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "prefill": {
+    "assignments": 26688,
+    "mean_cv": 0.6763011895813195,
+    "median_cv": 0.6158826670028701,
+    "min_cv": 0.4602630086826852,
+    "max_cv": 1.2194191549299918,
+    "peak_layers": [
+      1,
+      2
+    ],
+    "unused_expert_slots": 3
+  },
+  "decode": {
+    "assignments": 17280,
+    "mean_cv": 0.5600509648225128,
+    "median_cv": 0.5164348564213609,
+    "min_cv": 0.2914417121912,
+    "max_cv": 1.1148271194103772,
+    "peak_layers": [
+      1,
+      2
+    ],
+    "unused_expert_slots": 8
+  },
+  "validated_summary_rows": 336,
+  "validated_count_rows": 10752,
+  "mean_tv": 0.1822009059419131,
+  "max_tv": 0.22933653077537966,
+  "max_tv_layer": 19
+}

@@ -1,0 +1,33 @@
+{
+  "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+  "dtype": "torch.bfloat16",
+  "attention": "sdpa",
+  "image_size": [
+    448,
+    448
+  ],
+  "question": "What color is the square? Answer with one English color word only.",
+  "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|vision_start|><|image_pad|><|vision_end|>What color is the square? Answer with one English color word only.<|im_end|>\n<|im_start|>assistant\n",
+  "input_tokens": 291,
+  "image_grid_thw": [
+    [
+      1,
+      32,
+      32
+    ]
+  ],
+  "spatial_merge_size": 2,
+  "visual_tokens": 256,
+  "expected_visual_tokens": 256,
+  "output_token_ids": [
+    6033,
+    151645
+  ],
+  "answer": "Red",
+  "expected_answer": "red",
+  "correct": true,
+  "peak_allocated_bytes": 7692397568,
+  "peak_reserved_bytes": 7946108928,
+  "parameter_count": 3754622976
+}

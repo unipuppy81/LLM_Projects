@@ -1,0 +1,86 @@
+{
+  "code": {
+    "default": {
+      "requests": 10,
+      "unique_sequences": 3,
+      "modal_sequence_count": 7,
+      "routing_output_matches": 7
+    },
+    "deterministic": {
+      "requests": 10,
+      "unique_sequences": 1,
+      "modal_sequence_count": 10,
+      "routing_output_matches": 10
+    }
+  },
+  "math": {
+    "default": {
+      "requests": 10,
+      "unique_sequences": 2,
+      "modal_sequence_count": 9,
+      "routing_output_matches": 9
+    },
+    "deterministic": {
+      "requests": 10,
+      "unique_sequences": 1,
+      "modal_sequence_count": 10,
+      "routing_output_matches": 10
+    }
+  },
+  "science": {
+    "default": {
+      "requests": 10,
+      "unique_sequences": 1,
+      "modal_sequence_count": 10,
+      "routing_output_matches": 10
+    },
+    "deterministic": {
+      "requests": 10,
+      "unique_sequences": 1,
+      "modal_sequence_count": 10,
+      "routing_output_matches": 10
+    }
+  },
+  "language": {
+    "default": {
+      "requests": 10,
+      "unique_sequences": 4,
+      "modal_sequence_count": 4,
+      "routing_output_matches": 4
+    },
+    "deterministic": {
+      "requests": 10,
+      "unique_sequences": 1,
+      "modal_sequence_count": 10,
+      "routing_output_matches": 0
+    }
+  },
+  "history": {
+    "default": {
+      "requests": 10,
+      "unique_sequences": 6,
+      "modal_sequence_count": 3,
+      "routing_output_matches": 3
+    },
+    "deterministic": {
+      "requests": 10,
+      "unique_sequences": 1,
+      "modal_sequence_count": 10,
+      "routing_output_matches": 10
+    }
+  },
+  "general": {
+    "default": {
+      "requests": 10,
+      "unique_sequences": 2,
+      "modal_sequence_count": 9,
+      "routing_output_matches": 9
+    },
+    "deterministic": {
+      "requests": 10,
+      "unique_sequences": 1,
+      "modal_sequence_count": 10,
+      "routing_output_matches": 10
+    }
+  }
+}

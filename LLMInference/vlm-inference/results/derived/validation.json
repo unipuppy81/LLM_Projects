@@ -1,0 +1,21 @@
+{
+  "csv_json_pairs": 6,
+  "summary_stat_values_checked": 456,
+  "hf_requests": 60,
+  "vllm_requests": 60,
+  "hf_tokens": 960,
+  "vllm_tokens": 960,
+  "quality_requests": 36,
+  "hf_original_quality": 5,
+  "quality_original_correct": 15,
+  "quality_specific_correct": 18,
+  "vllm_quality": 6,
+  "profile_requests": 18,
+  "profile_tokens": 288,
+  "kernel_calls": 546558,
+  "kernel_types": 136,
+  "kernel_total_ms": 7010.424301,
+  "sqlite_integrity": "ok",
+  "source_sha256_match": true,
+  "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3"
+}

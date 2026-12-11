@@ -1,0 +1,8552 @@
+[
+  {
+    "prompt": "code",
+    "repeat": 0,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 25,
+    "token_id": 10921,
+    "latency_ms": 98.090935
+  },
+  {
+    "prompt": "code",
+    "repeat": 0,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1182,
+    "latency_ms": 51.249689
+  },
+  {
+    "prompt": "code",
+    "repeat": 0,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 312,
+    "latency_ms": 52.975417
+  },
+  {
+    "prompt": "code",
+    "repeat": 0,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 4865,
+    "latency_ms": 51.915219
+  },
+  {
+    "prompt": "code",
+    "repeat": 0,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 667,
+    "latency_ms": 52.799915
+  },
+  {
+    "prompt": "code",
+    "repeat": 0,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 688,
+    "latency_ms": 52.938712
+  },
+  {
+    "prompt": "code",
+    "repeat": 0,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3991,
+    "latency_ms": 53.983902
+  },
+  {
+    "prompt": "code",
+    "repeat": 0,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 101,
+    "latency_ms": 53.044758
+  },
+  {
+    "prompt": "code",
+    "repeat": 0,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3134,
+    "latency_ms": 52.196076
+  },
+  {
+    "prompt": "code",
+    "repeat": 0,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 8594,
+    "latency_ms": 52.337127
+  },
+  {
+    "prompt": "code",
+    "repeat": 0,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 10375,
+    "latency_ms": 55.515566
+  },
+  {
+    "prompt": "code",
+    "repeat": 0,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1471,
+    "latency_ms": 53.161126
+  },
+  {
+    "prompt": "code",
+    "repeat": 0,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 322,
+    "latency_ms": 52.375421
+  },
+  {
+    "prompt": "code",
+    "repeat": 0,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3991,
+    "latency_ms": 54.113379
+  },
+  {
+    "prompt": "code",
+    "repeat": 0,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3844,
+    "latency_ms": 52.571572
+  },
+  {
+    "prompt": "code",
+    "repeat": 0,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 8218,
+    "latency_ms": 52.56963
+  },
+  {
+    "prompt": "code",
+    "repeat": 1,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 25,
+    "token_id": 10921,
+    "latency_ms": 97.630205
+  },
+  {
+    "prompt": "code",
+    "repeat": 1,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1182,
+    "latency_ms": 52.483246
+  },
+  {
+    "prompt": "code",
+    "repeat": 1,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 312,
+    "latency_ms": 52.203447
+  },
+  {
+    "prompt": "code",
+    "repeat": 1,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 4865,
+    "latency_ms": 51.79152
+  },
+  {
+    "prompt": "code",
+    "repeat": 1,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 667,
+    "latency_ms": 54.300543
+  },
+  {
+    "prompt": "code",
+    "repeat": 1,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 688,
+    "latency_ms": 53.386214
+  },
+  {
+    "prompt": "code",
+    "repeat": 1,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3991,
+    "latency_ms": 52.827535
+  },
+  {
+    "prompt": "code",
+    "repeat": 1,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 101,
+    "latency_ms": 53.412696
+  },
+  {
+    "prompt": "code",
+    "repeat": 1,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3134,
+    "latency_ms": 56.988496
+  },
+  {
+    "prompt": "code",
+    "repeat": 1,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 8594,
+    "latency_ms": 51.671258
+  },
+  {
+    "prompt": "code",
+    "repeat": 1,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 10375,
+    "latency_ms": 52.600753
+  },
+  {
+    "prompt": "code",
+    "repeat": 1,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1471,
+    "latency_ms": 51.735206
+  },
+  {
+    "prompt": "code",
+    "repeat": 1,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 322,
+    "latency_ms": 51.892206
+  },
+  {
+    "prompt": "code",
+    "repeat": 1,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3991,
+    "latency_ms": 53.870626
+  },
+  {
+    "prompt": "code",
+    "repeat": 1,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3844,
+    "latency_ms": 54.275262
+  },
+  {
+    "prompt": "code",
+    "repeat": 1,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 8218,
+    "latency_ms": 52.174785
+  },
+  {
+    "prompt": "code",
+    "repeat": 2,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 25,
+    "token_id": 10921,
+    "latency_ms": 93.451078
+  },
+  {
+    "prompt": "code",
+    "repeat": 2,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1182,
+    "latency_ms": 53.765068
+  },
+  {
+    "prompt": "code",
+    "repeat": 2,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 312,
+    "latency_ms": 55.552359
+  },
+  {
+    "prompt": "code",
+    "repeat": 2,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 4865,
+    "latency_ms": 52.007328
+  },
+  {
+    "prompt": "code",
+    "repeat": 2,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 667,
+    "latency_ms": 51.11314
+  },
+  {
+    "prompt": "code",
+    "repeat": 2,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 688,
+    "latency_ms": 51.783986
+  },
+  {
+    "prompt": "code",
+    "repeat": 2,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3991,
+    "latency_ms": 53.579244
+  },
+  {
+    "prompt": "code",
+    "repeat": 2,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 101,
+    "latency_ms": 51.533982
+  },
+  {
+    "prompt": "code",
+    "repeat": 2,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3134,
+    "latency_ms": 57.573414
+  },
+  {
+    "prompt": "code",
+    "repeat": 2,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 8594,
+    "latency_ms": 54.640995
+  },
+  {
+    "prompt": "code",
+    "repeat": 2,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 10375,
+    "latency_ms": 55.71784
+  },
+  {
+    "prompt": "code",
+    "repeat": 2,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1471,
+    "latency_ms": 53.204793
+  },
+  {
+    "prompt": "code",
+    "repeat": 2,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 322,
+    "latency_ms": 52.697109
+  },
+  {
+    "prompt": "code",
+    "repeat": 2,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3991,
+    "latency_ms": 52.472113
+  },
+  {
+    "prompt": "code",
+    "repeat": 2,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3844,
+    "latency_ms": 51.726929
+  },
+  {
+    "prompt": "code",
+    "repeat": 2,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 8218,
+    "latency_ms": 55.294844
+  },
+  {
+    "prompt": "code",
+    "repeat": 3,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 25,
+    "token_id": 10921,
+    "latency_ms": 93.725244
+  },
+  {
+    "prompt": "code",
+    "repeat": 3,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1182,
+    "latency_ms": 53.885403
+  },
+  {
+    "prompt": "code",
+    "repeat": 3,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 312,
+    "latency_ms": 53.312094
+  },
+  {
+    "prompt": "code",
+    "repeat": 3,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 4865,
+    "latency_ms": 52.20701
+  },
+  {
+    "prompt": "code",
+    "repeat": 3,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 667,
+    "latency_ms": 53.966607
+  },
+  {
+    "prompt": "code",
+    "repeat": 3,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 688,
+    "latency_ms": 54.701942
+  },
+  {
+    "prompt": "code",
+    "repeat": 3,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3991,
+    "latency_ms": 51.963368
+  },
+  {
+    "prompt": "code",
+    "repeat": 3,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 101,
+    "latency_ms": 51.72229
+  },
+  {
+    "prompt": "code",
+    "repeat": 3,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3134,
+    "latency_ms": 51.730741
+  },
+  {
+    "prompt": "code",
+    "repeat": 3,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 8594,
+    "latency_ms": 53.637966
+  },
+  {
+    "prompt": "code",
+    "repeat": 3,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 10375,
+    "latency_ms": 53.940081
+  },
+  {
+    "prompt": "code",
+    "repeat": 3,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1471,
+    "latency_ms": 53.090941
+  },
+  {
+    "prompt": "code",
+    "repeat": 3,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 322,
+    "latency_ms": 53.771288
+  },
+  {
+    "prompt": "code",
+    "repeat": 3,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3991,
+    "latency_ms": 53.458187
+  },
+  {
+    "prompt": "code",
+    "repeat": 3,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3844,
+    "latency_ms": 53.961145
+  },
+  {
+    "prompt": "code",
+    "repeat": 3,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 8218,
+    "latency_ms": 53.114948
+  },
+  {
+    "prompt": "code",
+    "repeat": 4,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 25,
+    "token_id": 10921,
+    "latency_ms": 95.958762
+  },
+  {
+    "prompt": "code",
+    "repeat": 4,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1182,
+    "latency_ms": 54.468069
+  },
+  {
+    "prompt": "code",
+    "repeat": 4,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 312,
+    "latency_ms": 53.280402
+  },
+  {
+    "prompt": "code",
+    "repeat": 4,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 4865,
+    "latency_ms": 53.593009
+  },
+  {
+    "prompt": "code",
+    "repeat": 4,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 667,
+    "latency_ms": 52.794532
+  },
+  {
+    "prompt": "code",
+    "repeat": 4,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 688,
+    "latency_ms": 54.367365
+  },
+  {
+    "prompt": "code",
+    "repeat": 4,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3991,
+    "latency_ms": 57.558722
+  },
+  {
+    "prompt": "code",
+    "repeat": 4,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 101,
+    "latency_ms": 55.09324
+  },
+  {
+    "prompt": "code",
+    "repeat": 4,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3134,
+    "latency_ms": 53.329561
+  },
+  {
+    "prompt": "code",
+    "repeat": 4,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 8594,
+    "latency_ms": 52.722934
+  },
+  {
+    "prompt": "code",
+    "repeat": 4,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 10375,
+    "latency_ms": 52.39936
+  },
+  {
+    "prompt": "code",
+    "repeat": 4,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1471,
+    "latency_ms": 52.625601
+  },
+  {
+    "prompt": "code",
+    "repeat": 4,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 322,
+    "latency_ms": 51.434813
+  },
+  {
+    "prompt": "code",
+    "repeat": 4,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3991,
+    "latency_ms": 51.891044
+  },
+  {
+    "prompt": "code",
+    "repeat": 4,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3844,
+    "latency_ms": 55.652101
+  },
+  {
+    "prompt": "code",
+    "repeat": 4,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 8218,
+    "latency_ms": 53.762097
+  },
+  {
+    "prompt": "code",
+    "repeat": 5,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 25,
+    "token_id": 10921,
+    "latency_ms": 96.418262
+  },
+  {
+    "prompt": "code",
+    "repeat": 5,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1182,
+    "latency_ms": 52.04843
+  },
+  {
+    "prompt": "code",
+    "repeat": 5,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 312,
+    "latency_ms": 51.735833
+  },
+  {
+    "prompt": "code",
+    "repeat": 5,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 4865,
+    "latency_ms": 52.078883
+  },
+  {
+    "prompt": "code",
+    "repeat": 5,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 667,
+    "latency_ms": 54.933342
+  },
+  {
+    "prompt": "code",
+    "repeat": 5,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 688,
+    "latency_ms": 53.405526
+  },
+  {
+    "prompt": "code",
+    "repeat": 5,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3991,
+    "latency_ms": 52.672177
+  },
+  {
+    "prompt": "code",
+    "repeat": 5,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 101,
+    "latency_ms": 52.426113
+  },
+  {
+    "prompt": "code",
+    "repeat": 5,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3134,
+    "latency_ms": 55.17746
+  },
+  {
+    "prompt": "code",
+    "repeat": 5,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 8594,
+    "latency_ms": 54.838646
+  },
+  {
+    "prompt": "code",
+    "repeat": 5,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 10375,
+    "latency_ms": 52.025393
+  },
+  {
+    "prompt": "code",
+    "repeat": 5,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1471,
+    "latency_ms": 53.812771
+  },
+  {
+    "prompt": "code",
+    "repeat": 5,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 322,
+    "latency_ms": 52.075423
+  },
+  {
+    "prompt": "code",
+    "repeat": 5,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3991,
+    "latency_ms": 52.347268
+  },
+  {
+    "prompt": "code",
+    "repeat": 5,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3844,
+    "latency_ms": 55.065986
+  },
+  {
+    "prompt": "code",
+    "repeat": 5,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 8218,
+    "latency_ms": 52.610334
+  },
+  {
+    "prompt": "code",
+    "repeat": 6,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 25,
+    "token_id": 10921,
+    "latency_ms": 95.141029
+  },
+  {
+    "prompt": "code",
+    "repeat": 6,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1182,
+    "latency_ms": 56.779897
+  },
+  {
+    "prompt": "code",
+    "repeat": 6,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 312,
+    "latency_ms": 51.831739
+  },
+  {
+    "prompt": "code",
+    "repeat": 6,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 4865,
+    "latency_ms": 52.534532
+  },
+  {
+    "prompt": "code",
+    "repeat": 6,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 667,
+    "latency_ms": 52.902282
+  },
+  {
+    "prompt": "code",
+    "repeat": 6,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 688,
+    "latency_ms": 52.036415
+  },
+  {
+    "prompt": "code",
+    "repeat": 6,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3991,
+    "latency_ms": 53.145505
+  },
+  {
+    "prompt": "code",
+    "repeat": 6,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 101,
+    "latency_ms": 51.870063
+  },
+  {
+    "prompt": "code",
+    "repeat": 6,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3134,
+    "latency_ms": 52.105113
+  },
+  {
+    "prompt": "code",
+    "repeat": 6,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 8594,
+    "latency_ms": 51.647475
+  },
+  {
+    "prompt": "code",
+    "repeat": 6,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 10375,
+    "latency_ms": 53.393763
+  },
+  {
+    "prompt": "code",
+    "repeat": 6,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1471,
+    "latency_ms": 51.460606
+  },
+  {
+    "prompt": "code",
+    "repeat": 6,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 322,
+    "latency_ms": 51.805648
+  },
+  {
+    "prompt": "code",
+    "repeat": 6,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3991,
+    "latency_ms": 55.306922
+  },
+  {
+    "prompt": "code",
+    "repeat": 6,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3844,
+    "latency_ms": 52.387792
+  },
+  {
+    "prompt": "code",
+    "repeat": 6,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 8218,
+    "latency_ms": 54.171923
+  },
+  {
+    "prompt": "code",
+    "repeat": 7,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 25,
+    "token_id": 10921,
+    "latency_ms": 98.404452
+  },
+  {
+    "prompt": "code",
+    "repeat": 7,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1182,
+    "latency_ms": 51.793735
+  },
+  {
+    "prompt": "code",
+    "repeat": 7,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 312,
+    "latency_ms": 51.901651
+  },
+  {
+    "prompt": "code",
+    "repeat": 7,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 4865,
+    "latency_ms": 54.378128
+  },
+  {
+    "prompt": "code",
+    "repeat": 7,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 667,
+    "latency_ms": 52.581462
+  },
+  {
+    "prompt": "code",
+    "repeat": 7,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 688,
+    "latency_ms": 54.493414
+  },
+  {
+    "prompt": "code",
+    "repeat": 7,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3991,
+    "latency_ms": 56.712363
+  },
+  {
+    "prompt": "code",
+    "repeat": 7,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 101,
+    "latency_ms": 51.850698
+  },
+  {
+    "prompt": "code",
+    "repeat": 7,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3134,
+    "latency_ms": 52.826759
+  },
+  {
+    "prompt": "code",
+    "repeat": 7,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 8594,
+    "latency_ms": 53.080621
+  },
+  {
+    "prompt": "code",
+    "repeat": 7,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 10375,
+    "latency_ms": 52.23404
+  },
+  {
+    "prompt": "code",
+    "repeat": 7,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1471,
+    "latency_ms": 52.561251
+  },
+  {
+    "prompt": "code",
+    "repeat": 7,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 322,
+    "latency_ms": 53.74239
+  },
+  {
+    "prompt": "code",
+    "repeat": 7,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3991,
+    "latency_ms": 54.625263
+  },
+  {
+    "prompt": "code",
+    "repeat": 7,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3844,
+    "latency_ms": 55.741382
+  },
+  {
+    "prompt": "code",
+    "repeat": 7,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 8218,
+    "latency_ms": 55.826012
+  },
+  {
+    "prompt": "code",
+    "repeat": 8,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 25,
+    "token_id": 10921,
+    "latency_ms": 94.442612
+  },
+  {
+    "prompt": "code",
+    "repeat": 8,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1182,
+    "latency_ms": 59.25975
+  },
+  {
+    "prompt": "code",
+    "repeat": 8,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 312,
+    "latency_ms": 51.318618
+  },
+  {
+    "prompt": "code",
+    "repeat": 8,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 4865,
+    "latency_ms": 52.667485
+  },
+  {
+    "prompt": "code",
+    "repeat": 8,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 667,
+    "latency_ms": 54.674755
+  },
+  {
+    "prompt": "code",
+    "repeat": 8,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 688,
+    "latency_ms": 54.291366
+  },
+  {
+    "prompt": "code",
+    "repeat": 8,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3991,
+    "latency_ms": 54.57917
+  },
+  {
+    "prompt": "code",
+    "repeat": 8,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 101,
+    "latency_ms": 52.233162
+  },
+  {
+    "prompt": "code",
+    "repeat": 8,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3134,
+    "latency_ms": 53.27984
+  },
+  {
+    "prompt": "code",
+    "repeat": 8,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 8594,
+    "latency_ms": 51.883251
+  },
+  {
+    "prompt": "code",
+    "repeat": 8,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 10375,
+    "latency_ms": 53.851682
+  },
+  {
+    "prompt": "code",
+    "repeat": 8,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1471,
+    "latency_ms": 51.488464
+  },
+  {
+    "prompt": "code",
+    "repeat": 8,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 322,
+    "latency_ms": 53.200228
+  },
+  {
+    "prompt": "code",
+    "repeat": 8,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3991,
+    "latency_ms": 53.851837
+  },
+  {
+    "prompt": "code",
+    "repeat": 8,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3844,
+    "latency_ms": 55.228303
+  },
+  {
+    "prompt": "code",
+    "repeat": 8,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 8218,
+    "latency_ms": 52.863273
+  },
+  {
+    "prompt": "code",
+    "repeat": 9,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 25,
+    "token_id": 10921,
+    "latency_ms": 96.812025
+  },
+  {
+    "prompt": "code",
+    "repeat": 9,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1182,
+    "latency_ms": 51.858755
+  },
+  {
+    "prompt": "code",
+    "repeat": 9,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 312,
+    "latency_ms": 52.149471
+  },
+  {
+    "prompt": "code",
+    "repeat": 9,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 4865,
+    "latency_ms": 53.78187
+  },
+  {
+    "prompt": "code",
+    "repeat": 9,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 667,
+    "latency_ms": 52.441275
+  },
+  {
+    "prompt": "code",
+    "repeat": 9,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 688,
+    "latency_ms": 52.578987
+  },
+  {
+    "prompt": "code",
+    "repeat": 9,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3991,
+    "latency_ms": 54.519134
+  },
+  {
+    "prompt": "code",
+    "repeat": 9,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 101,
+    "latency_ms": 54.659776
+  },
+  {
+    "prompt": "code",
+    "repeat": 9,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3134,
+    "latency_ms": 53.523442
+  },
+  {
+    "prompt": "code",
+    "repeat": 9,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 8594,
+    "latency_ms": 54.324242
+  },
+  {
+    "prompt": "code",
+    "repeat": 9,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 10375,
+    "latency_ms": 54.39344
+  },
+  {
+    "prompt": "code",
+    "repeat": 9,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1471,
+    "latency_ms": 53.343353
+  },
+  {
+    "prompt": "code",
+    "repeat": 9,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 322,
+    "latency_ms": 52.911764
+  },
+  {
+    "prompt": "code",
+    "repeat": 9,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3991,
+    "latency_ms": 52.534151
+  },
+  {
+    "prompt": "code",
+    "repeat": 9,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3844,
+    "latency_ms": 58.347274
+  },
+  {
+    "prompt": "code",
+    "repeat": 9,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 8218,
+    "latency_ms": 53.750768
+  },
+  {
+    "prompt": "math",
+    "repeat": 0,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 28,
+    "token_id": 705,
+    "latency_ms": 94.950318
+  },
+  {
+    "prompt": "math",
+    "repeat": 0,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 10932,
+    "latency_ms": 54.088214
+  },
+  {
+    "prompt": "math",
+    "repeat": 0,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 322,
+    "latency_ms": 52.069908
+  },
+  {
+    "prompt": "math",
+    "repeat": 0,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 23032,
+    "latency_ms": 56.127386
+  },
+  {
+    "prompt": "math",
+    "repeat": 0,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 225,
+    "latency_ms": 53.051212
+  },
+  {
+    "prompt": "math",
+    "repeat": 0,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 37,
+    "latency_ms": 55.191142
+  },
+  {
+    "prompt": "math",
+    "repeat": 0,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 106,
+    "latency_ms": 54.645894
+  },
+  {
+    "prompt": "math",
+    "repeat": 0,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 474,
+    "latency_ms": 52.562924
+  },
+  {
+    "prompt": "math",
+    "repeat": 0,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 225,
+    "latency_ms": 52.687436
+  },
+  {
+    "prompt": "math",
+    "repeat": 0,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 41,
+    "latency_ms": 52.008903
+  },
+  {
+    "prompt": "math",
+    "repeat": 0,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 280,
+    "latency_ms": 51.376359
+  },
+  {
+    "prompt": "math",
+    "repeat": 0,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 225,
+    "latency_ms": 52.043116
+  },
+  {
+    "prompt": "math",
+    "repeat": 0,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 36,
+    "latency_ms": 52.541161
+  },
+  {
+    "prompt": "math",
+    "repeat": 0,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 39,
+    "latency_ms": 53.924653
+  },
+  {
+    "prompt": "math",
+    "repeat": 0,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30,
+    "latency_ms": 53.043747
+  },
+  {
+    "prompt": "math",
+    "repeat": 0,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 996,
+    "latency_ms": 57.853258
+  },
+  {
+    "prompt": "math",
+    "repeat": 1,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 28,
+    "token_id": 705,
+    "latency_ms": 94.884076
+  },
+  {
+    "prompt": "math",
+    "repeat": 1,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 10932,
+    "latency_ms": 54.675169
+  },
+  {
+    "prompt": "math",
+    "repeat": 1,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 322,
+    "latency_ms": 55.45388
+  },
+  {
+    "prompt": "math",
+    "repeat": 1,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 23032,
+    "latency_ms": 53.514548
+  },
+  {
+    "prompt": "math",
+    "repeat": 1,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 225,
+    "latency_ms": 54.261697
+  },
+  {
+    "prompt": "math",
+    "repeat": 1,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 37,
+    "latency_ms": 53.279246
+  },
+  {
+    "prompt": "math",
+    "repeat": 1,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 106,
+    "latency_ms": 54.194678
+  },
+  {
+    "prompt": "math",
+    "repeat": 1,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 474,
+    "latency_ms": 53.970584
+  },
+  {
+    "prompt": "math",
+    "repeat": 1,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 225,
+    "latency_ms": 56.378482
+  },
+  {
+    "prompt": "math",
+    "repeat": 1,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 41,
+    "latency_ms": 54.917591
+  },
+  {
+    "prompt": "math",
+    "repeat": 1,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 280,
+    "latency_ms": 56.319676
+  },
+  {
+    "prompt": "math",
+    "repeat": 1,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 225,
+    "latency_ms": 52.524762
+  },
+  {
+    "prompt": "math",
+    "repeat": 1,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 36,
+    "latency_ms": 52.988666
+  },
+  {
+    "prompt": "math",
+    "repeat": 1,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 39,
+    "latency_ms": 53.245933
+  },
+  {
+    "prompt": "math",
+    "repeat": 1,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30,
+    "latency_ms": 51.709145
+  },
+  {
+    "prompt": "math",
+    "repeat": 1,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 996,
+    "latency_ms": 52.78135
+  },
+  {
+    "prompt": "math",
+    "repeat": 2,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 28,
+    "token_id": 705,
+    "latency_ms": 95.114691
+  },
+  {
+    "prompt": "math",
+    "repeat": 2,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 10932,
+    "latency_ms": 51.697659
+  },
+  {
+    "prompt": "math",
+    "repeat": 2,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 322,
+    "latency_ms": 52.732384
+  },
+  {
+    "prompt": "math",
+    "repeat": 2,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 23032,
+    "latency_ms": 51.824779
+  },
+  {
+    "prompt": "math",
+    "repeat": 2,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 225,
+    "latency_ms": 52.720731
+  },
+  {
+    "prompt": "math",
+    "repeat": 2,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 37,
+    "latency_ms": 52.585956
+  },
+  {
+    "prompt": "math",
+    "repeat": 2,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 106,
+    "latency_ms": 54.532016
+  },
+  {
+    "prompt": "math",
+    "repeat": 2,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 474,
+    "latency_ms": 52.169442
+  },
+  {
+    "prompt": "math",
+    "repeat": 2,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 225,
+    "latency_ms": 52.854346
+  },
+  {
+    "prompt": "math",
+    "repeat": 2,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 41,
+    "latency_ms": 53.123708
+  },
+  {
+    "prompt": "math",
+    "repeat": 2,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 280,
+    "latency_ms": 56.10773
+  },
+  {
+    "prompt": "math",
+    "repeat": 2,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 225,
+    "latency_ms": 57.215593
+  },
+  {
+    "prompt": "math",
+    "repeat": 2,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 36,
+    "latency_ms": 52.270333
+  },
+  {
+    "prompt": "math",
+    "repeat": 2,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 39,
+    "latency_ms": 51.667984
+  },
+  {
+    "prompt": "math",
+    "repeat": 2,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30,
+    "latency_ms": 52.070123
+  },
+  {
+    "prompt": "math",
+    "repeat": 2,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 996,
+    "latency_ms": 57.664106
+  },
+  {
+    "prompt": "math",
+    "repeat": 3,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 28,
+    "token_id": 705,
+    "latency_ms": 97.596925
+  },
+  {
+    "prompt": "math",
+    "repeat": 3,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 10932,
+    "latency_ms": 58.124861
+  },
+  {
+    "prompt": "math",
+    "repeat": 3,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 322,
+    "latency_ms": 55.434147
+  },
+  {
+    "prompt": "math",
+    "repeat": 3,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 23032,
+    "latency_ms": 53.678631
+  },
+  {
+    "prompt": "math",
+    "repeat": 3,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 225,
+    "latency_ms": 53.778672
+  },
+  {
+    "prompt": "math",
+    "repeat": 3,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 37,
+    "latency_ms": 54.407396
+  },
+  {
+    "prompt": "math",
+    "repeat": 3,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 106,
+    "latency_ms": 52.964491
+  },
+  {
+    "prompt": "math",
+    "repeat": 3,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 474,
+    "latency_ms": 53.588538
+  },
+  {
+    "prompt": "math",
+    "repeat": 3,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 225,
+    "latency_ms": 53.425788
+  },
+  {
+    "prompt": "math",
+    "repeat": 3,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 41,
+    "latency_ms": 58.476221
+  },
+  {
+    "prompt": "math",
+    "repeat": 3,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 280,
+    "latency_ms": 51.682572
+  },
+  {
+    "prompt": "math",
+    "repeat": 3,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 225,
+    "latency_ms": 52.795097
+  },
+  {
+    "prompt": "math",
+    "repeat": 3,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 36,
+    "latency_ms": 52.04972
+  },
+  {
+    "prompt": "math",
+    "repeat": 3,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 39,
+    "latency_ms": 52.798559
+  },
+  {
+    "prompt": "math",
+    "repeat": 3,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30,
+    "latency_ms": 54.135947
+  },
+  {
+    "prompt": "math",
+    "repeat": 3,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 996,
+    "latency_ms": 53.653177
+  },
+  {
+    "prompt": "math",
+    "repeat": 4,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 28,
+    "token_id": 705,
+    "latency_ms": 98.851859
+  },
+  {
+    "prompt": "math",
+    "repeat": 4,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 10932,
+    "latency_ms": 54.73576
+  },
+  {
+    "prompt": "math",
+    "repeat": 4,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 322,
+    "latency_ms": 52.906124
+  },
+  {
+    "prompt": "math",
+    "repeat": 4,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 23032,
+    "latency_ms": 53.702471
+  },
+  {
+    "prompt": "math",
+    "repeat": 4,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 225,
+    "latency_ms": 53.039617
+  },
+  {
+    "prompt": "math",
+    "repeat": 4,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 37,
+    "latency_ms": 52.890199
+  },
+  {
+    "prompt": "math",
+    "repeat": 4,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 106,
+    "latency_ms": 55.213122
+  },
+  {
+    "prompt": "math",
+    "repeat": 4,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 474,
+    "latency_ms": 52.049762
+  },
+  {
+    "prompt": "math",
+    "repeat": 4,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 225,
+    "latency_ms": 56.205838
+  },
+  {
+    "prompt": "math",
+    "repeat": 4,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 41,
+    "latency_ms": 54.122312
+  },
+  {
+    "prompt": "math",
+    "repeat": 4,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 280,
+    "latency_ms": 56.003259
+  },
+  {
+    "prompt": "math",
+    "repeat": 4,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 225,
+    "latency_ms": 52.479314
+  },
+  {
+    "prompt": "math",
+    "repeat": 4,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 36,
+    "latency_ms": 53.926467
+  },
+  {
+    "prompt": "math",
+    "repeat": 4,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 39,
+    "latency_ms": 55.674167
+  },
+  {
+    "prompt": "math",
+    "repeat": 4,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30,
+    "latency_ms": 53.44399
+  },
+  {
+    "prompt": "math",
+    "repeat": 4,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 996,
+    "latency_ms": 52.298721
+  },
+  {
+    "prompt": "math",
+    "repeat": 5,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 28,
+    "token_id": 705,
+    "latency_ms": 97.050041
+  },
+  {
+    "prompt": "math",
+    "repeat": 5,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 10932,
+    "latency_ms": 54.093012
+  },
+  {
+    "prompt": "math",
+    "repeat": 5,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 322,
+    "latency_ms": 54.053608
+  },
+  {
+    "prompt": "math",
+    "repeat": 5,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 23032,
+    "latency_ms": 55.181953
+  },
+  {
+    "prompt": "math",
+    "repeat": 5,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 225,
+    "latency_ms": 53.233685
+  },
+  {
+    "prompt": "math",
+    "repeat": 5,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 37,
+    "latency_ms": 53.451462
+  },
+  {
+    "prompt": "math",
+    "repeat": 5,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 106,
+    "latency_ms": 54.690991
+  },
+  {
+    "prompt": "math",
+    "repeat": 5,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 474,
+    "latency_ms": 54.419635
+  },
+  {
+    "prompt": "math",
+    "repeat": 5,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 225,
+    "latency_ms": 55.661839
+  },
+  {
+    "prompt": "math",
+    "repeat": 5,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 41,
+    "latency_ms": 52.888094
+  },
+  {
+    "prompt": "math",
+    "repeat": 5,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 280,
+    "latency_ms": 51.706589
+  },
+  {
+    "prompt": "math",
+    "repeat": 5,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 225,
+    "latency_ms": 53.139261
+  },
+  {
+    "prompt": "math",
+    "repeat": 5,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 36,
+    "latency_ms": 52.344973
+  },
+  {
+    "prompt": "math",
+    "repeat": 5,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 39,
+    "latency_ms": 52.39023
+  },
+  {
+    "prompt": "math",
+    "repeat": 5,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30,
+    "latency_ms": 53.428371
+  },
+  {
+    "prompt": "math",
+    "repeat": 5,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 996,
+    "latency_ms": 52.226052
+  },
+  {
+    "prompt": "math",
+    "repeat": 6,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 28,
+    "token_id": 705,
+    "latency_ms": 97.430392
+  },
+  {
+    "prompt": "math",
+    "repeat": 6,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 10932,
+    "latency_ms": 54.982199
+  },
+  {
+    "prompt": "math",
+    "repeat": 6,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 322,
+    "latency_ms": 52.848426
+  },
+  {
+    "prompt": "math",
+    "repeat": 6,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 23032,
+    "latency_ms": 53.030511
+  },
+  {
+    "prompt": "math",
+    "repeat": 6,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 225,
+    "latency_ms": 53.00553
+  },
+  {
+    "prompt": "math",
+    "repeat": 6,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 37,
+    "latency_ms": 53.792175
+  },
+  {
+    "prompt": "math",
+    "repeat": 6,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 106,
+    "latency_ms": 53.33095
+  },
+  {
+    "prompt": "math",
+    "repeat": 6,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 474,
+    "latency_ms": 54.096515
+  },
+  {
+    "prompt": "math",
+    "repeat": 6,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 225,
+    "latency_ms": 53.110269
+  },
+  {
+    "prompt": "math",
+    "repeat": 6,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 41,
+    "latency_ms": 53.425876
+  },
+  {
+    "prompt": "math",
+    "repeat": 6,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 280,
+    "latency_ms": 52.37842
+  },
+  {
+    "prompt": "math",
+    "repeat": 6,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 225,
+    "latency_ms": 53.917355
+  },
+  {
+    "prompt": "math",
+    "repeat": 6,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 36,
+    "latency_ms": 53.882134
+  },
+  {
+    "prompt": "math",
+    "repeat": 6,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 39,
+    "latency_ms": 53.981874
+  },
+  {
+    "prompt": "math",
+    "repeat": 6,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30,
+    "latency_ms": 52.983659
+  },
+  {
+    "prompt": "math",
+    "repeat": 6,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 996,
+    "latency_ms": 56.571012
+  },
+  {
+    "prompt": "math",
+    "repeat": 7,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 28,
+    "token_id": 705,
+    "latency_ms": 103.815449
+  },
+  {
+    "prompt": "math",
+    "repeat": 7,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 10932,
+    "latency_ms": 52.601693
+  },
+  {
+    "prompt": "math",
+    "repeat": 7,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 322,
+    "latency_ms": 53.364292
+  },
+  {
+    "prompt": "math",
+    "repeat": 7,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 23032,
+    "latency_ms": 52.478444
+  },
+  {
+    "prompt": "math",
+    "repeat": 7,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 225,
+    "latency_ms": 54.295185
+  },
+  {
+    "prompt": "math",
+    "repeat": 7,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 37,
+    "latency_ms": 53.199161
+  },
+  {
+    "prompt": "math",
+    "repeat": 7,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 106,
+    "latency_ms": 55.700623
+  },
+  {
+    "prompt": "math",
+    "repeat": 7,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 474,
+    "latency_ms": 53.284797
+  },
+  {
+    "prompt": "math",
+    "repeat": 7,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 225,
+    "latency_ms": 54.580864
+  },
+  {
+    "prompt": "math",
+    "repeat": 7,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 41,
+    "latency_ms": 55.248122
+  },
+  {
+    "prompt": "math",
+    "repeat": 7,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 280,
+    "latency_ms": 52.465959
+  },
+  {
+    "prompt": "math",
+    "repeat": 7,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 225,
+    "latency_ms": 55.395197
+  },
+  {
+    "prompt": "math",
+    "repeat": 7,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 36,
+    "latency_ms": 52.998923
+  },
+  {
+    "prompt": "math",
+    "repeat": 7,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 39,
+    "latency_ms": 55.679733
+  },
+  {
+    "prompt": "math",
+    "repeat": 7,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30,
+    "latency_ms": 58.46065
+  },
+  {
+    "prompt": "math",
+    "repeat": 7,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 996,
+    "latency_ms": 55.443091
+  },
+  {
+    "prompt": "math",
+    "repeat": 8,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 28,
+    "token_id": 705,
+    "latency_ms": 97.593102
+  },
+  {
+    "prompt": "math",
+    "repeat": 8,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 10932,
+    "latency_ms": 54.276613
+  },
+  {
+    "prompt": "math",
+    "repeat": 8,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 322,
+    "latency_ms": 53.487933
+  },
+  {
+    "prompt": "math",
+    "repeat": 8,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 23032,
+    "latency_ms": 52.144449
+  },
+  {
+    "prompt": "math",
+    "repeat": 8,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 225,
+    "latency_ms": 52.482244
+  },
+  {
+    "prompt": "math",
+    "repeat": 8,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 37,
+    "latency_ms": 55.480153
+  },
+  {
+    "prompt": "math",
+    "repeat": 8,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 106,
+    "latency_ms": 55.284507
+  },
+  {
+    "prompt": "math",
+    "repeat": 8,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 474,
+    "latency_ms": 57.800697
+  },
+  {
+    "prompt": "math",
+    "repeat": 8,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 225,
+    "latency_ms": 57.384786
+  },
+  {
+    "prompt": "math",
+    "repeat": 8,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 41,
+    "latency_ms": 56.231298
+  },
+  {
+    "prompt": "math",
+    "repeat": 8,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 280,
+    "latency_ms": 59.682999
+  },
+  {
+    "prompt": "math",
+    "repeat": 8,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 225,
+    "latency_ms": 80.183239
+  },
+  {
+    "prompt": "math",
+    "repeat": 8,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 36,
+    "latency_ms": 62.220551
+  },
+  {
+    "prompt": "math",
+    "repeat": 8,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 39,
+    "latency_ms": 56.71002
+  },
+  {
+    "prompt": "math",
+    "repeat": 8,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30,
+    "latency_ms": 56.2298
+  },
+  {
+    "prompt": "math",
+    "repeat": 8,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 996,
+    "latency_ms": 55.291408
+  },
+  {
+    "prompt": "math",
+    "repeat": 9,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 28,
+    "token_id": 705,
+    "latency_ms": 100.705307
+  },
+  {
+    "prompt": "math",
+    "repeat": 9,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 10932,
+    "latency_ms": 67.061466
+  },
+  {
+    "prompt": "math",
+    "repeat": 9,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 322,
+    "latency_ms": 58.121597
+  },
+  {
+    "prompt": "math",
+    "repeat": 9,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 23032,
+    "latency_ms": 54.489484
+  },
+  {
+    "prompt": "math",
+    "repeat": 9,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 225,
+    "latency_ms": 55.451539
+  },
+  {
+    "prompt": "math",
+    "repeat": 9,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 37,
+    "latency_ms": 53.359852
+  },
+  {
+    "prompt": "math",
+    "repeat": 9,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 106,
+    "latency_ms": 53.929281
+  },
+  {
+    "prompt": "math",
+    "repeat": 9,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 474,
+    "latency_ms": 53.011573
+  },
+  {
+    "prompt": "math",
+    "repeat": 9,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 225,
+    "latency_ms": 54.08771
+  },
+  {
+    "prompt": "math",
+    "repeat": 9,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 41,
+    "latency_ms": 54.596797
+  },
+  {
+    "prompt": "math",
+    "repeat": 9,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 280,
+    "latency_ms": 53.984926
+  },
+  {
+    "prompt": "math",
+    "repeat": 9,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 225,
+    "latency_ms": 54.053289
+  },
+  {
+    "prompt": "math",
+    "repeat": 9,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 36,
+    "latency_ms": 57.158097
+  },
+  {
+    "prompt": "math",
+    "repeat": 9,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 39,
+    "latency_ms": 58.739321
+  },
+  {
+    "prompt": "math",
+    "repeat": 9,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30,
+    "latency_ms": 55.193006
+  },
+  {
+    "prompt": "math",
+    "repeat": 9,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 996,
+    "latency_ms": 56.393861
+  },
+  {
+    "prompt": "science",
+    "repeat": 0,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 20,
+    "token_id": 33356,
+    "latency_ms": 96.436151
+  },
+  {
+    "prompt": "science",
+    "repeat": 0,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2817,
+    "latency_ms": 55.308252
+  },
+  {
+    "prompt": "science",
+    "repeat": 0,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 14425,
+    "latency_ms": 59.910927
+  },
+  {
+    "prompt": "science",
+    "repeat": 0,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 438,
+    "latency_ms": 53.899338
+  },
+  {
+    "prompt": "science",
+    "repeat": 0,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 312,
+    "latency_ms": 54.07372
+  },
+  {
+    "prompt": "science",
+    "repeat": 0,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2164,
+    "latency_ms": 56.120713
+  },
+  {
+    "prompt": "science",
+    "repeat": 0,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 810,
+    "latency_ms": 53.254101
+  },
+  {
+    "prompt": "science",
+    "repeat": 0,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1510,
+    "latency_ms": 56.191222
+  },
+  {
+    "prompt": "science",
+    "repeat": 0,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1278,
+    "latency_ms": 53.910623
+  },
+  {
+    "prompt": "science",
+    "repeat": 0,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2376,
+    "latency_ms": 53.769716
+  },
+  {
+    "prompt": "science",
+    "repeat": 0,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30,
+    "latency_ms": 54.298518
+  },
+  {
+    "prompt": "science",
+    "repeat": 0,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 22149,
+    "latency_ms": 53.027174
+  },
+  {
+    "prompt": "science",
+    "repeat": 0,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3633,
+    "latency_ms": 54.66568
+  },
+  {
+    "prompt": "science",
+    "repeat": 0,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30,
+    "latency_ms": 53.087379
+  },
+  {
+    "prompt": "science",
+    "repeat": 0,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 461,
+    "latency_ms": 57.613632
+  },
+  {
+    "prompt": "science",
+    "repeat": 0,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1629,
+    "latency_ms": 55.576445
+  },
+  {
+    "prompt": "science",
+    "repeat": 1,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 20,
+    "token_id": 33356,
+    "latency_ms": 102.539586
+  },
+  {
+    "prompt": "science",
+    "repeat": 1,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2817,
+    "latency_ms": 59.077396
+  },
+  {
+    "prompt": "science",
+    "repeat": 1,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 14425,
+    "latency_ms": 57.042921
+  },
+  {
+    "prompt": "science",
+    "repeat": 1,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 438,
+    "latency_ms": 54.389408
+  },
+  {
+    "prompt": "science",
+    "repeat": 1,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 312,
+    "latency_ms": 59.81561
+  },
+  {
+    "prompt": "science",
+    "repeat": 1,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2164,
+    "latency_ms": 57.005051
+  },
+  {
+    "prompt": "science",
+    "repeat": 1,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 810,
+    "latency_ms": 60.003327
+  },
+  {
+    "prompt": "science",
+    "repeat": 1,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1510,
+    "latency_ms": 56.120814
+  },
+  {
+    "prompt": "science",
+    "repeat": 1,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1278,
+    "latency_ms": 55.723757
+  },
+  {
+    "prompt": "science",
+    "repeat": 1,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2376,
+    "latency_ms": 54.680412
+  },
+  {
+    "prompt": "science",
+    "repeat": 1,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30,
+    "latency_ms": 53.699386
+  },
+  {
+    "prompt": "science",
+    "repeat": 1,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 22149,
+    "latency_ms": 54.819434
+  },
+  {
+    "prompt": "science",
+    "repeat": 1,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3633,
+    "latency_ms": 56.317698
+  },
+  {
+    "prompt": "science",
+    "repeat": 1,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30,
+    "latency_ms": 55.224909
+  },
+  {
+    "prompt": "science",
+    "repeat": 1,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 461,
+    "latency_ms": 54.582559
+  },
+  {
+    "prompt": "science",
+    "repeat": 1,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1629,
+    "latency_ms": 55.69876
+  },
+  {
+    "prompt": "science",
+    "repeat": 2,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 20,
+    "token_id": 33356,
+    "latency_ms": 100.26178
+  },
+  {
+    "prompt": "science",
+    "repeat": 2,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2817,
+    "latency_ms": 55.795511
+  },
+  {
+    "prompt": "science",
+    "repeat": 2,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 14425,
+    "latency_ms": 54.431092
+  },
+  {
+    "prompt": "science",
+    "repeat": 2,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 438,
+    "latency_ms": 58.659083
+  },
+  {
+    "prompt": "science",
+    "repeat": 2,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 312,
+    "latency_ms": 57.583756
+  },
+  {
+    "prompt": "science",
+    "repeat": 2,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2164,
+    "latency_ms": 55.64558
+  },
+  {
+    "prompt": "science",
+    "repeat": 2,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 810,
+    "latency_ms": 56.324873
+  },
+  {
+    "prompt": "science",
+    "repeat": 2,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1510,
+    "latency_ms": 55.382703
+  },
+  {
+    "prompt": "science",
+    "repeat": 2,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1278,
+    "latency_ms": 57.444585
+  },
+  {
+    "prompt": "science",
+    "repeat": 2,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2376,
+    "latency_ms": 56.110851
+  },
+  {
+    "prompt": "science",
+    "repeat": 2,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30,
+    "latency_ms": 56.283222
+  },
+  {
+    "prompt": "science",
+    "repeat": 2,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 22149,
+    "latency_ms": 52.947359
+  },
+  {
+    "prompt": "science",
+    "repeat": 2,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3633,
+    "latency_ms": 54.078094
+  },
+  {
+    "prompt": "science",
+    "repeat": 2,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30,
+    "latency_ms": 54.020097
+  },
+  {
+    "prompt": "science",
+    "repeat": 2,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 461,
+    "latency_ms": 59.133567
+  },
+  {
+    "prompt": "science",
+    "repeat": 2,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1629,
+    "latency_ms": 56.657321
+  },
+  {
+    "prompt": "science",
+    "repeat": 3,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 20,
+    "token_id": 33356,
+    "latency_ms": 97.0087
+  },
+  {
+    "prompt": "science",
+    "repeat": 3,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2817,
+    "latency_ms": 54.766158
+  },
+  {
+    "prompt": "science",
+    "repeat": 3,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 14425,
+    "latency_ms": 55.542172
+  },
+  {
+    "prompt": "science",
+    "repeat": 3,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 438,
+    "latency_ms": 52.393822
+  },
+  {
+    "prompt": "science",
+    "repeat": 3,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 312,
+    "latency_ms": 52.783661
+  },
+  {
+    "prompt": "science",
+    "repeat": 3,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2164,
+    "latency_ms": 51.945147
+  },
+  {
+    "prompt": "science",
+    "repeat": 3,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 810,
+    "latency_ms": 54.10481
+  },
+  {
+    "prompt": "science",
+    "repeat": 3,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1510,
+    "latency_ms": 57.564271
+  },
+  {
+    "prompt": "science",
+    "repeat": 3,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1278,
+    "latency_ms": 54.939707
+  },
+  {
+    "prompt": "science",
+    "repeat": 3,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2376,
+    "latency_ms": 56.442247
+  },
+  {
+    "prompt": "science",
+    "repeat": 3,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30,
+    "latency_ms": 54.351191
+  },
+  {
+    "prompt": "science",
+    "repeat": 3,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 22149,
+    "latency_ms": 55.949062
+  },
+  {
+    "prompt": "science",
+    "repeat": 3,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3633,
+    "latency_ms": 56.32213
+  },
+  {
+    "prompt": "science",
+    "repeat": 3,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30,
+    "latency_ms": 55.76151
+  },
+  {
+    "prompt": "science",
+    "repeat": 3,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 461,
+    "latency_ms": 56.016667
+  },
+  {
+    "prompt": "science",
+    "repeat": 3,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1629,
+    "latency_ms": 55.74909
+  },
+  {
+    "prompt": "science",
+    "repeat": 4,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 20,
+    "token_id": 33356,
+    "latency_ms": 98.721636
+  },
+  {
+    "prompt": "science",
+    "repeat": 4,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2817,
+    "latency_ms": 52.694676
+  },
+  {
+    "prompt": "science",
+    "repeat": 4,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 14425,
+    "latency_ms": 53.328387
+  },
+  {
+    "prompt": "science",
+    "repeat": 4,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 438,
+    "latency_ms": 55.05561
+  },
+  {
+    "prompt": "science",
+    "repeat": 4,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 312,
+    "latency_ms": 58.987889
+  },
+  {
+    "prompt": "science",
+    "repeat": 4,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2164,
+    "latency_ms": 54.28318
+  },
+  {
+    "prompt": "science",
+    "repeat": 4,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 810,
+    "latency_ms": 53.8475
+  },
+  {
+    "prompt": "science",
+    "repeat": 4,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1510,
+    "latency_ms": 54.045771
+  },
+  {
+    "prompt": "science",
+    "repeat": 4,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1278,
+    "latency_ms": 53.766484
+  },
+  {
+    "prompt": "science",
+    "repeat": 4,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2376,
+    "latency_ms": 54.398419
+  },
+  {
+    "prompt": "science",
+    "repeat": 4,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30,
+    "latency_ms": 57.064361
+  },
+  {
+    "prompt": "science",
+    "repeat": 4,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 22149,
+    "latency_ms": 59.063844
+  },
+  {
+    "prompt": "science",
+    "repeat": 4,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3633,
+    "latency_ms": 59.10068
+  },
+  {
+    "prompt": "science",
+    "repeat": 4,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30,
+    "latency_ms": 54.968099
+  },
+  {
+    "prompt": "science",
+    "repeat": 4,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 461,
+    "latency_ms": 56.27907
+  },
+  {
+    "prompt": "science",
+    "repeat": 4,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1629,
+    "latency_ms": 55.699326
+  },
+  {
+    "prompt": "science",
+    "repeat": 5,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 20,
+    "token_id": 33356,
+    "latency_ms": 97.711945
+  },
+  {
+    "prompt": "science",
+    "repeat": 5,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2817,
+    "latency_ms": 58.244763
+  },
+  {
+    "prompt": "science",
+    "repeat": 5,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 14425,
+    "latency_ms": 57.224903
+  },
+  {
+    "prompt": "science",
+    "repeat": 5,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 438,
+    "latency_ms": 57.378369
+  },
+  {
+    "prompt": "science",
+    "repeat": 5,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 312,
+    "latency_ms": 56.628619
+  },
+  {
+    "prompt": "science",
+    "repeat": 5,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2164,
+    "latency_ms": 57.556373
+  },
+  {
+    "prompt": "science",
+    "repeat": 5,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 810,
+    "latency_ms": 55.737571
+  },
+  {
+    "prompt": "science",
+    "repeat": 5,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1510,
+    "latency_ms": 57.686822
+  },
+  {
+    "prompt": "science",
+    "repeat": 5,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1278,
+    "latency_ms": 56.152046
+  },
+  {
+    "prompt": "science",
+    "repeat": 5,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2376,
+    "latency_ms": 55.317183
+  },
+  {
+    "prompt": "science",
+    "repeat": 5,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30,
+    "latency_ms": 57.439806
+  },
+  {
+    "prompt": "science",
+    "repeat": 5,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 22149,
+    "latency_ms": 52.970005
+  },
+  {
+    "prompt": "science",
+    "repeat": 5,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3633,
+    "latency_ms": 53.143115
+  },
+  {
+    "prompt": "science",
+    "repeat": 5,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30,
+    "latency_ms": 53.359352
+  },
+  {
+    "prompt": "science",
+    "repeat": 5,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 461,
+    "latency_ms": 54.778887
+  },
+  {
+    "prompt": "science",
+    "repeat": 5,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1629,
+    "latency_ms": 54.965439
+  },
+  {
+    "prompt": "science",
+    "repeat": 6,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 20,
+    "token_id": 33356,
+    "latency_ms": 100.993007
+  },
+  {
+    "prompt": "science",
+    "repeat": 6,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2817,
+    "latency_ms": 56.922168
+  },
+  {
+    "prompt": "science",
+    "repeat": 6,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 14425,
+    "latency_ms": 55.00667
+  },
+  {
+    "prompt": "science",
+    "repeat": 6,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 438,
+    "latency_ms": 56.044681
+  },
+  {
+    "prompt": "science",
+    "repeat": 6,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 312,
+    "latency_ms": 56.789519
+  },
+  {
+    "prompt": "science",
+    "repeat": 6,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2164,
+    "latency_ms": 55.373747
+  },
+  {
+    "prompt": "science",
+    "repeat": 6,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 810,
+    "latency_ms": 57.820688
+  },
+  {
+    "prompt": "science",
+    "repeat": 6,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1510,
+    "latency_ms": 55.161216
+  },
+  {
+    "prompt": "science",
+    "repeat": 6,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1278,
+    "latency_ms": 58.949528
+  },
+  {
+    "prompt": "science",
+    "repeat": 6,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2376,
+    "latency_ms": 55.322076
+  },
+  {
+    "prompt": "science",
+    "repeat": 6,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30,
+    "latency_ms": 55.073229
+  },
+  {
+    "prompt": "science",
+    "repeat": 6,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 22149,
+    "latency_ms": 58.161167
+  },
+  {
+    "prompt": "science",
+    "repeat": 6,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3633,
+    "latency_ms": 54.96916
+  },
+  {
+    "prompt": "science",
+    "repeat": 6,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30,
+    "latency_ms": 56.221874
+  },
+  {
+    "prompt": "science",
+    "repeat": 6,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 461,
+    "latency_ms": 53.752219
+  },
+  {
+    "prompt": "science",
+    "repeat": 6,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1629,
+    "latency_ms": 54.669063
+  },
+  {
+    "prompt": "science",
+    "repeat": 7,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 20,
+    "token_id": 33356,
+    "latency_ms": 99.246168
+  },
+  {
+    "prompt": "science",
+    "repeat": 7,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2817,
+    "latency_ms": 53.58275
+  },
+  {
+    "prompt": "science",
+    "repeat": 7,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 14425,
+    "latency_ms": 55.132128
+  },
+  {
+    "prompt": "science",
+    "repeat": 7,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 438,
+    "latency_ms": 59.648611
+  },
+  {
+    "prompt": "science",
+    "repeat": 7,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 312,
+    "latency_ms": 55.980059
+  },
+  {
+    "prompt": "science",
+    "repeat": 7,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2164,
+    "latency_ms": 55.068075
+  },
+  {
+    "prompt": "science",
+    "repeat": 7,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 810,
+    "latency_ms": 54.502781
+  },
+  {
+    "prompt": "science",
+    "repeat": 7,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1510,
+    "latency_ms": 54.140587
+  },
+  {
+    "prompt": "science",
+    "repeat": 7,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1278,
+    "latency_ms": 54.68517
+  },
+  {
+    "prompt": "science",
+    "repeat": 7,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2376,
+    "latency_ms": 53.635968
+  },
+  {
+    "prompt": "science",
+    "repeat": 7,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30,
+    "latency_ms": 53.087796
+  },
+  {
+    "prompt": "science",
+    "repeat": 7,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 22149,
+    "latency_ms": 53.641327
+  },
+  {
+    "prompt": "science",
+    "repeat": 7,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3633,
+    "latency_ms": 53.205482
+  },
+  {
+    "prompt": "science",
+    "repeat": 7,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30,
+    "latency_ms": 65.322295
+  },
+  {
+    "prompt": "science",
+    "repeat": 7,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 461,
+    "latency_ms": 54.903248
+  },
+  {
+    "prompt": "science",
+    "repeat": 7,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1629,
+    "latency_ms": 73.685308
+  },
+  {
+    "prompt": "science",
+    "repeat": 8,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 20,
+    "token_id": 33356,
+    "latency_ms": 97.948425
+  },
+  {
+    "prompt": "science",
+    "repeat": 8,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2817,
+    "latency_ms": 56.091848
+  },
+  {
+    "prompt": "science",
+    "repeat": 8,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 14425,
+    "latency_ms": 59.422122
+  },
+  {
+    "prompt": "science",
+    "repeat": 8,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 438,
+    "latency_ms": 54.201248
+  },
+  {
+    "prompt": "science",
+    "repeat": 8,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 312,
+    "latency_ms": 56.571415
+  },
+  {
+    "prompt": "science",
+    "repeat": 8,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2164,
+    "latency_ms": 53.332963
+  },
+  {
+    "prompt": "science",
+    "repeat": 8,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 810,
+    "latency_ms": 54.543539
+  },
+  {
+    "prompt": "science",
+    "repeat": 8,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1510,
+    "latency_ms": 55.025035
+  },
+  {
+    "prompt": "science",
+    "repeat": 8,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1278,
+    "latency_ms": 56.130288
+  },
+  {
+    "prompt": "science",
+    "repeat": 8,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2376,
+    "latency_ms": 57.471727
+  },
+  {
+    "prompt": "science",
+    "repeat": 8,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30,
+    "latency_ms": 54.393316
+  },
+  {
+    "prompt": "science",
+    "repeat": 8,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 22149,
+    "latency_ms": 55.584737
+  },
+  {
+    "prompt": "science",
+    "repeat": 8,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3633,
+    "latency_ms": 56.52236
+  },
+  {
+    "prompt": "science",
+    "repeat": 8,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30,
+    "latency_ms": 54.422931
+  },
+  {
+    "prompt": "science",
+    "repeat": 8,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 461,
+    "latency_ms": 55.141983
+  },
+  {
+    "prompt": "science",
+    "repeat": 8,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1629,
+    "latency_ms": 53.207132
+  },
+  {
+    "prompt": "science",
+    "repeat": 9,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 20,
+    "token_id": 33356,
+    "latency_ms": 98.841953
+  },
+  {
+    "prompt": "science",
+    "repeat": 9,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2817,
+    "latency_ms": 54.911233
+  },
+  {
+    "prompt": "science",
+    "repeat": 9,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 14425,
+    "latency_ms": 53.580335
+  },
+  {
+    "prompt": "science",
+    "repeat": 9,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 438,
+    "latency_ms": 54.760187
+  },
+  {
+    "prompt": "science",
+    "repeat": 9,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 312,
+    "latency_ms": 59.119979
+  },
+  {
+    "prompt": "science",
+    "repeat": 9,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2164,
+    "latency_ms": 57.545976
+  },
+  {
+    "prompt": "science",
+    "repeat": 9,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 810,
+    "latency_ms": 58.283312
+  },
+  {
+    "prompt": "science",
+    "repeat": 9,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1510,
+    "latency_ms": 56.34457
+  },
+  {
+    "prompt": "science",
+    "repeat": 9,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1278,
+    "latency_ms": 55.470864
+  },
+  {
+    "prompt": "science",
+    "repeat": 9,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2376,
+    "latency_ms": 56.96678
+  },
+  {
+    "prompt": "science",
+    "repeat": 9,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30,
+    "latency_ms": 53.891398
+  },
+  {
+    "prompt": "science",
+    "repeat": 9,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 22149,
+    "latency_ms": 55.076244
+  },
+  {
+    "prompt": "science",
+    "repeat": 9,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3633,
+    "latency_ms": 53.568364
+  },
+  {
+    "prompt": "science",
+    "repeat": 9,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30,
+    "latency_ms": 55.527107
+  },
+  {
+    "prompt": "science",
+    "repeat": 9,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 461,
+    "latency_ms": 53.501555
+  },
+  {
+    "prompt": "science",
+    "repeat": 9,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1629,
+    "latency_ms": 55.399648
+  },
+  {
+    "prompt": "language",
+    "repeat": 0,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 26,
+    "token_id": 186,
+    "latency_ms": 100.234754
+  },
+  {
+    "prompt": "language",
+    "repeat": 0,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 255,
+    "latency_ms": 57.77743
+  },
+  {
+    "prompt": "language",
+    "repeat": 0,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 131,
+    "latency_ms": 58.246073
+  },
+  {
+    "prompt": "language",
+    "repeat": 0,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 13858,
+    "latency_ms": 57.945877
+  },
+  {
+    "prompt": "language",
+    "repeat": 0,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 8845,
+    "latency_ms": 55.030688
+  },
+  {
+    "prompt": "language",
+    "repeat": 0,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30151,
+    "latency_ms": 55.965928
+  },
+  {
+    "prompt": "language",
+    "repeat": 0,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 11817,
+    "latency_ms": 54.337626
+  },
+  {
+    "prompt": "language",
+    "repeat": 0,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 5001,
+    "latency_ms": 54.291434
+  },
+  {
+    "prompt": "language",
+    "repeat": 0,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 25422,
+    "latency_ms": 55.453874
+  },
+  {
+    "prompt": "language",
+    "repeat": 0,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 232,
+    "latency_ms": 56.450126
+  },
+  {
+    "prompt": "language",
+    "repeat": 0,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 34147,
+    "latency_ms": 58.020783
+  },
+  {
+    "prompt": "language",
+    "repeat": 0,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 9943,
+    "latency_ms": 56.682019
+  },
+  {
+    "prompt": "language",
+    "repeat": 0,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 13676,
+    "latency_ms": 57.270714
+  },
+  {
+    "prompt": "language",
+    "repeat": 0,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 32,
+    "latency_ms": 56.187243
+  },
+  {
+    "prompt": "language",
+    "repeat": 0,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 0,
+    "latency_ms": 55.147377
+  },
+  {
+    "prompt": "language",
+    "repeat": 1,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 26,
+    "token_id": 186,
+    "latency_ms": 98.625796
+  },
+  {
+    "prompt": "language",
+    "repeat": 1,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 255,
+    "latency_ms": 55.840268
+  },
+  {
+    "prompt": "language",
+    "repeat": 1,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 131,
+    "latency_ms": 54.438427
+  },
+  {
+    "prompt": "language",
+    "repeat": 1,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 13858,
+    "latency_ms": 57.329292
+  },
+  {
+    "prompt": "language",
+    "repeat": 1,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 8845,
+    "latency_ms": 57.682191
+  },
+  {
+    "prompt": "language",
+    "repeat": 1,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30151,
+    "latency_ms": 57.951373
+  },
+  {
+    "prompt": "language",
+    "repeat": 1,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 11817,
+    "latency_ms": 54.999312
+  },
+  {
+    "prompt": "language",
+    "repeat": 1,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 5001,
+    "latency_ms": 56.110977
+  },
+  {
+    "prompt": "language",
+    "repeat": 1,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 25422,
+    "latency_ms": 56.144334
+  },
+  {
+    "prompt": "language",
+    "repeat": 1,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 232,
+    "latency_ms": 56.095883
+  },
+  {
+    "prompt": "language",
+    "repeat": 1,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 34147,
+    "latency_ms": 53.781558
+  },
+  {
+    "prompt": "language",
+    "repeat": 1,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 9943,
+    "latency_ms": 53.301493
+  },
+  {
+    "prompt": "language",
+    "repeat": 1,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 13676,
+    "latency_ms": 54.49426
+  },
+  {
+    "prompt": "language",
+    "repeat": 1,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 32,
+    "latency_ms": 53.325716
+  },
+  {
+    "prompt": "language",
+    "repeat": 1,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 0,
+    "latency_ms": 54.531766
+  },
+  {
+    "prompt": "language",
+    "repeat": 2,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 26,
+    "token_id": 186,
+    "latency_ms": 97.853977
+  },
+  {
+    "prompt": "language",
+    "repeat": 2,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 255,
+    "latency_ms": 60.678403
+  },
+  {
+    "prompt": "language",
+    "repeat": 2,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 131,
+    "latency_ms": 56.152817
+  },
+  {
+    "prompt": "language",
+    "repeat": 2,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 13858,
+    "latency_ms": 56.401037
+  },
+  {
+    "prompt": "language",
+    "repeat": 2,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 8845,
+    "latency_ms": 55.096169
+  },
+  {
+    "prompt": "language",
+    "repeat": 2,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30151,
+    "latency_ms": 55.413378
+  },
+  {
+    "prompt": "language",
+    "repeat": 2,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 11817,
+    "latency_ms": 55.914222
+  },
+  {
+    "prompt": "language",
+    "repeat": 2,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 5001,
+    "latency_ms": 55.62473
+  },
+  {
+    "prompt": "language",
+    "repeat": 2,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 25422,
+    "latency_ms": 52.483309
+  },
+  {
+    "prompt": "language",
+    "repeat": 2,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 232,
+    "latency_ms": 54.998873
+  },
+  {
+    "prompt": "language",
+    "repeat": 2,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 34147,
+    "latency_ms": 53.806558
+  },
+  {
+    "prompt": "language",
+    "repeat": 2,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 9943,
+    "latency_ms": 54.848815
+  },
+  {
+    "prompt": "language",
+    "repeat": 2,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 13676,
+    "latency_ms": 54.01003
+  },
+  {
+    "prompt": "language",
+    "repeat": 2,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 32,
+    "latency_ms": 52.961844
+  },
+  {
+    "prompt": "language",
+    "repeat": 2,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 0,
+    "latency_ms": 55.181541
+  },
+  {
+    "prompt": "language",
+    "repeat": 3,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 26,
+    "token_id": 186,
+    "latency_ms": 111.013876
+  },
+  {
+    "prompt": "language",
+    "repeat": 3,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 255,
+    "latency_ms": 60.765687
+  },
+  {
+    "prompt": "language",
+    "repeat": 3,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 131,
+    "latency_ms": 58.391313
+  },
+  {
+    "prompt": "language",
+    "repeat": 3,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 13858,
+    "latency_ms": 55.338157
+  },
+  {
+    "prompt": "language",
+    "repeat": 3,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 8845,
+    "latency_ms": 56.682392
+  },
+  {
+    "prompt": "language",
+    "repeat": 3,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30151,
+    "latency_ms": 55.90662
+  },
+  {
+    "prompt": "language",
+    "repeat": 3,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 11817,
+    "latency_ms": 54.499187
+  },
+  {
+    "prompt": "language",
+    "repeat": 3,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 5001,
+    "latency_ms": 57.758776
+  },
+  {
+    "prompt": "language",
+    "repeat": 3,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 25422,
+    "latency_ms": 54.375819
+  },
+  {
+    "prompt": "language",
+    "repeat": 3,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 232,
+    "latency_ms": 58.298625
+  },
+  {
+    "prompt": "language",
+    "repeat": 3,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 34147,
+    "latency_ms": 59.710318
+  },
+  {
+    "prompt": "language",
+    "repeat": 3,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 9943,
+    "latency_ms": 56.940184
+  },
+  {
+    "prompt": "language",
+    "repeat": 3,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 13676,
+    "latency_ms": 58.107285
+  },
+  {
+    "prompt": "language",
+    "repeat": 3,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 32,
+    "latency_ms": 58.388588
+  },
+  {
+    "prompt": "language",
+    "repeat": 3,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 0,
+    "latency_ms": 53.954602
+  },
+  {
+    "prompt": "language",
+    "repeat": 4,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 26,
+    "token_id": 186,
+    "latency_ms": 98.651843
+  },
+  {
+    "prompt": "language",
+    "repeat": 4,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 255,
+    "latency_ms": 57.424392
+  },
+  {
+    "prompt": "language",
+    "repeat": 4,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 131,
+    "latency_ms": 51.533032
+  },
+  {
+    "prompt": "language",
+    "repeat": 4,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 13858,
+    "latency_ms": 54.741771
+  },
+  {
+    "prompt": "language",
+    "repeat": 4,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 8845,
+    "latency_ms": 52.868106
+  },
+  {
+    "prompt": "language",
+    "repeat": 4,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30151,
+    "latency_ms": 54.434947
+  },
+  {
+    "prompt": "language",
+    "repeat": 4,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 11817,
+    "latency_ms": 57.654831
+  },
+  {
+    "prompt": "language",
+    "repeat": 4,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 5001,
+    "latency_ms": 54.16079
+  },
+  {
+    "prompt": "language",
+    "repeat": 4,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 25422,
+    "latency_ms": 62.731937
+  },
+  {
+    "prompt": "language",
+    "repeat": 4,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 232,
+    "latency_ms": 57.678164
+  },
+  {
+    "prompt": "language",
+    "repeat": 4,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 34147,
+    "latency_ms": 57.897911
+  },
+  {
+    "prompt": "language",
+    "repeat": 4,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 9943,
+    "latency_ms": 56.710839
+  },
+  {
+    "prompt": "language",
+    "repeat": 4,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 13676,
+    "latency_ms": 55.160036
+  },
+  {
+    "prompt": "language",
+    "repeat": 4,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 32,
+    "latency_ms": 53.890255
+  },
+  {
+    "prompt": "language",
+    "repeat": 4,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 0,
+    "latency_ms": 53.769678
+  },
+  {
+    "prompt": "language",
+    "repeat": 5,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 26,
+    "token_id": 186,
+    "latency_ms": 101.190007
+  },
+  {
+    "prompt": "language",
+    "repeat": 5,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 255,
+    "latency_ms": 55.688895
+  },
+  {
+    "prompt": "language",
+    "repeat": 5,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 131,
+    "latency_ms": 58.205395
+  },
+  {
+    "prompt": "language",
+    "repeat": 5,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 13858,
+    "latency_ms": 57.616802
+  },
+  {
+    "prompt": "language",
+    "repeat": 5,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 8845,
+    "latency_ms": 58.072357
+  },
+  {
+    "prompt": "language",
+    "repeat": 5,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30151,
+    "latency_ms": 56.524705
+  },
+  {
+    "prompt": "language",
+    "repeat": 5,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 11817,
+    "latency_ms": 56.669116
+  },
+  {
+    "prompt": "language",
+    "repeat": 5,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 5001,
+    "latency_ms": 53.973678
+  },
+  {
+    "prompt": "language",
+    "repeat": 5,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 25422,
+    "latency_ms": 55.965079
+  },
+  {
+    "prompt": "language",
+    "repeat": 5,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 232,
+    "latency_ms": 55.068388
+  },
+  {
+    "prompt": "language",
+    "repeat": 5,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 34147,
+    "latency_ms": 55.082859
+  },
+  {
+    "prompt": "language",
+    "repeat": 5,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 9943,
+    "latency_ms": 52.536595
+  },
+  {
+    "prompt": "language",
+    "repeat": 5,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 13676,
+    "latency_ms": 53.235573
+  },
+  {
+    "prompt": "language",
+    "repeat": 5,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 32,
+    "latency_ms": 54.64204
+  },
+  {
+    "prompt": "language",
+    "repeat": 5,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 0,
+    "latency_ms": 54.539929
+  },
+  {
+    "prompt": "language",
+    "repeat": 6,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 26,
+    "token_id": 186,
+    "latency_ms": 101.565474
+  },
+  {
+    "prompt": "language",
+    "repeat": 6,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 255,
+    "latency_ms": 55.456572
+  },
+  {
+    "prompt": "language",
+    "repeat": 6,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 131,
+    "latency_ms": 54.845668
+  },
+  {
+    "prompt": "language",
+    "repeat": 6,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 13858,
+    "latency_ms": 54.988586
+  },
+  {
+    "prompt": "language",
+    "repeat": 6,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 8845,
+    "latency_ms": 56.191282
+  },
+  {
+    "prompt": "language",
+    "repeat": 6,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30151,
+    "latency_ms": 54.801813
+  },
+  {
+    "prompt": "language",
+    "repeat": 6,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 11817,
+    "latency_ms": 55.550126
+  },
+  {
+    "prompt": "language",
+    "repeat": 6,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 5001,
+    "latency_ms": 57.69095
+  },
+  {
+    "prompt": "language",
+    "repeat": 6,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 25422,
+    "latency_ms": 59.257734
+  },
+  {
+    "prompt": "language",
+    "repeat": 6,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 232,
+    "latency_ms": 60.90246
+  },
+  {
+    "prompt": "language",
+    "repeat": 6,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 34147,
+    "latency_ms": 58.378736
+  },
+  {
+    "prompt": "language",
+    "repeat": 6,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 9943,
+    "latency_ms": 56.97646
+  },
+  {
+    "prompt": "language",
+    "repeat": 6,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 13676,
+    "latency_ms": 57.960086
+  },
+  {
+    "prompt": "language",
+    "repeat": 6,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 32,
+    "latency_ms": 56.078887
+  },
+  {
+    "prompt": "language",
+    "repeat": 6,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 0,
+    "latency_ms": 53.592159
+  },
+  {
+    "prompt": "language",
+    "repeat": 7,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 26,
+    "token_id": 186,
+    "latency_ms": 100.094716
+  },
+  {
+    "prompt": "language",
+    "repeat": 7,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 255,
+    "latency_ms": 60.357638
+  },
+  {
+    "prompt": "language",
+    "repeat": 7,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 131,
+    "latency_ms": 56.915513
+  },
+  {
+    "prompt": "language",
+    "repeat": 7,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 13858,
+    "latency_ms": 57.239618
+  },
+  {
+    "prompt": "language",
+    "repeat": 7,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 8845,
+    "latency_ms": 58.539761
+  },
+  {
+    "prompt": "language",
+    "repeat": 7,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30151,
+    "latency_ms": 53.978797
+  },
+  {
+    "prompt": "language",
+    "repeat": 7,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 11817,
+    "latency_ms": 55.809548
+  },
+  {
+    "prompt": "language",
+    "repeat": 7,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 5001,
+    "latency_ms": 64.670835
+  },
+  {
+    "prompt": "language",
+    "repeat": 7,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 25422,
+    "latency_ms": 62.29535
+  },
+  {
+    "prompt": "language",
+    "repeat": 7,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 232,
+    "latency_ms": 57.428827
+  },
+  {
+    "prompt": "language",
+    "repeat": 7,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 34147,
+    "latency_ms": 58.788297
+  },
+  {
+    "prompt": "language",
+    "repeat": 7,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 9943,
+    "latency_ms": 58.009566
+  },
+  {
+    "prompt": "language",
+    "repeat": 7,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 13676,
+    "latency_ms": 58.520545
+  },
+  {
+    "prompt": "language",
+    "repeat": 7,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 32,
+    "latency_ms": 58.258578
+  },
+  {
+    "prompt": "language",
+    "repeat": 7,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 0,
+    "latency_ms": 55.71647
+  },
+  {
+    "prompt": "language",
+    "repeat": 8,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 26,
+    "token_id": 186,
+    "latency_ms": 105.400921
+  },
+  {
+    "prompt": "language",
+    "repeat": 8,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 255,
+    "latency_ms": 59.698288
+  },
+  {
+    "prompt": "language",
+    "repeat": 8,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 131,
+    "latency_ms": 59.249618
+  },
+  {
+    "prompt": "language",
+    "repeat": 8,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 13858,
+    "latency_ms": 56.45431
+  },
+  {
+    "prompt": "language",
+    "repeat": 8,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 8845,
+    "latency_ms": 57.414099
+  },
+  {
+    "prompt": "language",
+    "repeat": 8,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30151,
+    "latency_ms": 56.797397
+  },
+  {
+    "prompt": "language",
+    "repeat": 8,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 11817,
+    "latency_ms": 57.106357
+  },
+  {
+    "prompt": "language",
+    "repeat": 8,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 5001,
+    "latency_ms": 56.533188
+  },
+  {
+    "prompt": "language",
+    "repeat": 8,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 25422,
+    "latency_ms": 55.181559
+  },
+  {
+    "prompt": "language",
+    "repeat": 8,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 232,
+    "latency_ms": 56.907393
+  },
+  {
+    "prompt": "language",
+    "repeat": 8,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 34147,
+    "latency_ms": 56.979192
+  },
+  {
+    "prompt": "language",
+    "repeat": 8,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 9943,
+    "latency_ms": 54.80737
+  },
+  {
+    "prompt": "language",
+    "repeat": 8,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 13676,
+    "latency_ms": 54.880243
+  },
+  {
+    "prompt": "language",
+    "repeat": 8,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 32,
+    "latency_ms": 57.625542
+  },
+  {
+    "prompt": "language",
+    "repeat": 8,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 0,
+    "latency_ms": 56.930892
+  },
+  {
+    "prompt": "language",
+    "repeat": 9,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 26,
+    "token_id": 186,
+    "latency_ms": 103.770403
+  },
+  {
+    "prompt": "language",
+    "repeat": 9,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 255,
+    "latency_ms": 60.219696
+  },
+  {
+    "prompt": "language",
+    "repeat": 9,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 131,
+    "latency_ms": 61.842746
+  },
+  {
+    "prompt": "language",
+    "repeat": 9,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 13858,
+    "latency_ms": 61.033479
+  },
+  {
+    "prompt": "language",
+    "repeat": 9,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 8845,
+    "latency_ms": 58.886598
+  },
+  {
+    "prompt": "language",
+    "repeat": 9,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 30151,
+    "latency_ms": 60.242644
+  },
+  {
+    "prompt": "language",
+    "repeat": 9,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 11817,
+    "latency_ms": 55.345159
+  },
+  {
+    "prompt": "language",
+    "repeat": 9,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 5001,
+    "latency_ms": 59.198134
+  },
+  {
+    "prompt": "language",
+    "repeat": 9,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 25422,
+    "latency_ms": 59.397173
+  },
+  {
+    "prompt": "language",
+    "repeat": 9,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 232,
+    "latency_ms": 56.290745
+  },
+  {
+    "prompt": "language",
+    "repeat": 9,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 34147,
+    "latency_ms": 56.66207
+  },
+  {
+    "prompt": "language",
+    "repeat": 9,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 9943,
+    "latency_ms": 59.30735
+  },
+  {
+    "prompt": "language",
+    "repeat": 9,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 13676,
+    "latency_ms": 58.972026
+  },
+  {
+    "prompt": "language",
+    "repeat": 9,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 32,
+    "latency_ms": 56.992033
+  },
+  {
+    "prompt": "language",
+    "repeat": 9,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 0,
+    "latency_ms": 53.267772
+  },
+  {
+    "prompt": "history",
+    "repeat": 0,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 21,
+    "token_id": 35,
+    "latency_ms": 104.031935
+  },
+  {
+    "prompt": "history",
+    "repeat": 0,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 32,
+    "latency_ms": 60.504596
+  },
+  {
+    "prompt": "history",
+    "repeat": 0,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 10648,
+    "latency_ms": 58.032714
+  },
+  {
+    "prompt": "history",
+    "repeat": 0,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1347,
+    "latency_ms": 64.022892
+  },
+  {
+    "prompt": "history",
+    "repeat": 0,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 11081,
+    "latency_ms": 61.090876
+  },
+  {
+    "prompt": "history",
+    "repeat": 0,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 701,
+    "latency_ms": 59.626224
+  },
+  {
+    "prompt": "history",
+    "repeat": 0,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 38795,
+    "latency_ms": 57.271106
+  },
+  {
+    "prompt": "history",
+    "repeat": 0,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 44,
+    "latency_ms": 56.890814
+  },
+  {
+    "prompt": "history",
+    "repeat": 0,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 886,
+    "latency_ms": 56.029312
+  },
+  {
+    "prompt": "history",
+    "repeat": 0,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 47703,
+    "latency_ms": 63.832196
+  },
+  {
+    "prompt": "history",
+    "repeat": 0,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1708,
+    "latency_ms": 59.782826
+  },
+  {
+    "prompt": "history",
+    "repeat": 0,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 37350,
+    "latency_ms": 59.757904
+  },
+  {
+    "prompt": "history",
+    "repeat": 0,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 318,
+    "latency_ms": 63.157289
+  },
+  {
+    "prompt": "history",
+    "repeat": 0,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 5075,
+    "latency_ms": 59.964615
+  },
+  {
+    "prompt": "history",
+    "repeat": 0,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 19908,
+    "latency_ms": 57.919723
+  },
+  {
+    "prompt": "history",
+    "repeat": 0,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 461,
+    "latency_ms": 55.081007
+  },
+  {
+    "prompt": "history",
+    "repeat": 1,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 21,
+    "token_id": 35,
+    "latency_ms": 116.553969
+  },
+  {
+    "prompt": "history",
+    "repeat": 1,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 32,
+    "latency_ms": 60.989679
+  },
+  {
+    "prompt": "history",
+    "repeat": 1,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 10648,
+    "latency_ms": 66.190742
+  },
+  {
+    "prompt": "history",
+    "repeat": 1,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1347,
+    "latency_ms": 68.067798
+  },
+  {
+    "prompt": "history",
+    "repeat": 1,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 11081,
+    "latency_ms": 69.1574
+  },
+  {
+    "prompt": "history",
+    "repeat": 1,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 701,
+    "latency_ms": 59.593709
+  },
+  {
+    "prompt": "history",
+    "repeat": 1,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 38795,
+    "latency_ms": 56.610516
+  },
+  {
+    "prompt": "history",
+    "repeat": 1,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 44,
+    "latency_ms": 57.135827
+  },
+  {
+    "prompt": "history",
+    "repeat": 1,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 886,
+    "latency_ms": 61.596113
+  },
+  {
+    "prompt": "history",
+    "repeat": 1,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 47703,
+    "latency_ms": 59.10286
+  },
+  {
+    "prompt": "history",
+    "repeat": 1,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1708,
+    "latency_ms": 57.415841
+  },
+  {
+    "prompt": "history",
+    "repeat": 1,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 37350,
+    "latency_ms": 57.429369
+  },
+  {
+    "prompt": "history",
+    "repeat": 1,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 318,
+    "latency_ms": 56.723172
+  },
+  {
+    "prompt": "history",
+    "repeat": 1,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 5075,
+    "latency_ms": 57.610232
+  },
+  {
+    "prompt": "history",
+    "repeat": 1,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 19908,
+    "latency_ms": 57.018784
+  },
+  {
+    "prompt": "history",
+    "repeat": 1,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 461,
+    "latency_ms": 56.091962
+  },
+  {
+    "prompt": "history",
+    "repeat": 2,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 21,
+    "token_id": 35,
+    "latency_ms": 103.243107
+  },
+  {
+    "prompt": "history",
+    "repeat": 2,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 32,
+    "latency_ms": 56.904803
+  },
+  {
+    "prompt": "history",
+    "repeat": 2,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 10648,
+    "latency_ms": 58.989948
+  },
+  {
+    "prompt": "history",
+    "repeat": 2,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1347,
+    "latency_ms": 60.321413
+  },
+  {
+    "prompt": "history",
+    "repeat": 2,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 11081,
+    "latency_ms": 57.80434
+  },
+  {
+    "prompt": "history",
+    "repeat": 2,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 701,
+    "latency_ms": 58.280062
+  },
+  {
+    "prompt": "history",
+    "repeat": 2,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 38795,
+    "latency_ms": 57.426365
+  },
+  {
+    "prompt": "history",
+    "repeat": 2,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 44,
+    "latency_ms": 58.338142
+  },
+  {
+    "prompt": "history",
+    "repeat": 2,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 886,
+    "latency_ms": 55.760528
+  },
+  {
+    "prompt": "history",
+    "repeat": 2,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 47703,
+    "latency_ms": 55.618827
+  },
+  {
+    "prompt": "history",
+    "repeat": 2,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1708,
+    "latency_ms": 54.126361
+  },
+  {
+    "prompt": "history",
+    "repeat": 2,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 37350,
+    "latency_ms": 55.514789
+  },
+  {
+    "prompt": "history",
+    "repeat": 2,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 318,
+    "latency_ms": 55.577432
+  },
+  {
+    "prompt": "history",
+    "repeat": 2,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 5075,
+    "latency_ms": 55.287153
+  },
+  {
+    "prompt": "history",
+    "repeat": 2,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 19908,
+    "latency_ms": 57.92186
+  },
+  {
+    "prompt": "history",
+    "repeat": 2,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 461,
+    "latency_ms": 54.844492
+  },
+  {
+    "prompt": "history",
+    "repeat": 3,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 21,
+    "token_id": 35,
+    "latency_ms": 103.397651
+  },
+  {
+    "prompt": "history",
+    "repeat": 3,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 32,
+    "latency_ms": 53.729398
+  },
+  {
+    "prompt": "history",
+    "repeat": 3,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 10648,
+    "latency_ms": 54.513624
+  },
+  {
+    "prompt": "history",
+    "repeat": 3,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1347,
+    "latency_ms": 55.547259
+  },
+  {
+    "prompt": "history",
+    "repeat": 3,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 11081,
+    "latency_ms": 52.803014
+  },
+  {
+    "prompt": "history",
+    "repeat": 3,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 701,
+    "latency_ms": 55.200189
+  },
+  {
+    "prompt": "history",
+    "repeat": 3,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 38795,
+    "latency_ms": 53.426989
+  },
+  {
+    "prompt": "history",
+    "repeat": 3,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 44,
+    "latency_ms": 55.964981
+  },
+  {
+    "prompt": "history",
+    "repeat": 3,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 886,
+    "latency_ms": 56.706378
+  },
+  {
+    "prompt": "history",
+    "repeat": 3,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 47703,
+    "latency_ms": 59.569595
+  },
+  {
+    "prompt": "history",
+    "repeat": 3,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1708,
+    "latency_ms": 58.178468
+  },
+  {
+    "prompt": "history",
+    "repeat": 3,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 37350,
+    "latency_ms": 57.710955
+  },
+  {
+    "prompt": "history",
+    "repeat": 3,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 318,
+    "latency_ms": 59.473579
+  },
+  {
+    "prompt": "history",
+    "repeat": 3,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 5075,
+    "latency_ms": 55.101605
+  },
+  {
+    "prompt": "history",
+    "repeat": 3,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 19908,
+    "latency_ms": 55.157852
+  },
+  {
+    "prompt": "history",
+    "repeat": 3,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 461,
+    "latency_ms": 55.502699
+  },
+  {
+    "prompt": "history",
+    "repeat": 4,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 21,
+    "token_id": 35,
+    "latency_ms": 99.918203
+  },
+  {
+    "prompt": "history",
+    "repeat": 4,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 32,
+    "latency_ms": 59.995054
+  },
+  {
+    "prompt": "history",
+    "repeat": 4,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 10648,
+    "latency_ms": 53.884977
+  },
+  {
+    "prompt": "history",
+    "repeat": 4,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1347,
+    "latency_ms": 53.723245
+  },
+  {
+    "prompt": "history",
+    "repeat": 4,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 11081,
+    "latency_ms": 55.356355
+  },
+  {
+    "prompt": "history",
+    "repeat": 4,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 701,
+    "latency_ms": 54.742543
+  },
+  {
+    "prompt": "history",
+    "repeat": 4,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 38795,
+    "latency_ms": 52.919538
+  },
+  {
+    "prompt": "history",
+    "repeat": 4,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 44,
+    "latency_ms": 54.206925
+  },
+  {
+    "prompt": "history",
+    "repeat": 4,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 886,
+    "latency_ms": 55.770643
+  },
+  {
+    "prompt": "history",
+    "repeat": 4,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 47703,
+    "latency_ms": 53.533364
+  },
+  {
+    "prompt": "history",
+    "repeat": 4,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1708,
+    "latency_ms": 55.079221
+  },
+  {
+    "prompt": "history",
+    "repeat": 4,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 37350,
+    "latency_ms": 55.617439
+  },
+  {
+    "prompt": "history",
+    "repeat": 4,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 318,
+    "latency_ms": 53.854891
+  },
+  {
+    "prompt": "history",
+    "repeat": 4,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 5075,
+    "latency_ms": 57.622349
+  },
+  {
+    "prompt": "history",
+    "repeat": 4,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 19908,
+    "latency_ms": 57.815616
+  },
+  {
+    "prompt": "history",
+    "repeat": 4,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 461,
+    "latency_ms": 53.984671
+  },
+  {
+    "prompt": "history",
+    "repeat": 5,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 21,
+    "token_id": 35,
+    "latency_ms": 106.216567
+  },
+  {
+    "prompt": "history",
+    "repeat": 5,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 32,
+    "latency_ms": 57.649057
+  },
+  {
+    "prompt": "history",
+    "repeat": 5,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 10648,
+    "latency_ms": 58.134518
+  },
+  {
+    "prompt": "history",
+    "repeat": 5,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1347,
+    "latency_ms": 56.896468
+  },
+  {
+    "prompt": "history",
+    "repeat": 5,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 11081,
+    "latency_ms": 54.097143
+  },
+  {
+    "prompt": "history",
+    "repeat": 5,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 701,
+    "latency_ms": 57.84306
+  },
+  {
+    "prompt": "history",
+    "repeat": 5,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 38795,
+    "latency_ms": 59.633553
+  },
+  {
+    "prompt": "history",
+    "repeat": 5,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 44,
+    "latency_ms": 55.909084
+  },
+  {
+    "prompt": "history",
+    "repeat": 5,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 886,
+    "latency_ms": 54.279062
+  },
+  {
+    "prompt": "history",
+    "repeat": 5,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 47703,
+    "latency_ms": 57.913933
+  },
+  {
+    "prompt": "history",
+    "repeat": 5,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1708,
+    "latency_ms": 55.535724
+  },
+  {
+    "prompt": "history",
+    "repeat": 5,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 37350,
+    "latency_ms": 58.4732
+  },
+  {
+    "prompt": "history",
+    "repeat": 5,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 318,
+    "latency_ms": 57.009491
+  },
+  {
+    "prompt": "history",
+    "repeat": 5,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 5075,
+    "latency_ms": 57.679485
+  },
+  {
+    "prompt": "history",
+    "repeat": 5,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 19908,
+    "latency_ms": 56.277553
+  },
+  {
+    "prompt": "history",
+    "repeat": 5,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 461,
+    "latency_ms": 58.64005
+  },
+  {
+    "prompt": "history",
+    "repeat": 6,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 21,
+    "token_id": 35,
+    "latency_ms": 100.320658
+  },
+  {
+    "prompt": "history",
+    "repeat": 6,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 32,
+    "latency_ms": 55.848257
+  },
+  {
+    "prompt": "history",
+    "repeat": 6,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 10648,
+    "latency_ms": 57.326769
+  },
+  {
+    "prompt": "history",
+    "repeat": 6,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1347,
+    "latency_ms": 55.610128
+  },
+  {
+    "prompt": "history",
+    "repeat": 6,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 11081,
+    "latency_ms": 54.925164
+  },
+  {
+    "prompt": "history",
+    "repeat": 6,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 701,
+    "latency_ms": 54.49006
+  },
+  {
+    "prompt": "history",
+    "repeat": 6,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 38795,
+    "latency_ms": 55.105535
+  },
+  {
+    "prompt": "history",
+    "repeat": 6,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 44,
+    "latency_ms": 61.27326
+  },
+  {
+    "prompt": "history",
+    "repeat": 6,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 886,
+    "latency_ms": 57.337938
+  },
+  {
+    "prompt": "history",
+    "repeat": 6,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 47703,
+    "latency_ms": 61.146008
+  },
+  {
+    "prompt": "history",
+    "repeat": 6,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1708,
+    "latency_ms": 60.491279
+  },
+  {
+    "prompt": "history",
+    "repeat": 6,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 37350,
+    "latency_ms": 55.584695
+  },
+  {
+    "prompt": "history",
+    "repeat": 6,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 318,
+    "latency_ms": 58.380079
+  },
+  {
+    "prompt": "history",
+    "repeat": 6,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 5075,
+    "latency_ms": 55.006125
+  },
+  {
+    "prompt": "history",
+    "repeat": 6,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 19908,
+    "latency_ms": 54.81529
+  },
+  {
+    "prompt": "history",
+    "repeat": 6,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 461,
+    "latency_ms": 54.541533
+  },
+  {
+    "prompt": "history",
+    "repeat": 7,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 21,
+    "token_id": 35,
+    "latency_ms": 101.869759
+  },
+  {
+    "prompt": "history",
+    "repeat": 7,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 32,
+    "latency_ms": 65.883882
+  },
+  {
+    "prompt": "history",
+    "repeat": 7,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 10648,
+    "latency_ms": 63.258651
+  },
+  {
+    "prompt": "history",
+    "repeat": 7,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1347,
+    "latency_ms": 61.139625
+  },
+  {
+    "prompt": "history",
+    "repeat": 7,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 11081,
+    "latency_ms": 60.186382
+  },
+  {
+    "prompt": "history",
+    "repeat": 7,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 701,
+    "latency_ms": 58.05442
+  },
+  {
+    "prompt": "history",
+    "repeat": 7,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 38795,
+    "latency_ms": 60.481626
+  },
+  {
+    "prompt": "history",
+    "repeat": 7,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 44,
+    "latency_ms": 58.534332
+  },
+  {
+    "prompt": "history",
+    "repeat": 7,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 886,
+    "latency_ms": 58.936944
+  },
+  {
+    "prompt": "history",
+    "repeat": 7,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 47703,
+    "latency_ms": 58.420864
+  },
+  {
+    "prompt": "history",
+    "repeat": 7,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1708,
+    "latency_ms": 63.59099
+  },
+  {
+    "prompt": "history",
+    "repeat": 7,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 37350,
+    "latency_ms": 61.501018
+  },
+  {
+    "prompt": "history",
+    "repeat": 7,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 318,
+    "latency_ms": 62.666757
+  },
+  {
+    "prompt": "history",
+    "repeat": 7,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 5075,
+    "latency_ms": 60.091868
+  },
+  {
+    "prompt": "history",
+    "repeat": 7,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 19908,
+    "latency_ms": 59.480187
+  },
+  {
+    "prompt": "history",
+    "repeat": 7,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 461,
+    "latency_ms": 60.288428
+  },
+  {
+    "prompt": "history",
+    "repeat": 8,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 21,
+    "token_id": 35,
+    "latency_ms": 113.52763
+  },
+  {
+    "prompt": "history",
+    "repeat": 8,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 32,
+    "latency_ms": 61.660166
+  },
+  {
+    "prompt": "history",
+    "repeat": 8,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 10648,
+    "latency_ms": 54.846658
+  },
+  {
+    "prompt": "history",
+    "repeat": 8,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1347,
+    "latency_ms": 56.117083
+  },
+  {
+    "prompt": "history",
+    "repeat": 8,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 11081,
+    "latency_ms": 54.314062
+  },
+  {
+    "prompt": "history",
+    "repeat": 8,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 701,
+    "latency_ms": 54.692541
+  },
+  {
+    "prompt": "history",
+    "repeat": 8,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 38795,
+    "latency_ms": 54.709633
+  },
+  {
+    "prompt": "history",
+    "repeat": 8,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 44,
+    "latency_ms": 54.134681
+  },
+  {
+    "prompt": "history",
+    "repeat": 8,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 886,
+    "latency_ms": 60.161392
+  },
+  {
+    "prompt": "history",
+    "repeat": 8,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 47703,
+    "latency_ms": 57.612498
+  },
+  {
+    "prompt": "history",
+    "repeat": 8,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1708,
+    "latency_ms": 56.184183
+  },
+  {
+    "prompt": "history",
+    "repeat": 8,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 37350,
+    "latency_ms": 56.848336
+  },
+  {
+    "prompt": "history",
+    "repeat": 8,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 318,
+    "latency_ms": 54.677013
+  },
+  {
+    "prompt": "history",
+    "repeat": 8,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 5075,
+    "latency_ms": 54.649474
+  },
+  {
+    "prompt": "history",
+    "repeat": 8,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 19908,
+    "latency_ms": 61.38544
+  },
+  {
+    "prompt": "history",
+    "repeat": 8,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 461,
+    "latency_ms": 69.2843
+  },
+  {
+    "prompt": "history",
+    "repeat": 9,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 21,
+    "token_id": 35,
+    "latency_ms": 125.624862
+  },
+  {
+    "prompt": "history",
+    "repeat": 9,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 32,
+    "latency_ms": 63.994849
+  },
+  {
+    "prompt": "history",
+    "repeat": 9,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 10648,
+    "latency_ms": 59.863165
+  },
+  {
+    "prompt": "history",
+    "repeat": 9,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1347,
+    "latency_ms": 71.059188
+  },
+  {
+    "prompt": "history",
+    "repeat": 9,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 11081,
+    "latency_ms": 63.304925
+  },
+  {
+    "prompt": "history",
+    "repeat": 9,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 701,
+    "latency_ms": 81.193518
+  },
+  {
+    "prompt": "history",
+    "repeat": 9,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 38795,
+    "latency_ms": 72.719772
+  },
+  {
+    "prompt": "history",
+    "repeat": 9,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 44,
+    "latency_ms": 61.758414
+  },
+  {
+    "prompt": "history",
+    "repeat": 9,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 886,
+    "latency_ms": 60.341999
+  },
+  {
+    "prompt": "history",
+    "repeat": 9,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 47703,
+    "latency_ms": 56.663156
+  },
+  {
+    "prompt": "history",
+    "repeat": 9,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1708,
+    "latency_ms": 57.624851
+  },
+  {
+    "prompt": "history",
+    "repeat": 9,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 37350,
+    "latency_ms": 55.108735
+  },
+  {
+    "prompt": "history",
+    "repeat": 9,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 318,
+    "latency_ms": 54.142768
+  },
+  {
+    "prompt": "history",
+    "repeat": 9,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 5075,
+    "latency_ms": 61.415982
+  },
+  {
+    "prompt": "history",
+    "repeat": 9,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 19908,
+    "latency_ms": 58.549983
+  },
+  {
+    "prompt": "history",
+    "repeat": 9,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 461,
+    "latency_ms": 56.89719
+  },
+  {
+    "prompt": "general",
+    "repeat": 0,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 19,
+    "token_id": 35,
+    "latency_ms": 111.149295
+  },
+  {
+    "prompt": "general",
+    "repeat": 0,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 32,
+    "latency_ms": 79.317876
+  },
+  {
+    "prompt": "general",
+    "repeat": 0,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1756,
+    "latency_ms": 61.912269
+  },
+  {
+    "prompt": "general",
+    "repeat": 0,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 11035,
+    "latency_ms": 59.913699
+  },
+  {
+    "prompt": "general",
+    "repeat": 0,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 7645,
+    "latency_ms": 61.564703
+  },
+  {
+    "prompt": "general",
+    "repeat": 0,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3528,
+    "latency_ms": 58.761201
+  },
+  {
+    "prompt": "general",
+    "repeat": 0,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 44,
+    "latency_ms": 61.094715
+  },
+  {
+    "prompt": "general",
+    "repeat": 0,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 9125,
+    "latency_ms": 56.97266
+  },
+  {
+    "prompt": "general",
+    "repeat": 0,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 805,
+    "latency_ms": 54.258588
+  },
+  {
+    "prompt": "general",
+    "repeat": 0,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 6916,
+    "latency_ms": 58.624806
+  },
+  {
+    "prompt": "general",
+    "repeat": 0,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 844,
+    "latency_ms": 61.765199
+  },
+  {
+    "prompt": "general",
+    "repeat": 0,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2637,
+    "latency_ms": 57.138544
+  },
+  {
+    "prompt": "general",
+    "repeat": 0,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 372,
+    "latency_ms": 54.848581
+  },
+  {
+    "prompt": "general",
+    "repeat": 0,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 7350,
+    "latency_ms": 55.279868
+  },
+  {
+    "prompt": "general",
+    "repeat": 0,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 322,
+    "latency_ms": 52.894791
+  },
+  {
+    "prompt": "general",
+    "repeat": 0,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2898,
+    "latency_ms": 55.392073
+  },
+  {
+    "prompt": "general",
+    "repeat": 1,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 19,
+    "token_id": 35,
+    "latency_ms": 97.111145
+  },
+  {
+    "prompt": "general",
+    "repeat": 1,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 32,
+    "latency_ms": 55.631574
+  },
+  {
+    "prompt": "general",
+    "repeat": 1,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1756,
+    "latency_ms": 56.728843
+  },
+  {
+    "prompt": "general",
+    "repeat": 1,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 11035,
+    "latency_ms": 55.462535
+  },
+  {
+    "prompt": "general",
+    "repeat": 1,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 7645,
+    "latency_ms": 54.78509
+  },
+  {
+    "prompt": "general",
+    "repeat": 1,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3528,
+    "latency_ms": 57.620721
+  },
+  {
+    "prompt": "general",
+    "repeat": 1,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 44,
+    "latency_ms": 58.59159
+  },
+  {
+    "prompt": "general",
+    "repeat": 1,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 9125,
+    "latency_ms": 54.821078
+  },
+  {
+    "prompt": "general",
+    "repeat": 1,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 805,
+    "latency_ms": 61.703591
+  },
+  {
+    "prompt": "general",
+    "repeat": 1,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 6916,
+    "latency_ms": 61.633023
+  },
+  {
+    "prompt": "general",
+    "repeat": 1,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 844,
+    "latency_ms": 57.47717
+  },
+  {
+    "prompt": "general",
+    "repeat": 1,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2637,
+    "latency_ms": 55.758742
+  },
+  {
+    "prompt": "general",
+    "repeat": 1,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 372,
+    "latency_ms": 56.391975
+  },
+  {
+    "prompt": "general",
+    "repeat": 1,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 7350,
+    "latency_ms": 55.785922
+  },
+  {
+    "prompt": "general",
+    "repeat": 1,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 322,
+    "latency_ms": 56.746212
+  },
+  {
+    "prompt": "general",
+    "repeat": 1,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2898,
+    "latency_ms": 54.259215
+  },
+  {
+    "prompt": "general",
+    "repeat": 2,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 19,
+    "token_id": 35,
+    "latency_ms": 97.795822
+  },
+  {
+    "prompt": "general",
+    "repeat": 2,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 32,
+    "latency_ms": 52.588126
+  },
+  {
+    "prompt": "general",
+    "repeat": 2,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1756,
+    "latency_ms": 52.956896
+  },
+  {
+    "prompt": "general",
+    "repeat": 2,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 11035,
+    "latency_ms": 55.808173
+  },
+  {
+    "prompt": "general",
+    "repeat": 2,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 7645,
+    "latency_ms": 56.75718
+  },
+  {
+    "prompt": "general",
+    "repeat": 2,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3528,
+    "latency_ms": 55.166489
+  },
+  {
+    "prompt": "general",
+    "repeat": 2,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 44,
+    "latency_ms": 55.762725
+  },
+  {
+    "prompt": "general",
+    "repeat": 2,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 9125,
+    "latency_ms": 57.273742
+  },
+  {
+    "prompt": "general",
+    "repeat": 2,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 805,
+    "latency_ms": 54.158533
+  },
+  {
+    "prompt": "general",
+    "repeat": 2,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 6916,
+    "latency_ms": 57.652133
+  },
+  {
+    "prompt": "general",
+    "repeat": 2,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 844,
+    "latency_ms": 54.113601
+  },
+  {
+    "prompt": "general",
+    "repeat": 2,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2637,
+    "latency_ms": 55.426639
+  },
+  {
+    "prompt": "general",
+    "repeat": 2,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 372,
+    "latency_ms": 55.740794
+  },
+  {
+    "prompt": "general",
+    "repeat": 2,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 7350,
+    "latency_ms": 53.8528
+  },
+  {
+    "prompt": "general",
+    "repeat": 2,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 322,
+    "latency_ms": 55.979268
+  },
+  {
+    "prompt": "general",
+    "repeat": 2,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2898,
+    "latency_ms": 53.747445
+  },
+  {
+    "prompt": "general",
+    "repeat": 3,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 19,
+    "token_id": 35,
+    "latency_ms": 100.110362
+  },
+  {
+    "prompt": "general",
+    "repeat": 3,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 32,
+    "latency_ms": 56.515253
+  },
+  {
+    "prompt": "general",
+    "repeat": 3,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1756,
+    "latency_ms": 58.176998
+  },
+  {
+    "prompt": "general",
+    "repeat": 3,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 11035,
+    "latency_ms": 56.990261
+  },
+  {
+    "prompt": "general",
+    "repeat": 3,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 7645,
+    "latency_ms": 55.441053
+  },
+  {
+    "prompt": "general",
+    "repeat": 3,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3528,
+    "latency_ms": 54.960861
+  },
+  {
+    "prompt": "general",
+    "repeat": 3,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 44,
+    "latency_ms": 54.032794
+  },
+  {
+    "prompt": "general",
+    "repeat": 3,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 9125,
+    "latency_ms": 54.268938
+  },
+  {
+    "prompt": "general",
+    "repeat": 3,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 805,
+    "latency_ms": 54.217907
+  },
+  {
+    "prompt": "general",
+    "repeat": 3,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 6916,
+    "latency_ms": 54.596068
+  },
+  {
+    "prompt": "general",
+    "repeat": 3,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 844,
+    "latency_ms": 52.53079
+  },
+  {
+    "prompt": "general",
+    "repeat": 3,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2637,
+    "latency_ms": 52.981517
+  },
+  {
+    "prompt": "general",
+    "repeat": 3,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 372,
+    "latency_ms": 53.453549
+  },
+  {
+    "prompt": "general",
+    "repeat": 3,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 7350,
+    "latency_ms": 57.150116
+  },
+  {
+    "prompt": "general",
+    "repeat": 3,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 322,
+    "latency_ms": 53.780792
+  },
+  {
+    "prompt": "general",
+    "repeat": 3,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2898,
+    "latency_ms": 56.779455
+  },
+  {
+    "prompt": "general",
+    "repeat": 4,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 19,
+    "token_id": 35,
+    "latency_ms": 94.946337
+  },
+  {
+    "prompt": "general",
+    "repeat": 4,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 32,
+    "latency_ms": 59.457835
+  },
+  {
+    "prompt": "general",
+    "repeat": 4,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1756,
+    "latency_ms": 57.403495
+  },
+  {
+    "prompt": "general",
+    "repeat": 4,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 11035,
+    "latency_ms": 55.401373
+  },
+  {
+    "prompt": "general",
+    "repeat": 4,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 7645,
+    "latency_ms": 53.94952
+  },
+  {
+    "prompt": "general",
+    "repeat": 4,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3528,
+    "latency_ms": 53.996322
+  },
+  {
+    "prompt": "general",
+    "repeat": 4,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 44,
+    "latency_ms": 57.058667
+  },
+  {
+    "prompt": "general",
+    "repeat": 4,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 9125,
+    "latency_ms": 56.139581
+  },
+  {
+    "prompt": "general",
+    "repeat": 4,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 805,
+    "latency_ms": 58.374921
+  },
+  {
+    "prompt": "general",
+    "repeat": 4,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 6916,
+    "latency_ms": 59.259217
+  },
+  {
+    "prompt": "general",
+    "repeat": 4,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 844,
+    "latency_ms": 58.927631
+  },
+  {
+    "prompt": "general",
+    "repeat": 4,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2637,
+    "latency_ms": 56.710775
+  },
+  {
+    "prompt": "general",
+    "repeat": 4,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 372,
+    "latency_ms": 55.693795
+  },
+  {
+    "prompt": "general",
+    "repeat": 4,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 7350,
+    "latency_ms": 59.425065
+  },
+  {
+    "prompt": "general",
+    "repeat": 4,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 322,
+    "latency_ms": 57.108776
+  },
+  {
+    "prompt": "general",
+    "repeat": 4,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2898,
+    "latency_ms": 56.054606
+  },
+  {
+    "prompt": "general",
+    "repeat": 5,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 19,
+    "token_id": 35,
+    "latency_ms": 102.303877
+  },
+  {
+    "prompt": "general",
+    "repeat": 5,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 32,
+    "latency_ms": 64.255949
+  },
+  {
+    "prompt": "general",
+    "repeat": 5,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1756,
+    "latency_ms": 55.737383
+  },
+  {
+    "prompt": "general",
+    "repeat": 5,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 11035,
+    "latency_ms": 57.311042
+  },
+  {
+    "prompt": "general",
+    "repeat": 5,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 7645,
+    "latency_ms": 56.113461
+  },
+  {
+    "prompt": "general",
+    "repeat": 5,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3528,
+    "latency_ms": 53.930162
+  },
+  {
+    "prompt": "general",
+    "repeat": 5,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 44,
+    "latency_ms": 54.429109
+  },
+  {
+    "prompt": "general",
+    "repeat": 5,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 9125,
+    "latency_ms": 55.159515
+  },
+  {
+    "prompt": "general",
+    "repeat": 5,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 805,
+    "latency_ms": 54.528036
+  },
+  {
+    "prompt": "general",
+    "repeat": 5,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 6916,
+    "latency_ms": 53.038486
+  },
+  {
+    "prompt": "general",
+    "repeat": 5,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 844,
+    "latency_ms": 54.339848
+  },
+  {
+    "prompt": "general",
+    "repeat": 5,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2637,
+    "latency_ms": 55.776228
+  },
+  {
+    "prompt": "general",
+    "repeat": 5,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 372,
+    "latency_ms": 60.226139
+  },
+  {
+    "prompt": "general",
+    "repeat": 5,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 7350,
+    "latency_ms": 57.241253
+  },
+  {
+    "prompt": "general",
+    "repeat": 5,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 322,
+    "latency_ms": 57.906061
+  },
+  {
+    "prompt": "general",
+    "repeat": 5,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2898,
+    "latency_ms": 54.704958
+  },
+  {
+    "prompt": "general",
+    "repeat": 6,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 19,
+    "token_id": 35,
+    "latency_ms": 101.559304
+  },
+  {
+    "prompt": "general",
+    "repeat": 6,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 32,
+    "latency_ms": 57.714064
+  },
+  {
+    "prompt": "general",
+    "repeat": 6,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1756,
+    "latency_ms": 56.96784
+  },
+  {
+    "prompt": "general",
+    "repeat": 6,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 11035,
+    "latency_ms": 55.465756
+  },
+  {
+    "prompt": "general",
+    "repeat": 6,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 7645,
+    "latency_ms": 55.848527
+  },
+  {
+    "prompt": "general",
+    "repeat": 6,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3528,
+    "latency_ms": 59.025319
+  },
+  {
+    "prompt": "general",
+    "repeat": 6,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 44,
+    "latency_ms": 55.963245
+  },
+  {
+    "prompt": "general",
+    "repeat": 6,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 9125,
+    "latency_ms": 56.499042
+  },
+  {
+    "prompt": "general",
+    "repeat": 6,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 805,
+    "latency_ms": 55.658293
+  },
+  {
+    "prompt": "general",
+    "repeat": 6,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 6916,
+    "latency_ms": 56.528079
+  },
+  {
+    "prompt": "general",
+    "repeat": 6,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 844,
+    "latency_ms": 54.520639
+  },
+  {
+    "prompt": "general",
+    "repeat": 6,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2637,
+    "latency_ms": 56.727205
+  },
+  {
+    "prompt": "general",
+    "repeat": 6,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 372,
+    "latency_ms": 58.098175
+  },
+  {
+    "prompt": "general",
+    "repeat": 6,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 7350,
+    "latency_ms": 53.375081
+  },
+  {
+    "prompt": "general",
+    "repeat": 6,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 322,
+    "latency_ms": 54.687498
+  },
+  {
+    "prompt": "general",
+    "repeat": 6,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2898,
+    "latency_ms": 57.934141
+  },
+  {
+    "prompt": "general",
+    "repeat": 7,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 19,
+    "token_id": 35,
+    "latency_ms": 95.111545
+  },
+  {
+    "prompt": "general",
+    "repeat": 7,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 32,
+    "latency_ms": 55.519184
+  },
+  {
+    "prompt": "general",
+    "repeat": 7,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1756,
+    "latency_ms": 53.854342
+  },
+  {
+    "prompt": "general",
+    "repeat": 7,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 11035,
+    "latency_ms": 53.166733
+  },
+  {
+    "prompt": "general",
+    "repeat": 7,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 7645,
+    "latency_ms": 55.482081
+  },
+  {
+    "prompt": "general",
+    "repeat": 7,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3528,
+    "latency_ms": 58.342103
+  },
+  {
+    "prompt": "general",
+    "repeat": 7,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 44,
+    "latency_ms": 56.684269
+  },
+  {
+    "prompt": "general",
+    "repeat": 7,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 9125,
+    "latency_ms": 58.136459
+  },
+  {
+    "prompt": "general",
+    "repeat": 7,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 805,
+    "latency_ms": 55.609734
+  },
+  {
+    "prompt": "general",
+    "repeat": 7,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 6916,
+    "latency_ms": 56.42583
+  },
+  {
+    "prompt": "general",
+    "repeat": 7,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 844,
+    "latency_ms": 57.374771
+  },
+  {
+    "prompt": "general",
+    "repeat": 7,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2637,
+    "latency_ms": 57.666591
+  },
+  {
+    "prompt": "general",
+    "repeat": 7,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 372,
+    "latency_ms": 54.385824
+  },
+  {
+    "prompt": "general",
+    "repeat": 7,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 7350,
+    "latency_ms": 53.936171
+  },
+  {
+    "prompt": "general",
+    "repeat": 7,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 322,
+    "latency_ms": 55.515738
+  },
+  {
+    "prompt": "general",
+    "repeat": 7,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2898,
+    "latency_ms": 52.930613
+  },
+  {
+    "prompt": "general",
+    "repeat": 8,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 19,
+    "token_id": 35,
+    "latency_ms": 95.571339
+  },
+  {
+    "prompt": "general",
+    "repeat": 8,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 32,
+    "latency_ms": 54.24548
+  },
+  {
+    "prompt": "general",
+    "repeat": 8,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1756,
+    "latency_ms": 57.386082
+  },
+  {
+    "prompt": "general",
+    "repeat": 8,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 11035,
+    "latency_ms": 53.561734
+  },
+  {
+    "prompt": "general",
+    "repeat": 8,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 7645,
+    "latency_ms": 53.891171
+  },
+  {
+    "prompt": "general",
+    "repeat": 8,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3528,
+    "latency_ms": 53.961462
+  },
+  {
+    "prompt": "general",
+    "repeat": 8,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 44,
+    "latency_ms": 55.613688
+  },
+  {
+    "prompt": "general",
+    "repeat": 8,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 9125,
+    "latency_ms": 55.570062
+  },
+  {
+    "prompt": "general",
+    "repeat": 8,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 805,
+    "latency_ms": 56.265389
+  },
+  {
+    "prompt": "general",
+    "repeat": 8,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 6916,
+    "latency_ms": 53.895686
+  },
+  {
+    "prompt": "general",
+    "repeat": 8,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 844,
+    "latency_ms": 56.726913
+  },
+  {
+    "prompt": "general",
+    "repeat": 8,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2637,
+    "latency_ms": 59.503686
+  },
+  {
+    "prompt": "general",
+    "repeat": 8,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 372,
+    "latency_ms": 57.246187
+  },
+  {
+    "prompt": "general",
+    "repeat": 8,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 7350,
+    "latency_ms": 55.543306
+  },
+  {
+    "prompt": "general",
+    "repeat": 8,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 322,
+    "latency_ms": 56.853076
+  },
+  {
+    "prompt": "general",
+    "repeat": 8,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2898,
+    "latency_ms": 55.991828
+  },
+  {
+    "prompt": "general",
+    "repeat": 9,
+    "step": 0,
+    "phase": "prefill",
+    "input_tokens": 19,
+    "token_id": 35,
+    "latency_ms": 93.188445
+  },
+  {
+    "prompt": "general",
+    "repeat": 9,
+    "step": 1,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 32,
+    "latency_ms": 53.213105
+  },
+  {
+    "prompt": "general",
+    "repeat": 9,
+    "step": 2,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 1756,
+    "latency_ms": 53.831973
+  },
+  {
+    "prompt": "general",
+    "repeat": 9,
+    "step": 3,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 11035,
+    "latency_ms": 55.31497
+  },
+  {
+    "prompt": "general",
+    "repeat": 9,
+    "step": 4,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 7645,
+    "latency_ms": 57.795319
+  },
+  {
+    "prompt": "general",
+    "repeat": 9,
+    "step": 5,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 3528,
+    "latency_ms": 55.409317
+  },
+  {
+    "prompt": "general",
+    "repeat": 9,
+    "step": 6,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 44,
+    "latency_ms": 57.136115
+  },
+  {
+    "prompt": "general",
+    "repeat": 9,
+    "step": 7,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 9125,
+    "latency_ms": 55.925726
+  },
+  {
+    "prompt": "general",
+    "repeat": 9,
+    "step": 8,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 805,
+    "latency_ms": 56.930715
+  },
+  {
+    "prompt": "general",
+    "repeat": 9,
+    "step": 9,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 6916,
+    "latency_ms": 58.229905
+  },
+  {
+    "prompt": "general",
+    "repeat": 9,
+    "step": 10,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 844,
+    "latency_ms": 54.914788
+  },
+  {
+    "prompt": "general",
+    "repeat": 9,
+    "step": 11,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2637,
+    "latency_ms": 57.881532
+  },
+  {
+    "prompt": "general",
+    "repeat": 9,
+    "step": 12,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 372,
+    "latency_ms": 54.502048
+  },
+  {
+    "prompt": "general",
+    "repeat": 9,
+    "step": 13,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 7350,
+    "latency_ms": 55.191711
+  },
+  {
+    "prompt": "general",
+    "repeat": 9,
+    "step": 14,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 322,
+    "latency_ms": 53.758373
+  },
+  {
+    "prompt": "general",
+    "repeat": 9,
+    "step": 15,
+    "phase": "decode",
+    "input_tokens": 1,
+    "token_id": 2898,
+    "latency_ms": 53.713853
+  }
+]

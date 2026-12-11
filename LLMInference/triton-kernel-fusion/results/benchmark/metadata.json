@@ -1,0 +1,16 @@
+{
+  "torch": "2.8.0+cu128",
+  "triton": "3.4.0",
+  "cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 3080 Ti",
+  "seed": 42,
+  "warmup": 50,
+  "repeats": 200,
+  "chunk": 20,
+  "epsilon": 1e-06,
+  "timer": "CUDA events, microseconds, eager submission, no CUDA graphs",
+  "compiled": "inductor/fullgraph/static; reference expression; reset per shape",
+  "native": "F.rms_norm with FP32 inputs and weights then output cast",
+  "inputs": "same contiguous random normal tensors for all methods within shape",
+  "torch_tf32_matmul": false
+}

@@ -1,0 +1,22 @@
+{
+  "model": "ibm-granite/granite-3.0-1b-a400m-instruct",
+  "revision": "ffec3c35bdfd97a06f0b4cd5fcc92cd9b1584445",
+  "torch_version": "2.8.0+cu128",
+  "transformers_version": "4.57.3",
+  "gpu": "NVIDIA GeForce RTX 3080 Ti",
+  "dtype": "torch.bfloat16",
+  "attention": "sdpa",
+  "layers": 24,
+  "experts": 32,
+  "top_k": 8,
+  "batch_size": 1,
+  "max_new_tokens": 16,
+  "parameters": 1334628352,
+  "router_source_sha256": "6a56e3c0db488def5dbd8eb193fa659723fcb0bca9f236138417f0aa7ca80039",
+  "measurement": "actual_dispatch_hook",
+  "generation": "greedy_stop_eos",
+  "timing_measured": false,
+  "router_calls": 2304,
+  "total_assignments": 43968,
+  "validation": "PASS"
+}

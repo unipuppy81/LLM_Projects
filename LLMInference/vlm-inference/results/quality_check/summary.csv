@@ -1,0 +1,13 @@
+size,image_count,variant,repeats,correct,expected_prefix,eos_reached,reached_limit,unique_sequences
+224,1,original,3,3,3,3,0,1
+224,1,count_specific,3,3,3,3,0,1
+448,1,original,3,3,3,3,0,1
+448,1,count_specific,3,3,3,3,0,1
+672,1,original,3,3,3,3,0,1
+672,1,count_specific,3,3,3,3,0,1
+896,1,original,3,0,3,0,3,1
+896,1,count_specific,3,3,3,3,0,1
+448,2,original,3,3,3,3,0,1
+448,2,count_specific,3,3,3,3,0,1
+448,4,original,3,3,3,3,0,1
+448,4,count_specific,3,3,3,3,0,1

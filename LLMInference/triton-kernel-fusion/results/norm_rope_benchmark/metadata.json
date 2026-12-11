@@ -1,0 +1,38 @@
+{
+  "torch": "2.8.0+cu128",
+  "triton": "3.4.0",
+  "transformers": "4.57.3",
+  "cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 3080 Ti",
+  "seed": 42,
+  "warmup": 50,
+  "repeats": 200,
+  "chunk": 20,
+  "epsilon": 1e-06,
+  "head_dim": 128,
+  "q_heads": 16,
+  "k_heads": 8,
+  "rope_theta": 1000000.0,
+  "rows": [
+    1,
+    16,
+    128,
+    512,
+    2048,
+    4096
+  ],
+  "dtype": "all",
+  "methods": [
+    "torch_eager",
+    "torch_native_fp32",
+    "torch_compiled",
+    "triton_unfused_alloc",
+    "triton_fused_alloc",
+    "triton_unfused_prealloc",
+    "triton_fused_prealloc"
+  ],
+  "weights": "synthetic near one; no checkpoint",
+  "layout": "contiguous token-major Q/K, batch=1; no attention or projection",
+  "timer": "CUDA events, microseconds, eager submission, no CUDA graphs",
+  "rounding": "Qwen3 eager rounding; Triton FMA disabled"
+}

@@ -1,0 +1,578 @@
+[
+  {
+    "experiment": "residual",
+    "dtype": "float32",
+    "rows": 1,
+    "dimension": 1536,
+    "prealloc_speedup": 1.4193548689946212,
+    "alloc_speedup": 1.4324323633400695
+  },
+  {
+    "experiment": "residual",
+    "dtype": "float32",
+    "rows": 16,
+    "dimension": 1536,
+    "prealloc_speedup": 1.910760051371864,
+    "alloc_speedup": 1.6782670785740579
+  },
+  {
+    "experiment": "residual",
+    "dtype": "float32",
+    "rows": 128,
+    "dimension": 1536,
+    "prealloc_speedup": 1.4062500248689958,
+    "alloc_speedup": 1.4411763982063053
+  },
+  {
+    "experiment": "residual",
+    "dtype": "float32",
+    "rows": 512,
+    "dimension": 1536,
+    "prealloc_speedup": 1.4033924838157863,
+    "alloc_speedup": 0.9808538305251212
+  },
+  {
+    "experiment": "residual",
+    "dtype": "float32",
+    "rows": 2048,
+    "dimension": 1536,
+    "prealloc_speedup": 1.2812499822364316,
+    "alloc_speedup": 1.2812499822364316
+  },
+  {
+    "experiment": "residual",
+    "dtype": "float32",
+    "rows": 4096,
+    "dimension": 1536,
+    "prealloc_speedup": 1.257936510686303,
+    "alloc_speedup": 1.2639999022111343
+  },
+  {
+    "experiment": "residual",
+    "dtype": "float32",
+    "rows": 1,
+    "dimension": 4096,
+    "prealloc_speedup": 1.6220967240219104,
+    "alloc_speedup": 1.6093849754046137
+  },
+  {
+    "experiment": "residual",
+    "dtype": "float32",
+    "rows": 16,
+    "dimension": 4096,
+    "prealloc_speedup": 1.2881155170708847,
+    "alloc_speedup": 1.578947361702717
+  },
+  {
+    "experiment": "residual",
+    "dtype": "float32",
+    "rows": 128,
+    "dimension": 4096,
+    "prealloc_speedup": 1.2481248156670084,
+    "alloc_speedup": 1.2777777609352838
+  },
+  {
+    "experiment": "residual",
+    "dtype": "float32",
+    "rows": 512,
+    "dimension": 4096,
+    "prealloc_speedup": 1.25,
+    "alloc_speedup": 1.2562500022737368
+  },
+  {
+    "experiment": "residual",
+    "dtype": "float32",
+    "rows": 2048,
+    "dimension": 4096,
+    "prealloc_speedup": 1.259036191577895,
+    "alloc_speedup": 1.259036191577895
+  },
+  {
+    "experiment": "residual",
+    "dtype": "float32",
+    "rows": 4096,
+    "dimension": 4096,
+    "prealloc_speedup": 1.3538011260458762,
+    "alloc_speedup": 1.3008850226104145
+  },
+  {
+    "experiment": "residual",
+    "dtype": "float32",
+    "rows": 1,
+    "dimension": 8192,
+    "prealloc_speedup": 1.6772413883171902,
+    "alloc_speedup": 1.5063291162557146
+  },
+  {
+    "experiment": "residual",
+    "dtype": "float32",
+    "rows": 16,
+    "dimension": 8192,
+    "prealloc_speedup": 1.3589153858574003,
+    "alloc_speedup": 1.4316963780387906
+  },
+  {
+    "experiment": "residual",
+    "dtype": "float32",
+    "rows": 128,
+    "dimension": 8192,
+    "prealloc_speedup": 1.2380952339705456,
+    "alloc_speedup": 1.25
+  },
+  {
+    "experiment": "residual",
+    "dtype": "float32",
+    "rows": 512,
+    "dimension": 8192,
+    "prealloc_speedup": 1.2558139554559107,
+    "alloc_speedup": 1.3255814209268386
+  },
+  {
+    "experiment": "residual",
+    "dtype": "float32",
+    "rows": 2048,
+    "dimension": 8192,
+    "prealloc_speedup": 1.175572562330149,
+    "alloc_speedup": 1.1455223721214267
+  },
+  {
+    "experiment": "residual",
+    "dtype": "float32",
+    "rows": 4096,
+    "dimension": 8192,
+    "prealloc_speedup": 1.2717791014287052,
+    "alloc_speedup": 1.2458064385782641
+  },
+  {
+    "experiment": "residual",
+    "dtype": "float16",
+    "rows": 1,
+    "dimension": 1536,
+    "prealloc_speedup": 1.3030302930083228,
+    "alloc_speedup": 1.413886406563263
+  },
+  {
+    "experiment": "residual",
+    "dtype": "float16",
+    "rows": 16,
+    "dimension": 1536,
+    "prealloc_speedup": 1.3333333333333333,
+    "alloc_speedup": 1.4411763982063053
+  },
+  {
+    "experiment": "residual",
+    "dtype": "float16",
+    "rows": 128,
+    "dimension": 1536,
+    "prealloc_speedup": 1.3823529569116728,
+    "alloc_speedup": 1.4411763982063053
+  },
+  {
+    "experiment": "residual",
+    "dtype": "float16",
+    "rows": 512,
+    "dimension": 1536,
+    "prealloc_speedup": 1.1578947973071296,
+    "alloc_speedup": 1.1395348463376975
+  },
+  {
+    "experiment": "residual",
+    "dtype": "float16",
+    "rows": 2048,
+    "dimension": 1536,
+    "prealloc_speedup": 1.2580644896297066,
+    "alloc_speedup": 1.2539682264703036
+  },
+  {
+    "experiment": "residual",
+    "dtype": "float16",
+    "rows": 4096,
+    "dimension": 1536,
+    "prealloc_speedup": 1.2923076785307313,
+    "alloc_speedup": 1.2923076785307313
+  },
+  {
+    "experiment": "residual",
+    "dtype": "float16",
+    "rows": 1,
+    "dimension": 4096,
+    "prealloc_speedup": 1.5536458793765038,
+    "alloc_speedup": 1.6797900246427715
+  },
+  {
+    "experiment": "residual",
+    "dtype": "float16",
+    "rows": 16,
+    "dimension": 4096,
+    "prealloc_speedup": 1.4273461476336617,
+    "alloc_speedup": 1.6571428541730786
+  },
+  {
+    "experiment": "residual",
+    "dtype": "float16",
+    "rows": 128,
+    "dimension": 4096,
+    "prealloc_speedup": 1.4194183961905282,
+    "alloc_speedup": 1.3706293499923934
+  },
+  {
+    "experiment": "residual",
+    "dtype": "float16",
+    "rows": 512,
+    "dimension": 4096,
+    "prealloc_speedup": 1.1190476602945447,
+    "alloc_speedup": 1.3809524263239992
+  },
+  {
+    "experiment": "residual",
+    "dtype": "float16",
+    "rows": 2048,
+    "dimension": 4096,
+    "prealloc_speedup": 1.302325599103196,
+    "alloc_speedup": 1.2906976881913745
+  },
+  {
+    "experiment": "residual",
+    "dtype": "float16",
+    "rows": 4096,
+    "dimension": 4096,
+    "prealloc_speedup": 1.3040934876267452,
+    "alloc_speedup": 1.2953215764642267
+  },
+  {
+    "experiment": "residual",
+    "dtype": "float16",
+    "rows": 1,
+    "dimension": 8192,
+    "prealloc_speedup": 1.2777777609352838,
+    "alloc_speedup": 1.4444443770744688
+  },
+  {
+    "experiment": "residual",
+    "dtype": "float16",
+    "rows": 16,
+    "dimension": 8192,
+    "prealloc_speedup": 1.3888888046764194,
+    "alloc_speedup": 1.3925764642785428
+  },
+  {
+    "experiment": "residual",
+    "dtype": "float16",
+    "rows": 128,
+    "dimension": 8192,
+    "prealloc_speedup": 1.0243902525591406,
+    "alloc_speedup": 1.0681818407312733
+  },
+  {
+    "experiment": "residual",
+    "dtype": "float16",
+    "rows": 512,
+    "dimension": 8192,
+    "prealloc_speedup": 1.311111130872971,
+    "alloc_speedup": 1.2826087059678035
+  },
+  {
+    "experiment": "residual",
+    "dtype": "float16",
+    "rows": 2048,
+    "dimension": 8192,
+    "prealloc_speedup": 1.2536442470871032,
+    "alloc_speedup": 1.2705882423434884
+  },
+  {
+    "experiment": "residual",
+    "dtype": "float16",
+    "rows": 4096,
+    "dimension": 8192,
+    "prealloc_speedup": 1.2880116646786142,
+    "alloc_speedup": 1.2606838007248264
+  },
+  {
+    "experiment": "residual",
+    "dtype": "bfloat16",
+    "rows": 1,
+    "dimension": 1536,
+    "prealloc_speedup": 1.444052462002191,
+    "alloc_speedup": 1.4037600168505184
+  },
+  {
+    "experiment": "residual",
+    "dtype": "bfloat16",
+    "rows": 16,
+    "dimension": 1536,
+    "prealloc_speedup": 1.4179254977106746,
+    "alloc_speedup": 1.3952205412263776
+  },
+  {
+    "experiment": "residual",
+    "dtype": "bfloat16",
+    "rows": 128,
+    "dimension": 1536,
+    "prealloc_speedup": 1.3769531540878432,
+    "alloc_speedup": 1.44209552283586
+  },
+  {
+    "experiment": "residual",
+    "dtype": "bfloat16",
+    "rows": 512,
+    "dimension": 1536,
+    "prealloc_speedup": 1.3714285833076856,
+    "alloc_speedup": 1.421602748942958
+  },
+  {
+    "experiment": "residual",
+    "dtype": "bfloat16",
+    "rows": 2048,
+    "dimension": 1536,
+    "prealloc_speedup": 1.2672414003985093,
+    "alloc_speedup": 1.2333334182195077
+  },
+  {
+    "experiment": "residual",
+    "dtype": "bfloat16",
+    "rows": 4096,
+    "dimension": 1536,
+    "prealloc_speedup": 1.2769230579797555,
+    "alloc_speedup": 1.2923076785307313
+  },
+  {
+    "experiment": "residual",
+    "dtype": "bfloat16",
+    "rows": 1,
+    "dimension": 4096,
+    "prealloc_speedup": 1.4000000242531927,
+    "alloc_speedup": 1.6739319503220198
+  },
+  {
+    "experiment": "residual",
+    "dtype": "bfloat16",
+    "rows": 16,
+    "dimension": 4096,
+    "prealloc_speedup": 1.448275814485415,
+    "alloc_speedup": 1.638888880467642
+  },
+  {
+    "experiment": "residual",
+    "dtype": "bfloat16",
+    "rows": 128,
+    "dimension": 4096,
+    "prealloc_speedup": 1.4083129990773302,
+    "alloc_speedup": 1.3333333333333333
+  },
+  {
+    "experiment": "residual",
+    "dtype": "bfloat16",
+    "rows": 512,
+    "dimension": 4096,
+    "prealloc_speedup": 1.3000000181898945,
+    "alloc_speedup": 1.1249999621043887
+  },
+  {
+    "experiment": "residual",
+    "dtype": "bfloat16",
+    "rows": 2048,
+    "dimension": 4096,
+    "prealloc_speedup": 1.252631541459056,
+    "alloc_speedup": 1.2840909203656368
+  },
+  {
+    "experiment": "residual",
+    "dtype": "bfloat16",
+    "rows": 4096,
+    "dimension": 4096,
+    "prealloc_speedup": 1.2814370808754467,
+    "alloc_speedup": 1.270029653089255
+  },
+  {
+    "experiment": "residual",
+    "dtype": "bfloat16",
+    "rows": 1,
+    "dimension": 8192,
+    "prealloc_speedup": 1.3989257503302888,
+    "alloc_speedup": 1.3640220648768704
+  },
+  {
+    "experiment": "residual",
+    "dtype": "bfloat16",
+    "rows": 16,
+    "dimension": 8192,
+    "prealloc_speedup": 1.3764648691185961,
+    "alloc_speedup": 1.427631637396892
+  },
+  {
+    "experiment": "residual",
+    "dtype": "bfloat16",
+    "rows": 128,
+    "dimension": 8192,
+    "prealloc_speedup": 1.2816506499202722,
+    "alloc_speedup": 1.1576388741797772
+  },
+  {
+    "experiment": "residual",
+    "dtype": "bfloat16",
+    "rows": 512,
+    "dimension": 8192,
+    "prealloc_speedup": 1.3043477641931787,
+    "alloc_speedup": 1.3043477641931787
+  },
+  {
+    "experiment": "residual",
+    "dtype": "bfloat16",
+    "rows": 2048,
+    "dimension": 8192,
+    "prealloc_speedup": 1.2571429117867856,
+    "alloc_speedup": 1.2542857470720714
+  },
+  {
+    "experiment": "residual",
+    "dtype": "bfloat16",
+    "rows": 4096,
+    "dimension": 8192,
+    "prealloc_speedup": 1.2623907227507958,
+    "alloc_speedup": 1.2116991562159054
+  },
+  {
+    "experiment": "norm_rope",
+    "dtype": "float32",
+    "rows": 1,
+    "dimension": 128,
+    "prealloc_speedup": 1.6504854547247527,
+    "alloc_speedup": 1.6037985235552323
+  },
+  {
+    "experiment": "norm_rope",
+    "dtype": "float32",
+    "rows": 16,
+    "dimension": 128,
+    "prealloc_speedup": 1.6929824219888114,
+    "alloc_speedup": 1.69041768043817
+  },
+  {
+    "experiment": "norm_rope",
+    "dtype": "float32",
+    "rows": 128,
+    "dimension": 128,
+    "prealloc_speedup": 1.6286574610381115,
+    "alloc_speedup": 1.7060380642327684
+  },
+  {
+    "experiment": "norm_rope",
+    "dtype": "float32",
+    "rows": 512,
+    "dimension": 128,
+    "prealloc_speedup": 1.6338845797619574,
+    "alloc_speedup": 1.684210553189132
+  },
+  {
+    "experiment": "norm_rope",
+    "dtype": "float32",
+    "rows": 2048,
+    "dimension": 128,
+    "prealloc_speedup": 1.3953489368979286,
+    "alloc_speedup": 1.4094487070222956
+  },
+  {
+    "experiment": "norm_rope",
+    "dtype": "float32",
+    "rows": 4096,
+    "dimension": 128,
+    "prealloc_speedup": 1.5015872674165167,
+    "alloc_speedup": 1.3988439554327812
+  },
+  {
+    "experiment": "norm_rope",
+    "dtype": "float16",
+    "rows": 1,
+    "dimension": 128,
+    "prealloc_speedup": 1.7450980909670197,
+    "alloc_speedup": 1.5909214041505884
+  },
+  {
+    "experiment": "norm_rope",
+    "dtype": "float16",
+    "rows": 16,
+    "dimension": 128,
+    "prealloc_speedup": 1.6165471262590985,
+    "alloc_speedup": 0.9628850456496757
+  },
+  {
+    "experiment": "norm_rope",
+    "dtype": "float16",
+    "rows": 128,
+    "dimension": 128,
+    "prealloc_speedup": 1.7881355279018476,
+    "alloc_speedup": 1.3163841615147476
+  },
+  {
+    "experiment": "norm_rope",
+    "dtype": "float16",
+    "rows": 512,
+    "dimension": 128,
+    "prealloc_speedup": 1.738916270106061,
+    "alloc_speedup": 1.8367347817587578
+  },
+  {
+    "experiment": "norm_rope",
+    "dtype": "float16",
+    "rows": 2048,
+    "dimension": 128,
+    "prealloc_speedup": 1.4069767127054296,
+    "alloc_speedup": 1.5058823549552824
+  },
+  {
+    "experiment": "norm_rope",
+    "dtype": "float16",
+    "rows": 4096,
+    "dimension": 128,
+    "prealloc_speedup": 1.4098360929490483,
+    "alloc_speedup": 1.4678898641638796
+  },
+  {
+    "experiment": "norm_rope",
+    "dtype": "bfloat16",
+    "rows": 1,
+    "dimension": 128,
+    "prealloc_speedup": 2.0227272802437577,
+    "alloc_speedup": 1.5176742556098828
+  },
+  {
+    "experiment": "norm_rope",
+    "dtype": "bfloat16",
+    "rows": 16,
+    "dimension": 128,
+    "prealloc_speedup": 1.7412076594792372,
+    "alloc_speedup": 1.813404281031747
+  },
+  {
+    "experiment": "norm_rope",
+    "dtype": "bfloat16",
+    "rows": 128,
+    "dimension": 128,
+    "prealloc_speedup": 1.7707509347927735,
+    "alloc_speedup": 1.9249553128791819
+  },
+  {
+    "experiment": "norm_rope",
+    "dtype": "bfloat16",
+    "rows": 512,
+    "dimension": 128,
+    "prealloc_speedup": 1.5084745480535982,
+    "alloc_speedup": 1.5624999644728632
+  },
+  {
+    "experiment": "norm_rope",
+    "dtype": "bfloat16",
+    "rows": 2048,
+    "dimension": 128,
+    "prealloc_speedup": 1.3999999657601994,
+    "alloc_speedup": 1.3882353414491362
+  },
+  {
+    "experiment": "norm_rope",
+    "dtype": "bfloat16",
+    "rows": 4096,
+    "dimension": 128,
+    "prealloc_speedup": 1.2943548543253516,
+    "alloc_speedup": 1.2053941836055588
+  }
+]
