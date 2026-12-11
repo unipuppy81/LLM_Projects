@@ -1,0 +1,53 @@
+{
+  "assets": {
+    "hf": {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "path": "/home/user_uni/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "missing": [],
+      "architectures": [
+        "Qwen2ForCausalLM"
+      ],
+      "model_type": "qwen2",
+      "dtype": "bfloat16",
+      "max_position_embeddings": 32768,
+      "quantization_config": null,
+      "weight_files": [
+        "model.safetensors"
+      ],
+      "weight_bytes": 3087467144,
+      "files_present": true
+    },
+    "gguf": "/home/user_uni/llm-workspace/llama-cpp/models/qwen2.5-1.5b-f16.gguf",
+    "llama": "/home/user_uni/llm-workspace/llama-cpp/source/build/bin/llama-server",
+    "vllm": "/home/user_uni/llm-workspace/.venv/bin/vllm"
+  },
+  "cases": [
+    [
+      512,
+      1
+    ]
+  ],
+  "repeats": 1,
+  "engines": [
+    "vllm",
+    "sglang"
+  ],
+  "output_tokens": 128,
+  "graph_sizes": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "prefix_cache": "disabled",
+  "precision": "FP16",
+  "vllm_compilation_level": 3,
+  "vllm_gpu_memory_utilization": 0.75,
+  "sglang_mem_fraction_static": 0.65,
+  "warmup_waves": 1,
+  "metric_scope": "HTTP first text; estimated TPOT; device-wide sampled VRAM",
+  "limitation": "Graph capture is not proof of replay; startup time includes compilation and warmup; exact text match is not semantic quality."
+}

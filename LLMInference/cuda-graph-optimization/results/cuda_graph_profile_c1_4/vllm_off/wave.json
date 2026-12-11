@@ -1,0 +1,12 @@
+{
+  "engine": "vllm",
+  "input_length": 512,
+  "concurrency": 1,
+  "repeat": 0,
+  "requests": 1,
+  "valid": 1,
+  "elapsed_ms": 1596.4060610021988,
+  "total_output_tokens": 128,
+  "peak_sampled_gpu_mib": 11074.0,
+  "aggregate_tok_s": 80.18010149600885
+}

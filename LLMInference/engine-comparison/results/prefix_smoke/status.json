@@ -1,0 +1,263 @@
+[
+  {
+    "engine": "vllm",
+    "cache": "off",
+    "before_server": {
+      "returncode": 0,
+      "stdout": "NVIDIA GeForce RTX 3080 Ti, 1264, 12288, 33.91, 200.00",
+      "stderr": ""
+    },
+    "command": [
+      "/home/user_uni/llm-workspace/.venv/bin/vllm",
+      "serve",
+      "/home/user_uni/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "--served-model-name",
+      "qwen25-1.5b",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "58249",
+      "--dtype",
+      "float16",
+      "--max-model-len",
+      "4352",
+      "--max-num-seqs",
+      "1",
+      "--gpu-memory-utilization",
+      "0.85",
+      "--no-enable-prefix-caching",
+      "--generation-config",
+      "vllm",
+      "--enforce-eager",
+      "--enable-prompt-tokens-details"
+    ],
+    "ready_gpu": {
+      "returncode": 0,
+      "stdout": "NVIDIA GeForce RTX 3080 Ti, 11848, 12288, 140.37, 200.00",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "after_shutdown_gpu": {
+      "returncode": 0,
+      "stdout": "NVIDIA GeForce RTX 3080 Ti, 1258, 12288, 174.30, 200.00",
+      "stderr": ""
+    }
+  },
+  {
+    "engine": "vllm",
+    "cache": "on",
+    "before_server": {
+      "returncode": 0,
+      "stdout": "NVIDIA GeForce RTX 3080 Ti, 1258, 12288, 169.21, 200.00",
+      "stderr": ""
+    },
+    "command": [
+      "/home/user_uni/llm-workspace/.venv/bin/vllm",
+      "serve",
+      "/home/user_uni/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "--served-model-name",
+      "qwen25-1.5b",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "50669",
+      "--dtype",
+      "float16",
+      "--max-model-len",
+      "4352",
+      "--max-num-seqs",
+      "1",
+      "--gpu-memory-utilization",
+      "0.85",
+      "--enable-prefix-caching",
+      "--generation-config",
+      "vllm",
+      "--enforce-eager",
+      "--enable-prompt-tokens-details"
+    ],
+    "ready_gpu": {
+      "returncode": 0,
+      "stdout": "NVIDIA GeForce RTX 3080 Ti, 11833, 12288, 143.10, 200.00",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "after_shutdown_gpu": {
+      "returncode": 0,
+      "stdout": "NVIDIA GeForce RTX 3080 Ti, 1243, 12288, 177.95, 200.00",
+      "stderr": ""
+    }
+  },
+  {
+    "engine": "llama.cpp",
+    "cache": "off",
+    "before_server": {
+      "returncode": 0,
+      "stdout": "NVIDIA GeForce RTX 3080 Ti, 1243, 12288, 172.71, 200.00",
+      "stderr": ""
+    },
+    "command": [
+      "/home/user_uni/llm-workspace/llama-cpp/source/build/bin/llama-server",
+      "-m",
+      "/home/user_uni/llm-workspace/llama-cpp/models/qwen2.5-1.5b-f16.gguf",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "48465",
+      "-ngl",
+      "99",
+      "-c",
+      "4352",
+      "-np",
+      "1",
+      "-ctk",
+      "f16",
+      "-ctv",
+      "f16"
+    ],
+    "ready_gpu": {
+      "returncode": 0,
+      "stdout": "NVIDIA GeForce RTX 3080 Ti, 4898, 12288, 137.44, 200.00",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "after_shutdown_gpu": {
+      "returncode": 0,
+      "stdout": "NVIDIA GeForce RTX 3080 Ti, 1243, 12288, 183.14, 200.00",
+      "stderr": ""
+    }
+  },
+  {
+    "engine": "llama.cpp",
+    "cache": "on",
+    "before_server": {
+      "returncode": 0,
+      "stdout": "NVIDIA GeForce RTX 3080 Ti, 1243, 12288, 176.12, 200.00",
+      "stderr": ""
+    },
+    "command": [
+      "/home/user_uni/llm-workspace/llama-cpp/source/build/bin/llama-server",
+      "-m",
+      "/home/user_uni/llm-workspace/llama-cpp/models/qwen2.5-1.5b-f16.gguf",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "36603",
+      "-ngl",
+      "99",
+      "-c",
+      "4352",
+      "-np",
+      "1",
+      "-ctk",
+      "f16",
+      "-ctv",
+      "f16"
+    ],
+    "ready_gpu": {
+      "returncode": 0,
+      "stdout": "NVIDIA GeForce RTX 3080 Ti, 4898, 12288, 132.63, 200.00",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "after_shutdown_gpu": {
+      "returncode": 0,
+      "stdout": "NVIDIA GeForce RTX 3080 Ti, 1243, 12288, 189.92, 200.00",
+      "stderr": ""
+    }
+  },
+  {
+    "engine": "sglang",
+    "cache": "off",
+    "before_server": {
+      "returncode": 0,
+      "stdout": "NVIDIA GeForce RTX 3080 Ti, 1243, 12288, 189.92, 200.00",
+      "stderr": ""
+    },
+    "command": [
+      "/home/user_uni/llm-workspace/engine-comparison/.venv-sglang/bin/python",
+      "-m",
+      "sglang.launch_server",
+      "--model-path",
+      "/home/user_uni/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "--served-model-name",
+      "qwen25-1.5b",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "41551",
+      "--dtype",
+      "float16",
+      "--context-length",
+      "4352",
+      "--max-running-requests",
+      "1",
+      "--mem-fraction-static",
+      "0.75",
+      "--disable-radix-cache",
+      "--disable-cuda-graph",
+      "--attention-backend",
+      "triton",
+      "--sampling-backend",
+      "pytorch",
+      "--enable-cache-report"
+    ],
+    "ready_gpu": {
+      "returncode": 0,
+      "stdout": "NVIDIA GeForce RTX 3080 Ti, 9980, 12288, 121.68, 200.00",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "after_shutdown_gpu": {
+      "returncode": 0,
+      "stdout": "NVIDIA GeForce RTX 3080 Ti, 1243, 12288, 139.34, 200.00",
+      "stderr": ""
+    }
+  },
+  {
+    "engine": "sglang",
+    "cache": "on",
+    "before_server": {
+      "returncode": 0,
+      "stdout": "NVIDIA GeForce RTX 3080 Ti, 1243, 12288, 139.34, 200.00",
+      "stderr": ""
+    },
+    "command": [
+      "/home/user_uni/llm-workspace/engine-comparison/.venv-sglang/bin/python",
+      "-m",
+      "sglang.launch_server",
+      "--model-path",
+      "/home/user_uni/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "--served-model-name",
+      "qwen25-1.5b",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "55991",
+      "--dtype",
+      "float16",
+      "--context-length",
+      "4352",
+      "--max-running-requests",
+      "1",
+      "--mem-fraction-static",
+      "0.75",
+      "--disable-cuda-graph",
+      "--attention-backend",
+      "triton",
+      "--sampling-backend",
+      "pytorch",
+      "--enable-cache-report"
+    ],
+    "ready_gpu": {
+      "returncode": 0,
+      "stdout": "NVIDIA GeForce RTX 3080 Ti, 9981, 12288, 117.98, 200.00",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "after_shutdown_gpu": {
+      "returncode": 0,
+      "stdout": "NVIDIA GeForce RTX 3080 Ti, 1243, 12288, 151.79, 200.00",
+      "stderr": ""
+    }
+  }
+]

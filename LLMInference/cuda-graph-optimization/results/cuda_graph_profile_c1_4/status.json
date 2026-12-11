@@ -1,0 +1,34 @@
+[
+  {
+    "engine": "vllm",
+    "graph": "off",
+    "valid": 1,
+    "report": "/home/user_uni/llm-workspace/engine-comparison/results/cuda_graph_profile_c1_4/vllm_off/vllm_graph_off.nsys-rep",
+    "graph_launch_lines": []
+  },
+  {
+    "engine": "vllm",
+    "graph": "on",
+    "valid": 1,
+    "report": "/home/user_uni/llm-workspace/engine-comparison/results/cuda_graph_profile_c1_4/vllm_on/vllm_graph_on.nsys-rep",
+    "graph_launch_lines": [
+      "     18.1         86121982       3683   23383.6   21842.0     13280    251369       8298.8  cudaGraphLaunch_v10000         "
+    ]
+  },
+  {
+    "engine": "sglang",
+    "graph": "off",
+    "valid": 1,
+    "report": "/home/user_uni/llm-workspace/engine-comparison/results/cuda_graph_profile_c1_4/sglang_off/sglang_graph_off.nsys-rep",
+    "graph_launch_lines": []
+  },
+  {
+    "engine": "sglang",
+    "graph": "on",
+    "valid": 1,
+    "report": "/home/user_uni/llm-workspace/engine-comparison/results/cuda_graph_profile_c1_4/sglang_on/sglang_graph_on.nsys-rep",
+    "graph_launch_lines": [
+      "      8.4         65641886        128  512827.2  463264.0    350107   4674366     393116.7  cudaGraphLaunch_v10000         "
+    ]
+  }
+]

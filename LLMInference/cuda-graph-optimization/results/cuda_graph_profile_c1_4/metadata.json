@@ -1,0 +1,5 @@
+{
+  "source": "/home/user_uni/llm-workspace/engine-comparison/results/cuda_graph",
+  "concurrency": 1,
+  "nsys_version": "NVIDIA Nsight Systems version 2025.6.3.541-256337736014v0"
+}

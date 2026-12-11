@@ -1,0 +1,19 @@
+
+$ /opt/nvidia/nsight-systems/2025.6.3/bin/nsys launch --session-new=graph_30c7e73da0e9 --trace=cuda,nvtx --cuda-graph-trace=node --show-output=true /home/user_uni/llm-workspace/.venv/bin/vllm serve /home/user_uni/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --served-model-name qwen25-1.5b --host 127.0.0.1 --port 47181 --dtype float16 --max-model-len 4352 --max-num-seqs 32 --gpu-memory-utilization 0.75 --no-enable-prefix-caching --generation-config vllm --compilation-config '{"level": 3, "cudagraph_mode": "PIECEWISE", "cudagraph_capture_sizes": [1, 2, 4, 8, 16, 32]}'
+
+$ /opt/nvidia/nsight-systems/2025.6.3/bin/nsys start --session=graph_30c7e73da0e9 --sample=none --cpuctxsw=none -o /home/user_uni/llm-workspace/engine-comparison/results/cuda_graph_profile_c1_4/vllm_on/vllm_graph_on
+
+returncode=0
+
+$ /opt/nvidia/nsight-systems/2025.6.3/bin/nsys stop --session=graph_30c7e73da0e9
+Generating '/tmp/nsys-report-4b96.qdstrm'
+[1/1] [0%                          ] vllm_graph_on.nsys-rep[1/1] [0%                          ] vllm_graph_on.nsys-rep[1/1] [0%                          ] vllm_graph_on.nsys-rep[1/1] [=17%                        ] vllm_graph_on.nsys-rep[1/1] [12%                         ] vllm_graph_on.nsys-rep[1/1] [10%                         ] vllm_graph_on.nsys-rep[1/1] [==20%                       ] vllm_graph_on.nsys-rep[1/1] [==19%                       ] vllm_graph_on.nsys-rep[1/1] [=====29%                    ] vllm_graph_on.nsys-rep[1/1] [=======39%                  ] vllm_graph_on.nsys-rep[1/1] [==========48%               ] vllm_graph_on.nsys-rep[1/1] [===========50%              ] vllm_graph_on.nsys-rep[1/1] [========================100%] vllm_graph_on.nsys-repGenerated:
+	/home/user_uni/llm-workspace/engine-comparison/results/cuda_graph_profile_c1_4/vllm_on/vllm_graph_on.nsys-rep
+
+returncode=0
+
+$ /opt/nvidia/nsight-systems/2025.6.3/bin/nsys shutdown --session=graph_30c7e73da0e9 --kill=sigterm
+
+returncode=0
+
+launch_returncode=0

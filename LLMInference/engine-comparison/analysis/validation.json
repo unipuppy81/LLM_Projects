@@ -1,0 +1,35 @@
+{
+  "stream_check": {
+    "measured": 3,
+    "warmup": 3,
+    "events": 6,
+    "conditions": 3,
+    "output_tokens": 384
+  },
+  "benchmark": {
+    "measured": 594,
+    "warmup": 198,
+    "events": 792,
+    "conditions": 27,
+    "output_tokens": 76032
+  },
+  "prefix_smoke": {
+    "measured": 12,
+    "warmup": 12,
+    "events": 24,
+    "conditions": 12,
+    "output_tokens": 1536
+  },
+  "prefix_cache": {
+    "measured": 180,
+    "warmup": 36,
+    "events": 216,
+    "conditions": 36,
+    "output_tokens": 23040
+  },
+  "cache_evidence": {
+    "api_shared_hits": 30,
+    "llama_shared_on": 15,
+    "llama_shared_off": 15
+  }
+}

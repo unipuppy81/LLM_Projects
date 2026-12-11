@@ -1,0 +1,50 @@
+[
+  {
+    "engine": "vllm",
+    "input_length": 512,
+    "concurrency": 1,
+    "requests": 1,
+    "valid": 1,
+    "waves": 1,
+    "first_text_ms_p50": 36.99667200089607,
+    "first_text_ms_p95": 36.99667200089607,
+    "tpot_est_ms_p50": 9.980356299211698,
+    "tpot_est_ms_p95": 9.980356299211698,
+    "latency_ms_p50": 1304.595462001089,
+    "latency_ms_p95": 1304.595462001089,
+    "aggregate_tok_s_p50": 98.11470584426513,
+    "peak_sampled_gpu_mib": 11952.0
+  },
+  {
+    "engine": "llama.cpp",
+    "input_length": 512,
+    "concurrency": 1,
+    "requests": 1,
+    "valid": 1,
+    "waves": 1,
+    "first_text_ms_p50": 60.67082899971865,
+    "first_text_ms_p95": 60.67082899971865,
+    "tpot_est_ms_p50": 8.013364346457305,
+    "tpot_est_ms_p95": 8.013364346457305,
+    "latency_ms_p50": 1078.500855999664,
+    "latency_ms_p95": 1078.500855999664,
+    "aggregate_tok_s_p50": 118.68326231540782,
+    "peak_sampled_gpu_mib": 4945.0
+  },
+  {
+    "engine": "sglang",
+    "input_length": 512,
+    "concurrency": 1,
+    "requests": 1,
+    "valid": 1,
+    "waves": 1,
+    "first_text_ms_p50": 34.631389999049134,
+    "first_text_ms_p95": 34.631389999049134,
+    "tpot_est_ms_p50": 14.429922204726608,
+    "tpot_est_ms_p95": 14.429922204726608,
+    "latency_ms_p50": 1867.3259560000588,
+    "latency_ms_p95": 1867.3259560000588,
+    "aggregate_tok_s_p50": 68.547218330422,
+    "peak_sampled_gpu_mib": 10024.0
+  }
+]

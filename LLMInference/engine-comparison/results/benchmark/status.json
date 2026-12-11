@@ -1,0 +1,218 @@
+[
+  {
+    "engine": "vllm",
+    "before_server": {
+      "returncode": 0,
+      "stdout": "NVIDIA GeForce RTX 3080 Ti, 1241, 12288, 33.31, 200.00",
+      "stderr": ""
+    },
+    "command": [
+      "/home/user_uni/llm-workspace/.venv/bin/vllm",
+      "serve",
+      "/home/user_uni/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "--served-model-name",
+      "qwen25-1.5b",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "34393",
+      "--dtype",
+      "float16",
+      "--max-model-len",
+      "4352",
+      "--max-num-seqs",
+      "32",
+      "--gpu-memory-utilization",
+      "0.85",
+      "--no-enable-prefix-caching",
+      "--generation-config",
+      "vllm",
+      "--enforce-eager"
+    ],
+    "ready_gpu": {
+      "returncode": 0,
+      "stdout": "NVIDIA GeForce RTX 3080 Ti, 11965, 12288, 136.11, 200.00",
+      "stderr": ""
+    },
+    "models": {
+      "object": "list",
+      "data": [
+        {
+          "id": "qwen25-1.5b",
+          "object": "model",
+          "created": 1796956779,
+          "owned_by": "vllm",
+          "root": "/home/user_uni/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "parent": null,
+          "max_model_len": 4352,
+          "permission": [
+            {
+              "id": "modelperm-002e7ebad2e545d2afc8067969c9474d",
+              "object": "model_permission",
+              "created": 1796956779,
+              "allow_create_engine": false,
+              "allow_sampling": true,
+              "allow_logprobs": true,
+              "allow_search_indices": false,
+              "allow_view": true,
+              "allow_fine_tuning": false,
+              "organization": "*",
+              "group": null,
+              "is_blocking": false
+            }
+          ]
+        }
+      ]
+    },
+    "status": "PASS",
+    "after_shutdown_gpu": {
+      "returncode": 0,
+      "stdout": "NVIDIA GeForce RTX 3080 Ti, 1225, 12288, 174.47, 200.00",
+      "stderr": ""
+    }
+  },
+  {
+    "engine": "llama.cpp",
+    "before_server": {
+      "returncode": 0,
+      "stdout": "NVIDIA GeForce RTX 3080 Ti, 1225, 12288, 174.47, 200.00",
+      "stderr": ""
+    },
+    "command": [
+      "/home/user_uni/llm-workspace/llama-cpp/source/build/bin/llama-server",
+      "-m",
+      "/home/user_uni/llm-workspace/llama-cpp/models/qwen2.5-1.5b-f16.gguf",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "46599",
+      "-ngl",
+      "99",
+      "-c",
+      "139264",
+      "-np",
+      "32",
+      "-ctk",
+      "f16",
+      "-ctv",
+      "f16"
+    ],
+    "ready_gpu": {
+      "returncode": 0,
+      "stdout": "NVIDIA GeForce RTX 3080 Ti, 8591, 12288, 149.33, 200.00",
+      "stderr": ""
+    },
+    "models": {
+      "models": [
+        {
+          "name": "/home/user_uni/llm-workspace/llama-cpp/models/qwen2.5-1.5b-f16.gguf",
+          "model": "/home/user_uni/llm-workspace/llama-cpp/models/qwen2.5-1.5b-f16.gguf",
+          "modified_at": "",
+          "size": "",
+          "digest": "",
+          "type": "model",
+          "description": "",
+          "tags": [
+            ""
+          ],
+          "capabilities": [
+            "completion"
+          ],
+          "parameters": "",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "",
+            "families": [
+              ""
+            ],
+            "parameter_size": "",
+            "quantization_level": ""
+          }
+        }
+      ],
+      "object": "list",
+      "data": [
+        {
+          "id": "/home/user_uni/llm-workspace/llama-cpp/models/qwen2.5-1.5b-f16.gguf",
+          "object": "model",
+          "created": 1796956842,
+          "owned_by": "llamacpp",
+          "meta": {
+            "vocab_type": 2,
+            "n_vocab": 151936,
+            "n_ctx_train": 32768,
+            "n_embd": 1536,
+            "n_params": 1543714304,
+            "size": 3087718400
+          }
+        }
+      ]
+    },
+    "status": "PASS",
+    "after_shutdown_gpu": {
+      "returncode": 0,
+      "stdout": "NVIDIA GeForce RTX 3080 Ti, 1325, 12288, 161.28, 200.00",
+      "stderr": ""
+    }
+  },
+  {
+    "engine": "sglang",
+    "before_server": {
+      "returncode": 0,
+      "stdout": "NVIDIA GeForce RTX 3080 Ti, 1325, 12288, 161.28, 200.00",
+      "stderr": ""
+    },
+    "command": [
+      "/home/user_uni/llm-workspace/engine-comparison/.venv-sglang/bin/python",
+      "-m",
+      "sglang.launch_server",
+      "--model-path",
+      "/home/user_uni/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "--served-model-name",
+      "qwen25-1.5b",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "37281",
+      "--dtype",
+      "float16",
+      "--context-length",
+      "4352",
+      "--max-running-requests",
+      "32",
+      "--mem-fraction-static",
+      "0.75",
+      "--disable-radix-cache",
+      "--disable-cuda-graph",
+      "--attention-backend",
+      "triton",
+      "--sampling-backend",
+      "pytorch"
+    ],
+    "ready_gpu": {
+      "returncode": 0,
+      "stdout": "NVIDIA GeForce RTX 3080 Ti, 10078, 12288, 113.17, 200.00",
+      "stderr": ""
+    },
+    "models": {
+      "object": "list",
+      "data": [
+        {
+          "id": "qwen25-1.5b",
+          "object": "model",
+          "created": 1796956932,
+          "owned_by": "sglang",
+          "root": "qwen25-1.5b",
+          "max_model_len": 4352
+        }
+      ]
+    },
+    "status": "PASS",
+    "after_shutdown_gpu": {
+      "returncode": 0,
+      "stdout": "NVIDIA GeForce RTX 3080 Ti, 1451, 12288, 76.80, 200.00",
+      "stderr": ""
+    }
+  }
+]

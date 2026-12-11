@@ -1,0 +1,20 @@
+
+$ /opt/nvidia/nsight-systems/2025.6.3/bin/nsys launch --session-new=graph_d3c1519ec1aa --trace=cuda,nvtx --cuda-graph-trace=node --show-output=true /home/user_uni/llm-workspace/engine-comparison/.venv-sglang/bin/python -m sglang.launch_server --model-path /home/user_uni/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --served-model-name qwen25-1.5b --host 127.0.0.1 --port 52991 --dtype float16 --context-length 4352 --max-running-requests 32 --mem-fraction-static 0.65 --disable-radix-cache --disable-cuda-graph --attention-backend triton --sampling-backend pytorch --cuda-graph-max-bs 32 --random-seed 42
+
+$ /opt/nvidia/nsight-systems/2025.6.3/bin/nsys start --session=graph_d3c1519ec1aa --sample=none --cpuctxsw=none -o /home/user_uni/llm-workspace/engine-comparison/results/cuda_graph_profile_c1_4/sglang_off/sglang_graph_off
+
+returncode=0
+
+$ /opt/nvidia/nsight-systems/2025.6.3/bin/nsys stop --session=graph_d3c1519ec1aa
+Generating '/tmp/nsys-report-7e18.qdstrm'
+[1/1] [0%                          ] sglang_graph_off.nsys-rep[1/1] [0%                          ] sglang_graph_off.nsys-rep[1/1] [0%                          ] sglang_graph_off.nsys-rep[1/1] [13%                         ] sglang_graph_off.nsys-rep[1/1] [10%                         ] sglang_graph_off.nsys-rep[1/1] [8%                          ] sglang_graph_off.nsys-rep[1/1] [=17%                        ] sglang_graph_off.nsys-rep[1/1] [=16%                        ] sglang_graph_off.nsys-rep[1/1] [====25%                     ] sglang_graph_off.nsys-rep[1/1] [======33%                   ] sglang_graph_off.nsys-rep[1/1] [========41%                 ] sglang_graph_off.nsys-rep[1/1] [==========49%               ] sglang_graph_off.nsys-rep[1/1] [===========50%              ] sglang_graph_off.nsys-rep[1/1] [========================100%] sglang_graph_off.nsys-rep[1/1] [========================100%] sglang_graph_off.nsys-rep
+Generated:
+	/home/user_uni/llm-workspace/engine-comparison/results/cuda_graph_profile_c1_4/sglang_off/sglang_graph_off.nsys-rep
+
+returncode=0
+
+$ /opt/nvidia/nsight-systems/2025.6.3/bin/nsys shutdown --session=graph_d3c1519ec1aa --kill=sigterm
+
+returncode=0
+
+launch_returncode=0

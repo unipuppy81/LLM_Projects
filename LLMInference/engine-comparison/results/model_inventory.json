@@ -1,0 +1,169 @@
+[
+  {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "path": "/home/user_uni/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+    "missing": [],
+    "architectures": [
+      "Qwen2ForCausalLM"
+    ],
+    "model_type": "qwen2",
+    "dtype": "bfloat16",
+    "max_position_embeddings": 32768,
+    "quantization_config": null,
+    "weight_files": [
+      "model.safetensors"
+    ],
+    "weight_bytes": 988097824,
+    "files_present": true
+  },
+  {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "path": "/home/user_uni/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "missing": [],
+    "architectures": [
+      "Qwen2ForCausalLM"
+    ],
+    "model_type": "qwen2",
+    "dtype": "bfloat16",
+    "max_position_embeddings": 32768,
+    "quantization_config": null,
+    "weight_files": [
+      "model.safetensors"
+    ],
+    "weight_bytes": 3087467144,
+    "files_present": true
+  },
+  {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct-AWQ",
+    "revision": "3ecffa0ceb27851800f45519bab9c457a04405e1",
+    "path": "/home/user_uni/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct-AWQ/snapshots/3ecffa0ceb27851800f45519bab9c457a04405e1",
+    "missing": [],
+    "architectures": [
+      "Qwen2ForCausalLM"
+    ],
+    "model_type": "qwen2",
+    "dtype": "float16",
+    "max_position_embeddings": 32768,
+    "quantization_config": {
+      "bits": 4,
+      "group_size": 128,
+      "modules_to_not_convert": null,
+      "quant_method": "awq",
+      "version": "gemm",
+      "zero_point": true
+    },
+    "weight_files": [
+      "model.safetensors"
+    ],
+    "weight_bytes": 1614553840,
+    "files_present": true
+  },
+  {
+    "model": "Qwen/Qwen2.5-3B-Instruct-AWQ",
+    "revision": "3559b226e8ce77211e2c1bd7ddfb7686fec4d6dd",
+    "path": "/home/user_uni/.cache/huggingface/hub/models--Qwen--Qwen2.5-3B-Instruct-AWQ/snapshots/3559b226e8ce77211e2c1bd7ddfb7686fec4d6dd",
+    "missing": [],
+    "architectures": [
+      "Qwen2ForCausalLM"
+    ],
+    "model_type": "qwen2",
+    "dtype": "float16",
+    "max_position_embeddings": 32768,
+    "quantization_config": {
+      "bits": 4,
+      "group_size": 128,
+      "modules_to_not_convert": null,
+      "quant_method": "awq",
+      "version": "gemm",
+      "zero_point": true
+    },
+    "weight_files": [
+      "model.safetensors"
+    ],
+    "weight_bytes": 2686704624,
+    "files_present": true
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+    "revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+    "path": "/home/user_uni/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B-Instruct-AWQ/snapshots/b25037543e9394b818fdfca67ab2a00ecc7dd641",
+    "missing": [],
+    "architectures": [
+      "Qwen2ForCausalLM"
+    ],
+    "model_type": "qwen2",
+    "dtype": "float16",
+    "max_position_embeddings": 32768,
+    "quantization_config": {
+      "bits": 4,
+      "group_size": 128,
+      "modules_to_not_convert": null,
+      "quant_method": "awq",
+      "version": "gemm",
+      "zero_point": true
+    },
+    "weight_files": [
+      "model-00001-of-00002.safetensors",
+      "model-00002-of-00002.safetensors"
+    ],
+    "weight_bytes": 5570829760,
+    "files_present": true
+  },
+  {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "path": "/home/user_uni/.cache/huggingface/hub/models--Qwen--Qwen2.5-VL-3B-Instruct/snapshots/66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "missing": [],
+    "architectures": [
+      "Qwen2_5_VLForConditionalGeneration"
+    ],
+    "model_type": "qwen2_5_vl",
+    "dtype": "bfloat16",
+    "max_position_embeddings": 128000,
+    "quantization_config": null,
+    "weight_files": [
+      "model-00001-of-00002.safetensors",
+      "model-00002-of-00002.safetensors"
+    ],
+    "weight_bytes": 7509337976,
+    "files_present": true
+  },
+  {
+    "model": "ibm-granite/granite-3.0-1b-a400m-instruct",
+    "revision": "ffec3c35bdfd97a06f0b4cd5fcc92cd9b1584445",
+    "path": "/home/user_uni/.cache/huggingface/hub/models--ibm-granite--granite-3.0-1b-a400m-instruct/snapshots/ffec3c35bdfd97a06f0b4cd5fcc92cd9b1584445",
+    "missing": [],
+    "architectures": [
+      "GraniteMoeForCausalLM"
+    ],
+    "model_type": "granitemoe",
+    "dtype": "bfloat16",
+    "max_position_embeddings": 4096,
+    "quantization_config": null,
+    "weight_files": [
+      "model.safetensors"
+    ],
+    "weight_bytes": 2669283096,
+    "files_present": true
+  },
+  {
+    "model": "unsloth/Qwen2.5-1.5B-Instruct",
+    "revision": "b2e27ed8774d78eb2ee474cfe99d2d3b5fae11e5",
+    "path": "/home/user_uni/.cache/huggingface/hub/models--unsloth--Qwen2.5-1.5B-Instruct/snapshots/b2e27ed8774d78eb2ee474cfe99d2d3b5fae11e5",
+    "missing": [],
+    "architectures": [
+      "Qwen2ForCausalLM"
+    ],
+    "model_type": "qwen2",
+    "dtype": "bfloat16",
+    "max_position_embeddings": 32768,
+    "quantization_config": null,
+    "weight_files": [
+      "model.safetensors"
+    ],
+    "weight_bytes": 3087467144,
+    "files_present": true
+  }
+]

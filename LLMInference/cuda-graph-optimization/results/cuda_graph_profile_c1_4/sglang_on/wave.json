@@ -1,0 +1,12 @@
+{
+  "engine": "sglang",
+  "input_length": 512,
+  "concurrency": 1,
+  "repeat": 0,
+  "requests": 1,
+  "valid": 1,
+  "elapsed_ms": 932.6488240003528,
+  "total_output_tokens": 128,
+  "peak_sampled_gpu_mib": 9087.0,
+  "aggregate_tok_s": 137.24351192657653
+}

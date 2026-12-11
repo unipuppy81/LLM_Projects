@@ -1,0 +1,3 @@
+engine,graph,duration_ms,kernel_union_ms,kernel_free_ms,kernel_free_pct,inter_kernel_gap_mean_us,decode_count
+vllm,off,12.081743,4.940764,7.152978,59.01861935176949,17.567018766756032,127
+vllm,on,6.59387,5.257039,1.359961,20.057443238103115,2.7265888157894738,127

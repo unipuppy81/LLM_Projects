@@ -1,0 +1,61 @@
+engine,cache,input_length,repeat,reused_tokens,new_prefill_tokens,source
+vllm,on,4096,0,3968,128,API usage
+vllm,on,512,0,384,128,API usage
+vllm,on,2048,0,1920,128,API usage
+vllm,on,2048,1,1920,128,API usage
+vllm,on,512,1,384,128,API usage
+vllm,on,4096,1,3968,128,API usage
+vllm,on,512,2,384,128,API usage
+vllm,on,4096,2,3968,128,API usage
+vllm,on,2048,2,1920,128,API usage
+vllm,on,512,3,384,128,API usage
+vllm,on,4096,3,3968,128,API usage
+vllm,on,2048,3,1920,128,API usage
+vllm,on,512,4,384,128,API usage
+vllm,on,4096,4,3968,128,API usage
+vllm,on,2048,4,1920,128,API usage
+sglang,on,4096,0,3968,128,API usage
+sglang,on,512,0,384,128,API usage
+sglang,on,2048,0,1920,128,API usage
+sglang,on,2048,1,1920,128,API usage
+sglang,on,512,1,384,128,API usage
+sglang,on,4096,1,3968,128,API usage
+sglang,on,512,2,384,128,API usage
+sglang,on,4096,2,3968,128,API usage
+sglang,on,2048,2,1920,128,API usage
+sglang,on,512,3,384,128,API usage
+sglang,on,4096,3,3968,128,API usage
+sglang,on,2048,3,1920,128,API usage
+sglang,on,512,4,384,128,API usage
+sglang,on,4096,4,3968,128,API usage
+sglang,on,2048,4,1920,128,API usage
+llama.cpp,off,4096,0,0,4096,server.log prompt eval time
+llama.cpp,off,512,0,0,512,server.log prompt eval time
+llama.cpp,off,2048,0,0,2048,server.log prompt eval time
+llama.cpp,off,2048,1,0,2048,server.log prompt eval time
+llama.cpp,off,512,1,0,512,server.log prompt eval time
+llama.cpp,off,4096,1,0,4096,server.log prompt eval time
+llama.cpp,off,512,2,0,512,server.log prompt eval time
+llama.cpp,off,4096,2,0,4096,server.log prompt eval time
+llama.cpp,off,2048,2,0,2048,server.log prompt eval time
+llama.cpp,off,512,3,0,512,server.log prompt eval time
+llama.cpp,off,4096,3,0,4096,server.log prompt eval time
+llama.cpp,off,2048,3,0,2048,server.log prompt eval time
+llama.cpp,off,512,4,0,512,server.log prompt eval time
+llama.cpp,off,4096,4,0,4096,server.log prompt eval time
+llama.cpp,off,2048,4,0,2048,server.log prompt eval time
+llama.cpp,on,4096,0,3968,128,server.log prompt eval time
+llama.cpp,on,512,0,384,128,server.log prompt eval time
+llama.cpp,on,2048,0,1920,128,server.log prompt eval time
+llama.cpp,on,2048,1,1920,128,server.log prompt eval time
+llama.cpp,on,512,1,384,128,server.log prompt eval time
+llama.cpp,on,4096,1,3968,128,server.log prompt eval time
+llama.cpp,on,512,2,384,128,server.log prompt eval time
+llama.cpp,on,4096,2,3968,128,server.log prompt eval time
+llama.cpp,on,2048,2,1920,128,server.log prompt eval time
+llama.cpp,on,512,3,384,128,server.log prompt eval time
+llama.cpp,on,4096,3,3968,128,server.log prompt eval time
+llama.cpp,on,2048,3,1920,128,server.log prompt eval time
+llama.cpp,on,512,4,384,128,server.log prompt eval time
+llama.cpp,on,4096,4,3968,128,server.log prompt eval time
+llama.cpp,on,2048,4,1920,128,server.log prompt eval time

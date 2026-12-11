@@ -1,0 +1,97 @@
+{
+  "gguf": [
+    {
+      "path": "/home/user_uni/llm-workspace/llama-cpp/models/qwen2.5-0.5b-f16.gguf",
+      "bytes": 994156864
+    },
+    {
+      "path": "/home/user_uni/llm-workspace/llama-cpp/models/qwen2.5-1.5b-bf16.gguf",
+      "bytes": 3093668864
+    },
+    {
+      "path": "/home/user_uni/llm-workspace/llama-cpp/models/qwen2.5-1.5b-f16.gguf",
+      "bytes": 3093668864
+    },
+    {
+      "path": "/home/user_uni/llm-workspace/llama-cpp/source/models/ggml-vocab-aquila.gguf",
+      "bytes": 4825676
+    },
+    {
+      "path": "/home/user_uni/llm-workspace/llama-cpp/source/models/ggml-vocab-baichuan.gguf",
+      "bytes": 1340998
+    },
+    {
+      "path": "/home/user_uni/llm-workspace/llama-cpp/source/models/ggml-vocab-bert-bge.gguf",
+      "bytes": 627549
+    },
+    {
+      "path": "/home/user_uni/llm-workspace/llama-cpp/source/models/ggml-vocab-command-r.gguf",
+      "bytes": 10874545
+    },
+    {
+      "path": "/home/user_uni/llm-workspace/llama-cpp/source/models/ggml-vocab-deepseek-coder.gguf",
+      "bytes": 1156067
+    },
+    {
+      "path": "/home/user_uni/llm-workspace/llama-cpp/source/models/ggml-vocab-deepseek-llm.gguf",
+      "bytes": 3970167
+    },
+    {
+      "path": "/home/user_uni/llm-workspace/llama-cpp/source/models/ggml-vocab-falcon.gguf",
+      "bytes": 2287728
+    },
+    {
+      "path": "/home/user_uni/llm-workspace/llama-cpp/source/models/ggml-vocab-gpt-2.gguf",
+      "bytes": 1766807
+    },
+    {
+      "path": "/home/user_uni/llm-workspace/llama-cpp/source/models/ggml-vocab-gpt-neox.gguf",
+      "bytes": 1771431
+    },
+    {
+      "path": "/home/user_uni/llm-workspace/llama-cpp/source/models/ggml-vocab-llama-bpe.gguf",
+      "bytes": 7818140
+    },
+    {
+      "path": "/home/user_uni/llm-workspace/llama-cpp/source/models/ggml-vocab-llama-spm.gguf",
+      "bytes": 723869
+    },
+    {
+      "path": "/home/user_uni/llm-workspace/llama-cpp/source/models/ggml-vocab-mpt.gguf",
+      "bytes": 1771393
+    },
+    {
+      "path": "/home/user_uni/llm-workspace/llama-cpp/source/models/ggml-vocab-nomic-bert-moe.gguf",
+      "bytes": 6821877
+    },
+    {
+      "path": "/home/user_uni/llm-workspace/llama-cpp/source/models/ggml-vocab-phi-3.gguf",
+      "bytes": 726019
+    },
+    {
+      "path": "/home/user_uni/llm-workspace/llama-cpp/source/models/ggml-vocab-qwen2.gguf",
+      "bytes": 5928681
+    },
+    {
+      "path": "/home/user_uni/llm-workspace/llama-cpp/source/models/ggml-vocab-refact.gguf",
+      "bytes": 1720710
+    },
+    {
+      "path": "/home/user_uni/llm-workspace/llama-cpp/source/models/ggml-vocab-starcoder.gguf",
+      "bytes": 1719346
+    }
+  ],
+  "executables": [
+    "/home/user_uni/llm-workspace/llama-cpp/source/build/bin/llama-bench",
+    "/home/user_uni/llm-workspace/llama-cpp/source/build/bin/llama-cli",
+    "/home/user_uni/llm-workspace/llama-cpp/source/build/bin/llama-server"
+  ],
+  "environments": [
+    "/home/user_uni/llm-workspace/.venv",
+    "/home/user_uni/llm-workspace/layerwise-quantization/.venv"
+  ],
+  "searched_roots": [
+    "/home/user_uni/llm-workspace",
+    "/mnt/c/Projects/LLM_Projects/LLMInference"
+  ]
+}

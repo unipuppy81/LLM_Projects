@@ -1,0 +1,116 @@
+[
+  {
+    "question": "What is 2 + 3?",
+    "expected": "5",
+    "answer": "5",
+    "correct": true,
+    "payload": {
+      "model": "qwen25-1.5b",
+      "prompt": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nWhat is 2 + 3? Reply with only the number.<|im_end|>\n<|im_start|>assistant\n",
+      "temperature": 0.0,
+      "max_tokens": 32,
+      "stream": false
+    },
+    "response": {
+      "id": "c6b521f5fa8f4a958aecc0db0d99f4dc",
+      "object": "text_completion",
+      "created": 1796963373,
+      "model": "qwen25-1.5b",
+      "choices": [
+        {
+          "index": 0,
+          "text": "5",
+          "logprobs": null,
+          "finish_reason": "stop",
+          "matched_stop": 151645
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 43,
+        "total_tokens": 45,
+        "completion_tokens": 2,
+        "prompt_tokens_details": null,
+        "reasoning_tokens": 0
+      },
+      "metadata": {
+        "weight_version": "default"
+      }
+    }
+  },
+  {
+    "question": "What is 7 * 8?",
+    "expected": "56",
+    "answer": "56",
+    "correct": true,
+    "payload": {
+      "model": "qwen25-1.5b",
+      "prompt": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nWhat is 7 * 8? Reply with only the number.<|im_end|>\n<|im_start|>assistant\n",
+      "temperature": 0.0,
+      "max_tokens": 32,
+      "stream": false
+    },
+    "response": {
+      "id": "89e5a91797f245db8cde0e64e40536d9",
+      "object": "text_completion",
+      "created": 1796963373,
+      "model": "qwen25-1.5b",
+      "choices": [
+        {
+          "index": 0,
+          "text": "56",
+          "logprobs": null,
+          "finish_reason": "stop",
+          "matched_stop": 151645
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 43,
+        "total_tokens": 46,
+        "completion_tokens": 3,
+        "prompt_tokens_details": null,
+        "reasoning_tokens": 0
+      },
+      "metadata": {
+        "weight_version": "default"
+      }
+    }
+  },
+  {
+    "question": "What is 19 - 6?",
+    "expected": "13",
+    "answer": "13",
+    "correct": true,
+    "payload": {
+      "model": "qwen25-1.5b",
+      "prompt": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nWhat is 19 - 6? Reply with only the number.<|im_end|>\n<|im_start|>assistant\n",
+      "temperature": 0.0,
+      "max_tokens": 32,
+      "stream": false
+    },
+    "response": {
+      "id": "b14cb5a4ecd447f992acf91f21529943",
+      "object": "text_completion",
+      "created": 1796963373,
+      "model": "qwen25-1.5b",
+      "choices": [
+        {
+          "index": 0,
+          "text": "13",
+          "logprobs": null,
+          "finish_reason": "stop",
+          "matched_stop": 151645
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 44,
+        "total_tokens": 47,
+        "completion_tokens": 3,
+        "prompt_tokens_details": null,
+        "reasoning_tokens": 0
+      },
+      "metadata": {
+        "weight_version": "default"
+      }
+    }
+  }
+]

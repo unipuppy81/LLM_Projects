@@ -1,0 +1,13 @@
+engine,concurrency,matches,pairs,match_pct
+sglang,1,5,5,100.0
+sglang,2,9,10,90.0
+sglang,4,20,20,100.0
+sglang,8,39,40,97.5
+sglang,16,80,80,100.0
+sglang,32,157,160,98.125
+vllm,1,5,5,100.0
+vllm,2,9,10,90.0
+vllm,4,19,20,95.0
+vllm,8,38,40,95.0
+vllm,16,76,80,95.0
+vllm,32,151,160,94.375

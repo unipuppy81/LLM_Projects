@@ -1,0 +1,79 @@
+{
+  "engine": "vllm",
+  "graph": "on",
+  "before_server": {
+    "returncode": 0,
+    "stdout": "NVIDIA GeForce RTX 3080 Ti, 1233, 12288, 173.05, 200.00",
+    "stderr": ""
+  },
+  "command": [
+    "/home/user_uni/llm-workspace/.venv/bin/vllm",
+    "serve",
+    "/home/user_uni/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "--served-model-name",
+    "qwen25-1.5b",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "40191",
+    "--dtype",
+    "float16",
+    "--max-model-len",
+    "4352",
+    "--max-num-seqs",
+    "32",
+    "--gpu-memory-utilization",
+    "0.75",
+    "--no-enable-prefix-caching",
+    "--generation-config",
+    "vllm",
+    "--compilation-config",
+    "{\"level\": 3, \"cudagraph_mode\": \"PIECEWISE\", \"cudagraph_capture_sizes\": [1, 2, 4, 8, 16, 32]}"
+  ],
+  "startup_seconds": 21.089110246000928,
+  "ready_gpu": {
+    "returncode": 0,
+    "stdout": "NVIDIA GeForce RTX 3080 Ti, 11079, 12288, 145.77, 200.00",
+    "stderr": ""
+  },
+  "models": {
+    "object": "list",
+    "data": [
+      {
+        "id": "qwen25-1.5b",
+        "object": "model",
+        "created": 1796963225,
+        "owned_by": "vllm",
+        "root": "/home/user_uni/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "parent": null,
+        "max_model_len": 4352,
+        "permission": [
+          {
+            "id": "modelperm-b717bbf07acf43929a48dda667185c96",
+            "object": "model_permission",
+            "created": 1796963225,
+            "allow_create_engine": false,
+            "allow_sampling": true,
+            "allow_logprobs": true,
+            "allow_search_indices": false,
+            "allow_view": true,
+            "allow_fine_tuning": false,
+            "organization": "*",
+            "group": null,
+            "is_blocking": false
+          }
+        ]
+      }
+    ]
+  },
+  "quality_correct": 3,
+  "quality_total": 3,
+  "status": "PASS",
+  "decode_graph_true": 0,
+  "decode_graph_false": 0,
+  "after_shutdown_gpu": {
+    "returncode": 0,
+    "stdout": "NVIDIA GeForce RTX 3080 Ti, 1426, 12288, 172.01, 200.00",
+    "stderr": ""
+  }
+}

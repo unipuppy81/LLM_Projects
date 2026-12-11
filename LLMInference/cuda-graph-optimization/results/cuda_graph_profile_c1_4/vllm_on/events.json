@@ -1,0 +1,3258 @@
+[
+  {
+    "valid": true,
+    "error": null,
+    "input_tokens": 512,
+    "output_tokens": 128,
+    "expected_input_tokens": 512,
+    "first_text_ms": 35.103844998957356,
+    "last_text_ms": 918.1426659997669,
+    "tpot_est_ms": 6.95306158268354,
+    "latency_ms": 918.2406250001804,
+    "text_chunks": 128,
+    "finish_reason": "length",
+    "done": true,
+    "start_monotonic": 17395.457788065,
+    "end_monotonic": 17396.37602869,
+    "payload": {
+      "model": "qwen25-1.5b",
+      "prompt": " mountain stone window orange blue window science silver train blue forest forest silver orange river green silver silver ocean planet book ocean book blue garden window paper garden silver green train science mountain book train train water mountain blue cloud garden mountain orange garden water planet science silver orange paper book train mountain book green mountain music blue planet green cloud stone stone book silver mountain train book garden river green ocean flower planet forest science planet stone music stone blue paper music silver flower blue forest planet stone book forest forest planet planet stone water train book window music mountain stone train flower orange green river blue green silver orange train paper paper mountain blue music window science silver orange orange window science river book water paper flower ocean blue ocean silver paper book silver garden water cloud ocean flower forest paper water paper science ocean stone train flower ocean water planet planet ocean paper silver blue stone water ocean orange blue music science silver mountain silver planet green paper mountain stone planet music silver flower train water ocean planet silver water music river ocean planet garden green paper forest train silver orange music garden garden cloud water blue music blue cloud ocean stone window garden blue river forest book window silver green window ocean green blue water water window ocean river train orange silver train paper science garden book garden blue paper forest science mountain silver stone water flower science music mountain planet river cloud ocean book garden paper paper water planet music silver planet paper paper planet mountain forest garden stone cloud science ocean river garden science window blue paper ocean window music silver book book ocean planet paper water silver cloud cloud blue water book planet music green river blue window stone ocean orange book flower train flower cloud forest music river green paper stone book paper music green music ocean orange cloud book blue cloud orange forest forest forest train ocean blue silver blue planet train orange mountain forest science science blue green planet paper orange flower green forest cloud science ocean stone ocean paper water paper cloud silver forest garden science orange ocean cloud mountain garden music planet book ocean orange river blue garden blue cloud river paper planet ocean water garden forest window cloud flower train paper ocean silver train window cloud green silver planet silver stone flower orange mountain cloud river train science orange forest blue book cloud stone mountain mountain music river science flower ocean green ocean stone paper train green planet orange river water orange blue forest flower train music mountain orange window water forest ocean paper stone window mountain mountain garden forest orange paper water science water water orange window silver river river orange planet garden paper orange river window window river paper water science forest ocean window green river planet blue stone window planet science silver silver music paper window water science science science paper science blue mountain stone orange book flower book window garden silver ocean river green forest cloud planet planet river blue science flower planet train river",
+      "temperature": 0.0,
+      "max_tokens": 128,
+      "ignore_eos": true,
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      }
+    },
+    "usage": {
+      "prompt_tokens": 512,
+      "total_tokens": 640,
+      "completion_tokens": 128
+    },
+    "text": " blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue",
+    "events": [
+      {
+        "arrival_ms": 35.103844998957356,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": [
+                16301,
+                9798,
+                3241,
+                18575,
+                6303,
+                3241,
+                8038,
+                14961,
+                5426,
+                6303,
+                13638,
+                13638,
+                14961,
+                18575,
+                14796,
+                6176,
+                14961,
+                14961,
+                17951,
+                11580,
+                2311,
+                17951,
+                2311,
+                6303,
+                13551,
+                3241,
+                5567,
+                13551,
+                14961,
+                6176,
+                5426,
+                8038,
+                16301,
+                2311,
+                5426,
+                5426,
+                3015,
+                16301,
+                6303,
+                9437,
+                13551,
+                16301,
+                18575,
+                13551,
+                3015,
+                11580,
+                8038,
+                14961,
+                18575,
+                5567,
+                2311,
+                5426,
+                16301,
+                2311,
+                6176,
+                16301,
+                4627,
+                6303,
+                11580,
+                6176,
+                9437,
+                9798,
+                9798,
+                2311,
+                14961,
+                16301,
+                5426,
+                2311,
+                13551,
+                14796,
+                6176,
+                17951,
+                22351,
+                11580,
+                13638,
+                8038,
+                11580,
+                9798,
+                4627,
+                9798,
+                6303,
+                5567,
+                4627,
+                14961,
+                22351,
+                6303,
+                13638,
+                11580,
+                9798,
+                2311,
+                13638,
+                13638,
+                11580,
+                11580,
+                9798,
+                3015,
+                5426,
+                2311,
+                3241,
+                4627,
+                16301,
+                9798,
+                5426,
+                22351,
+                18575,
+                6176,
+                14796,
+                6303,
+                6176,
+                14961,
+                18575,
+                5426,
+                5567,
+                5567,
+                16301,
+                6303,
+                4627,
+                3241,
+                8038,
+                14961,
+                18575,
+                18575,
+                3241,
+                8038,
+                14796,
+                2311,
+                3015,
+                5567,
+                22351,
+                17951,
+                6303,
+                17951,
+                14961,
+                5567,
+                2311,
+                14961,
+                13551,
+                3015,
+                9437,
+                17951,
+                22351,
+                13638,
+                5567,
+                3015,
+                5567,
+                8038,
+                17951,
+                9798,
+                5426,
+                22351,
+                17951,
+                3015,
+                11580,
+                11580,
+                17951,
+                5567,
+                14961,
+                6303,
+                9798,
+                3015,
+                17951,
+                18575,
+                6303,
+                4627,
+                8038,
+                14961,
+                16301,
+                14961,
+                11580,
+                6176,
+                5567,
+                16301,
+                9798,
+                11580,
+                4627,
+                14961,
+                22351,
+                5426,
+                3015,
+                17951,
+                11580,
+                14961,
+                3015,
+                4627,
+                14796,
+                17951,
+                11580,
+                13551,
+                6176,
+                5567,
+                13638,
+                5426,
+                14961,
+                18575,
+                4627,
+                13551,
+                13551,
+                9437,
+                3015,
+                6303,
+                4627,
+                6303,
+                9437,
+                17951,
+                9798,
+                3241,
+                13551,
+                6303,
+                14796,
+                13638,
+                2311,
+                3241,
+                14961,
+                6176,
+                3241,
+                17951,
+                6176,
+                6303,
+                3015,
+                3015,
+                3241,
+                17951,
+                14796,
+                5426,
+                18575,
+                14961,
+                5426,
+                5567,
+                8038,
+                13551,
+                2311,
+                13551,
+                6303,
+                5567,
+                13638,
+                8038,
+                16301,
+                14961,
+                9798,
+                3015,
+                22351,
+                8038,
+                4627,
+                16301,
+                11580,
+                14796,
+                9437,
+                17951,
+                2311,
+                13551,
+                5567,
+                5567,
+                3015,
+                11580,
+                4627,
+                14961,
+                11580,
+                5567,
+                5567,
+                11580,
+                16301,
+                13638,
+                13551,
+                9798,
+                9437,
+                8038,
+                17951,
+                14796,
+                13551,
+                8038,
+                3241,
+                6303,
+                5567,
+                17951,
+                3241,
+                4627,
+                14961,
+                2311,
+                2311,
+                17951,
+                11580,
+                5567,
+                3015,
+                14961,
+                9437,
+                9437,
+                6303,
+                3015,
+                2311,
+                11580,
+                4627,
+                6176,
+                14796,
+                6303,
+                3241,
+                9798,
+                17951,
+                18575,
+                2311,
+                22351,
+                5426,
+                22351,
+                9437,
+                13638,
+                4627,
+                14796,
+                6176,
+                5567,
+                9798,
+                2311,
+                5567,
+                4627,
+                6176,
+                4627,
+                17951,
+                18575,
+                9437,
+                2311,
+                6303,
+                9437,
+                18575,
+                13638,
+                13638,
+                13638,
+                5426,
+                17951,
+                6303,
+                14961,
+                6303,
+                11580,
+                5426,
+                18575,
+                16301,
+                13638,
+                8038,
+                8038,
+                6303,
+                6176,
+                11580,
+                5567,
+                18575,
+                22351,
+                6176,
+                13638,
+                9437,
+                8038,
+                17951,
+                9798,
+                17951,
+                5567,
+                3015,
+                5567,
+                9437,
+                14961,
+                13638,
+                13551,
+                8038,
+                18575,
+                17951,
+                9437,
+                16301,
+                13551,
+                4627,
+                11580,
+                2311,
+                17951,
+                18575,
+                14796,
+                6303,
+                13551,
+                6303,
+                9437,
+                14796,
+                5567,
+                11580,
+                17951,
+                3015,
+                13551,
+                13638,
+                3241,
+                9437,
+                22351,
+                5426,
+                5567,
+                17951,
+                14961,
+                5426,
+                3241,
+                9437,
+                6176,
+                14961,
+                11580,
+                14961,
+                9798,
+                22351,
+                18575,
+                16301,
+                9437,
+                14796,
+                5426,
+                8038,
+                18575,
+                13638,
+                6303,
+                2311,
+                9437,
+                9798,
+                16301,
+                16301,
+                4627,
+                14796,
+                8038,
+                22351,
+                17951,
+                6176,
+                17951,
+                9798,
+                5567,
+                5426,
+                6176,
+                11580,
+                18575,
+                14796,
+                3015,
+                18575,
+                6303,
+                13638,
+                22351,
+                5426,
+                4627,
+                16301,
+                18575,
+                3241,
+                3015,
+                13638,
+                17951,
+                5567,
+                9798,
+                3241,
+                16301,
+                16301,
+                13551,
+                13638,
+                18575,
+                5567,
+                3015,
+                8038,
+                3015,
+                3015,
+                18575,
+                3241,
+                14961,
+                14796,
+                14796,
+                18575,
+                11580,
+                13551,
+                5567,
+                18575,
+                14796,
+                3241,
+                3241,
+                14796,
+                5567,
+                3015,
+                8038,
+                13638,
+                17951,
+                3241,
+                6176,
+                14796,
+                11580,
+                6303,
+                9798,
+                3241,
+                11580,
+                8038,
+                14961,
+                14961,
+                4627,
+                5567,
+                3241,
+                3015,
+                8038,
+                8038,
+                8038,
+                5567,
+                8038,
+                6303,
+                16301,
+                9798,
+                18575,
+                2311,
+                22351,
+                2311,
+                3241,
+                13551,
+                14961,
+                17951,
+                14796,
+                6176,
+                13638,
+                9437,
+                11580,
+                11580,
+                14796,
+                6303,
+                8038,
+                22351,
+                11580,
+                5426,
+                14796
+              ],
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 42.491932999837445,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 49.16171000149916,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 55.85925199920894,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 62.799315001029754,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 69.53858199995011,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 76.39468599882093,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 82.87168300012127,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 89.94753799925093,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 97.18757199880201,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 104.76699400169309,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 111.78317600206356,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 118.69424500036985,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 125.45215399950393,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 132.16263499998604,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 138.74129000032553,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 145.53369200075394,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 152.82502099944395,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 159.75335700204596,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 166.6646010016848,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 173.7068040019949,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 180.70540000189794,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 187.46084899976267,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 194.45437399917864,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 201.34737600164954,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 208.05255000232137,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 214.79931700014276,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 221.64405199873727,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 228.89159600163111,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 235.64852799972869,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 242.1950130010373,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 248.86236599922995,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 255.36493099934887,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 261.90842000141856,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 268.7412539999059,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 275.1792849994672,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 281.772678001289,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 288.5214950001682,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 295.1937040015764,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 302.5034419988515,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 309.2453130011563,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 317.46207299875095,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 324.7028789992328,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 331.74761600093916,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 338.49783999903593,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 346.0574060009094,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 352.8504570022051,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 359.79205900002853,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 366.52558599962504,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 374.109120999492,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 396.63845999893965,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 396.6693040019891,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 396.67813300184207,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 402.1690000008675,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 409.1716670009191,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 415.6460699996387,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 422.059217999049,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 428.76113999955123,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 435.7409100011864,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 442.42156900145346,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 449.3131769995671,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 455.92265899904305,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 462.5334640004439,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 469.2688140021346,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 475.75442400193424,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 482.4685450003017,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 489.1124259993376,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 495.6878480006708,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 502.1620039988193,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 508.74207300148555,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 515.2328399999533,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 521.7142770015926,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 528.2403890014393,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 534.8865970008774,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 541.5289519987709,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 548.017004999565,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 554.8397960010334,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 561.4134400020703,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 567.9534190021513,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 574.5047839991457,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 581.0923019998882,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 587.7027659989835,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 594.0989650007396,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 600.9462299989536,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 607.4492219995591,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 614.1039569993154,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 620.7277870016696,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 627.3397860022669,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 633.9862790009647,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 640.4618269989442,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 647.11877100126,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 653.7378579996584,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 660.3592700012086,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 666.7597090017807,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 673.3145159996639,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 679.8727819987107,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 686.3263430022926,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 693.0841729990789,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 699.5829699990281,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 706.3185820006765,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 712.8638889989816,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 719.6304979988781,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 726.1469980003312,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 732.9113820014754,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 739.6872130011616,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 746.3100839995604,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 752.9296889988473,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 759.4945710006868,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 767.7735860015673,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 774.2603240003518,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 780.8515389988315,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 787.4022010000772,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 793.9045870007249,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 800.5889230007597,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 807.1799390017986,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 814.6217409994279,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 821.3545450016682,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 828.3410420008295,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 835.390352000104,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 844.222104002256,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 853.2727240017266,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 864.7907580016181,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 876.3995289991726,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 886.146868000651,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 894.9757090013009,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 902.8707770012261,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 910.3646370022034,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 918.1426659997669,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": "length",
+              "stop_reason": null,
+              "prompt_token_ids": null,
+              "token_ids": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 918.1760780011246,
+        "event": {
+          "id": "cmpl-a379ee183cde489785c2fef87e7ae68f",
+          "object": "text_completion",
+          "created": 1796964295,
+          "model": "qwen25-1.5b",
+          "choices": [],
+          "usage": {
+            "prompt_tokens": 512,
+            "total_tokens": 640,
+            "completion_tokens": 128
+          }
+        }
+      }
+    ],
+    "engine": "vllm",
+    "input_length": 512,
+    "concurrency": 1,
+    "repeat": 0,
+    "request": 0
+  }
+]

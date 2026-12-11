@@ -1,0 +1,123 @@
+{
+  "status": "PASS",
+  "environment": "/home/user_uni/llm-workspace/engine-comparison/.venv-sglang",
+  "model": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "path": "/home/user_uni/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "missing": [],
+    "architectures": [
+      "Qwen2ForCausalLM"
+    ],
+    "model_type": "qwen2",
+    "dtype": "bfloat16",
+    "max_position_embeddings": 32768,
+    "quantization_config": null,
+    "weight_files": [
+      "model.safetensors"
+    ],
+    "weight_bytes": 3087467144,
+    "files_present": true
+  },
+  "expected_prompt_tokens": 43,
+  "before_setup_gpu": {
+    "returncode": 0,
+    "stdout": "NVIDIA GeForce RTX 3080 Ti, 1288, 12288, 32.47, 200.00",
+    "stderr": ""
+  },
+  "command": [
+    "/home/user_uni/llm-workspace/engine-comparison/.venv-sglang/bin/python",
+    "-m",
+    "sglang.launch_server",
+    "--model-path",
+    "/home/user_uni/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "--served-model-name",
+    "qwen25-1.5b",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "54051",
+    "--dtype",
+    "float16",
+    "--context-length",
+    "2048",
+    "--max-running-requests",
+    "1",
+    "--mem-fraction-static",
+    "0.75",
+    "--disable-radix-cache",
+    "--disable-cuda-graph",
+    "--attention-backend",
+    "triton",
+    "--sampling-backend",
+    "pytorch"
+  ],
+  "before_server_gpu": {
+    "returncode": 0,
+    "stdout": "NVIDIA GeForce RTX 3080 Ti, 1337, 12288, 33.50, 200.00",
+    "stderr": ""
+  },
+  "models": {
+    "object": "list",
+    "data": [
+      {
+        "id": "qwen25-1.5b",
+        "object": "model",
+        "created": 1796956408,
+        "owned_by": "sglang",
+        "root": "qwen25-1.5b",
+        "max_model_len": 2048
+      }
+    ]
+  },
+  "server_ready_gpu": {
+    "returncode": 0,
+    "stdout": "NVIDIA GeForce RTX 3080 Ti, 10099, 12288, 120.78, 200.00",
+    "stderr": ""
+  },
+  "request": {
+    "model": "qwen25-1.5b",
+    "prompt": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nWhat is 2 + 3? Reply with only the number.<|im_end|>\n<|im_start|>assistant\n",
+    "temperature": 0.0,
+    "max_tokens": 32,
+    "stream": false
+  },
+  "response": {
+    "id": "c85127e78b4a43e0ad47b07390126644",
+    "object": "text_completion",
+    "created": 1796956408,
+    "model": "qwen25-1.5b",
+    "choices": [
+      {
+        "index": 0,
+        "text": "5",
+        "logprobs": null,
+        "finish_reason": "stop",
+        "matched_stop": 151645
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 43,
+      "total_tokens": 45,
+      "completion_tokens": 2,
+      "prompt_tokens_details": null,
+      "reasoning_tokens": 0
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "answer": "5",
+  "prompt_count_match": true,
+  "quality_pass": true,
+  "after_request_gpu": {
+    "returncode": 0,
+    "stdout": "NVIDIA GeForce RTX 3080 Ti, 10099, 12288, 119.66, 200.00",
+    "stderr": ""
+  },
+  "after_shutdown_gpu": {
+    "returncode": 0,
+    "stdout": "NVIDIA GeForce RTX 3080 Ti, 1360, 12288, 40.31, 200.00",
+    "stderr": ""
+  }
+}

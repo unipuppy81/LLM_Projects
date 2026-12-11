@@ -1,0 +1,712 @@
+/home/user_uni/llm-workspace/engine-comparison/.venv-sglang/lib/python3.10/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+W1211 13:29:38.438000 25477 .venv-sglang/lib/python3.10/site-packages/torch/utils/cpp_extension.py:2425] TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+W1211 13:29:38.438000 25477 .venv-sglang/lib/python3.10/site-packages/torch/utils/cpp_extension.py:2425] If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'] to specific architectures.
+[2026-12-11 13:29:38] server_args=ServerArgs(model_path='/home/user_uni/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306', tokenizer_path='/home/user_uni/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306', tokenizer_mode='auto', tokenizer_worker_num=1, skip_tokenizer_init=False, load_format='auto', model_loader_extra_config='{}', trust_remote_code=False, context_length=4352, is_embedding=False, enable_multimodal=None, revision=None, model_impl='auto', host='127.0.0.1', port=40673, skip_server_warmup=False, warmups=None, nccl_port=None, dtype='float16', quantization=None, quantization_param_path=None, kv_cache_dtype='auto', mem_fraction_static=0.65, max_running_requests=32, max_queued_requests=9223372036854775807, max_total_tokens=None, chunked_prefill_size=2048, max_prefill_tokens=16384, schedule_policy='fcfs', schedule_conservativeness=1.0, page_size=1, hybrid_kvcache_ratio=None, swa_full_tokens_ratio=0.8, disable_hybrid_swa_memory=False, device='cuda', tp_size=1, pp_size=1, max_micro_batch_size=None, stream_interval=1, stream_output=False, random_seed=42, constrained_json_whitespace_pattern=None, watchdog_timeout=300, dist_timeout=None, download_dir=None, base_gpu_id=0, gpu_id_step=1, sleep_on_idle=False, log_level='info', log_level_http=None, log_requests=False, log_requests_level=2, crash_dump_folder=None, show_time_cost=False, enable_metrics=False, enable_metrics_for_all_schedulers=False, bucket_time_to_first_token=None, bucket_inter_token_latency=None, bucket_e2e_request_latency=None, collect_tokens_histogram=False, prompt_tokens_buckets=None, generation_tokens_buckets=None, decode_log_interval=40, enable_request_time_stats_logging=False, kv_events_config=None, gc_warning_threshold_secs=0.0, api_key=None, served_model_name='qwen25-1.5b', weight_version='default', chat_template=None, completion_template=None, file_storage_path='sglang_storage', enable_cache_report=False, reasoning_parser=None, tool_call_parser=None, tool_server=None, dp_size=1, load_balance_method='round_robin', prefill_round_robin_balance=False, dist_init_addr=None, nnodes=1, node_rank=0, json_model_override_args='{}', preferred_sampling_params=None, enable_lora=None, max_lora_rank=None, lora_target_modules=None, lora_paths=None, max_loaded_loras=None, max_loras_per_batch=8, lora_backend='triton', attention_backend='triton', decode_attention_backend=None, prefill_attention_backend=None, sampling_backend='pytorch', grammar_backend='xgrammar', mm_attention_backend=None, speculative_algorithm=None, speculative_draft_model_path=None, speculative_draft_model_revision=None, speculative_num_steps=None, speculative_eagle_topk=None, speculative_num_draft_tokens=None, speculative_accept_threshold_single=1.0, speculative_accept_threshold_acc=1.0, speculative_token_map=None, speculative_attention_mode='prefill', ep_size=1, moe_a2a_backend='none', moe_runner_backend='auto', flashinfer_mxfp4_moe_precision='default', enable_flashinfer_allreduce_fusion=False, deepep_mode='auto', ep_num_redundant_experts=0, ep_dispatch_algorithm='static', init_expert_location='trivial', enable_eplb=False, eplb_algorithm='auto', eplb_rebalance_num_iterations=1000, eplb_rebalance_layers_per_chunk=None, eplb_min_rebalancing_utilization_threshold=1.0, expert_distribution_recorder_mode=None, expert_distribution_recorder_buffer_size=1000, enable_expert_distribution_metrics=False, deepep_config=None, moe_dense_tp_size=None, enable_hierarchical_cache=False, hicache_ratio=2.0, hicache_size=0, hicache_write_policy='write_through', hicache_io_backend='kernel', hicache_mem_layout='layer_first', hicache_storage_backend=None, hicache_storage_prefetch_policy='best_effort', hicache_storage_backend_extra_config=None, enable_lmcache=False, enable_double_sparsity=False, ds_channel_config_path=None, ds_heavy_channel_num=32, ds_heavy_token_num=256, ds_heavy_channel_type='qk', ds_sparse_decode_threshold=4096, cpu_offload_gb=0, offload_group_size=-1, offload_num_in_group=1, offload_prefetch_step=1, offload_mode='cpu', disable_radix_cache=True, cuda_graph_max_bs=32, cuda_graph_bs=None, disable_cuda_graph=False, disable_cuda_graph_padding=False, enable_profile_cuda_graph=False, enable_cudagraph_gc=False, enable_nccl_nvls=False, enable_symm_mem=False, disable_flashinfer_cutlass_moe_fp4_allgather=False, enable_tokenizer_batch_encode=False, disable_outlines_disk_cache=False, disable_custom_all_reduce=False, enable_mscclpp=False, disable_overlap_schedule=False, enable_mixed_chunk=False, enable_dp_attention=False, enable_dp_lm_head=False, enable_two_batch_overlap=False, tbo_token_distribution_threshold=0.48, enable_torch_compile=False, torch_compile_max_bs=32, torchao_config='', enable_nan_detection=False, enable_p2p_check=False, triton_attention_reduce_in_fp32=False, triton_attention_num_kv_splits=8, num_continuous_decode_steps=1, delete_ckpt_after_loading=False, enable_memory_saver=False, allow_auto_truncate=False, enable_custom_logit_processor=False, flashinfer_mla_disable_ragged=False, disable_shared_experts_fusion=False, disable_chunked_prefix_cache=False, disable_fast_image_processor=False, enable_return_hidden_states=False, scheduler_recv_interval=1, numa_node=None, debug_tensor_dump_output_folder=None, debug_tensor_dump_input_file=None, debug_tensor_dump_inject=False, debug_tensor_dump_prefill_only=False, disaggregation_mode='null', disaggregation_transfer_backend='mooncake', disaggregation_bootstrap_port=8998, disaggregation_decode_tp=None, disaggregation_decode_dp=None, disaggregation_prefill_pp=1, disaggregation_ib_device=None, num_reserved_decode_tokens=512, custom_weight_loader=[], weight_loader_disable_mmap=False, enable_pdmux=False, sm_group_num=3, max_mamba_cache_size=None, mamba_ssm_dtype='float32', enable_ep_moe=False, enable_deepep_moe=False, enable_flashinfer_cutlass_moe=False, enable_flashinfer_trtllm_moe=False, enable_triton_kernel_moe=False, enable_flashinfer_mxfp4_moe=False)
+`torch_dtype` is deprecated! Use `dtype` instead!
+[2026-12-11 13:29:38] Casting torch.bfloat16 to torch.float16.
+[2026-12-11 13:29:38] Using default HuggingFace chat template with detected content format: string
+/home/user_uni/llm-workspace/engine-comparison/.venv-sglang/lib/python3.10/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/home/user_uni/llm-workspace/engine-comparison/.venv-sglang/lib/python3.10/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+W1211 13:29:42.779000 25566 .venv-sglang/lib/python3.10/site-packages/torch/utils/cpp_extension.py:2425] TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+W1211 13:29:42.779000 25566 .venv-sglang/lib/python3.10/site-packages/torch/utils/cpp_extension.py:2425] If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'] to specific architectures.
+W1211 13:29:42.789000 25567 .venv-sglang/lib/python3.10/site-packages/torch/utils/cpp_extension.py:2425] TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+W1211 13:29:42.789000 25567 .venv-sglang/lib/python3.10/site-packages/torch/utils/cpp_extension.py:2425] If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'] to specific architectures.
+`torch_dtype` is deprecated! Use `dtype` instead!
+[2026-12-11 13:29:42] Casting torch.bfloat16 to torch.float16.
+[2026-12-11 13:29:43] Casting torch.bfloat16 to torch.float16.
+[2026-12-11 13:29:43] Init torch distributed begin.
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[2026-12-11 13:29:43] Init torch distributed ends. mem usage=0.00 GB
+[2026-12-11 13:29:43] MOE_RUNNER_BACKEND is not initialized, using triton backend
+[2026-12-11 13:29:43] Ignore import error when loading sglang.srt.models.clip: module 'cutlass.cute.core' has no attribute 'ThrMma'
+[2026-12-11 13:29:43] Ignore import error when loading sglang.srt.models.deepseek_janus_pro: module 'cutlass.cute.core' has no attribute 'ThrMma'
+[2026-12-11 13:29:43] Ignore import error when loading sglang.srt.models.gemma3_mm: module 'cutlass.cute.core' has no attribute 'ThrMma'
+[2026-12-11 13:29:43] Ignore import error when loading sglang.srt.models.glm4v: module 'cutlass.cute.core' has no attribute 'ThrMma'
+[2026-12-11 13:29:43] Ignore import error when loading sglang.srt.models.glm4v_moe: module 'cutlass.cute.core' has no attribute 'ThrMma'
+[2026-12-11 13:29:43] Ignore import error when loading sglang.srt.models.idefics2: module 'cutlass.cute.core' has no attribute 'ThrMma'
+[2026-12-11 13:29:43] Ignore import error when loading sglang.srt.models.interns1: module 'cutlass.cute.core' has no attribute 'ThrMma'
+[2026-12-11 13:29:43] Ignore import error when loading sglang.srt.models.internvl: module 'cutlass.cute.core' has no attribute 'ThrMma'
+[2026-12-11 13:29:44] Ignore import error when loading sglang.srt.models.minicpmo: module 'cutlass.cute.core' has no attribute 'ThrMma'
+[2026-12-11 13:29:44] Ignore import error when loading sglang.srt.models.minicpmv: module 'cutlass.cute.core' has no attribute 'ThrMma'
+[2026-12-11 13:29:44] Ignore import error when loading sglang.srt.models.mllama: module 'cutlass.cute.core' has no attribute 'ThrMma'
+[2026-12-11 13:29:44] Ignore import error when loading sglang.srt.models.mllama4: module 'cutlass.cute.core' has no attribute 'ThrMma'
+[2026-12-11 13:29:44] Ignore import error when loading sglang.srt.models.phi4mm: module 'cutlass.cute.core' has no attribute 'ThrMma'
+[2026-12-11 13:29:44] Ignore import error when loading sglang.srt.models.pixtral: module 'cutlass.cute.core' has no attribute 'ThrMma'
+[2026-12-11 13:29:44] Ignore import error when loading sglang.srt.models.qwen2_5_vl: module 'cutlass.cute.core' has no attribute 'ThrMma'
+[2026-12-11 13:29:44] Ignore import error when loading sglang.srt.models.qwen2_audio: module 'cutlass.cute.core' has no attribute 'ThrMma'
+[2026-12-11 13:29:44] Ignore import error when loading sglang.srt.models.qwen2_vl: module 'cutlass.cute.core' has no attribute 'ThrMma'
+[2026-12-11 13:29:44] Ignore import error when loading sglang.srt.models.siglip: module 'cutlass.cute.core' has no attribute 'ThrMma'
+[2026-12-11 13:29:44] Ignore import error when loading sglang.srt.models.step3_vl: module 'cutlass.cute.core' has no attribute 'ThrMma'
+[2026-12-11 13:29:44] Load weight begin. avail mem=10.81 GB
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:02<00:00,  2.03s/it]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:02<00:00,  2.03s/it]
+
+[2026-12-11 13:29:46] Load weight end. type=Qwen2ForCausalLM, dtype=torch.float16, avail mem=7.74 GB, mem usage=3.07 GB.
+[2026-12-11 13:29:46] KV Cache is allocated. #tokens: 148169, K size: 1.98 GB, V size: 1.98 GB
+[2026-12-11 13:29:46] Memory pool end. avail mem=3.68 GB
+[2026-12-11 13:29:46] Capture cuda graph begin. This can take up to several minutes. avail mem=3.65 GB
+[2026-12-11 13:29:46] Capture cuda graph bs [1, 2, 4, 8, 16, 24, 32]
+  0%|          | 0/7 [00:00<?, ?it/s]Capturing batches (bs=32 avail_mem=3.63 GB):   0%|          | 0/7 [00:00<?, ?it/s]Capturing batches (bs=32 avail_mem=3.63 GB):  14%|█▍        | 1/7 [00:00<00:02,  2.73it/s]Capturing batches (bs=24 avail_mem=3.58 GB):  14%|█▍        | 1/7 [00:00<00:02,  2.73it/s]Capturing batches (bs=16 avail_mem=3.58 GB):  14%|█▍        | 1/7 [00:00<00:02,  2.73it/s]Capturing batches (bs=16 avail_mem=3.58 GB):  43%|████▎     | 3/7 [00:00<00:00,  6.65it/s]Capturing batches (bs=8 avail_mem=3.57 GB):  43%|████▎     | 3/7 [00:00<00:00,  6.65it/s] Capturing batches (bs=4 avail_mem=3.57 GB):  43%|████▎     | 3/7 [00:00<00:00,  6.65it/s]Capturing batches (bs=2 avail_mem=3.56 GB):  43%|████▎     | 3/7 [00:00<00:00,  6.65it/s]Capturing batches (bs=2 avail_mem=3.56 GB):  86%|████████▌ | 6/7 [00:00<00:00, 11.85it/s]Capturing batches (bs=1 avail_mem=3.56 GB):  86%|████████▌ | 6/7 [00:00<00:00, 11.85it/s]Capturing batches (bs=1 avail_mem=3.56 GB): 100%|██████████| 7/7 [00:00<00:00,  9.82it/s]
+[2026-12-11 13:29:47] Capture cuda graph end. Time elapsed: 0.91 s. mem usage=0.09 GB. avail mem=3.56 GB.
+[2026-12-11 13:29:47] max_total_num_tokens=148169, chunked_prefill_size=2048, max_prefill_tokens=16384, max_running_requests=32, context_len=4352, available_gpu_mem=3.56 GB
+[2026-12-11 13:29:48] INFO:     Started server process [25477]
+[2026-12-11 13:29:48] INFO:     Waiting for application startup.
+[2026-12-11 13:29:48] INFO:     Application startup complete.
+[2026-12-11 13:29:48] INFO:     Uvicorn running on http://127.0.0.1:40673 (Press CTRL+C to quit)
+[2026-12-11 13:29:48] INFO:     127.0.0.1:60360 - "GET /health HTTP/1.1" 503 Service Unavailable
+[2026-12-11 13:29:49] INFO:     127.0.0.1:60368 - "GET /get_model_info HTTP/1.1" 200 OK
+[2026-12-11 13:29:49] Prefill batch. #new-seq: 1, #new-token: 6, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:29:49] INFO:     127.0.0.1:60372 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-11 13:29:49] The server is fired up and ready to roll!
+[2026-12-11 13:29:49] Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:29:50] INFO:     127.0.0.1:60384 - "GET /health HTTP/1.1" 200 OK
+/home/user_uni/llm-workspace/engine-comparison/.venv-sglang/lib/python3.10/site-packages/fastapi/routing.py:152: FastAPIDeprecationWarning: ORJSONResponse is deprecated, FastAPI now serializes data directly to JSON bytes via Pydantic when a return type or response model is set, which is faster and doesn't need a custom response class. Read more in the FastAPI docs: https://fastapi.tiangolo.com/advanced/custom-response/#orjson-or-response-model and https://fastapi.tiangolo.com/tutorial/response-model/
+  response = await f(request)
+[2026-12-11 13:29:50] INFO:     127.0.0.1:60400 - "GET /v1/models HTTP/1.1" 200 OK
+[2026-12-11 13:29:50] INFO:     127.0.0.1:60514 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:50] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:29:50] INFO:     127.0.0.1:60438 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:50] INFO:     127.0.0.1:60516 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:50] INFO:     127.0.0.1:60414 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:50] INFO:     127.0.0.1:60532 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:50] INFO:     127.0.0.1:60422 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:50] INFO:     127.0.0.1:60456 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:50] INFO:     127.0.0.1:60476 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:50] INFO:     127.0.0.1:60482 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:50] INFO:     127.0.0.1:60462 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:50] INFO:     127.0.0.1:60444 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:50] INFO:     127.0.0.1:60504 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:50] INFO:     127.0.0.1:60498 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:50] INFO:     127.0.0.1:60546 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:50] INFO:     127.0.0.1:60562 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:50] INFO:     127.0.0.1:60572 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:50] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.00, #running-req: 1, #queue-req: 11, 
+[2026-12-11 13:29:50] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.02, #running-req: 5, #queue-req: 7, 
+[2026-12-11 13:29:50] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.03, #running-req: 9, #queue-req: 3, 
+[2026-12-11 13:29:51] Prefill batch. #new-seq: 3, #new-token: 1536, #cached-token: 0, token usage: 0.04, #running-req: 13, #queue-req: 0, 
+[2026-12-11 13:29:51] Decode batch. #running-req: 16, #token: 8689, token usage: 0.06, cuda graph: True, gen throughput (token/s): 123.61, #queue-req: 0, 
+[2026-12-11 13:29:51] Decode batch. #running-req: 16, #token: 9329, token usage: 0.06, cuda graph: True, gen throughput (token/s): 2047.93, #queue-req: 0, 
+[2026-12-11 13:29:52] Decode batch. #running-req: 16, #token: 9969, token usage: 0.07, cuda graph: True, gen throughput (token/s): 1844.00, #queue-req: 0, 
+[2026-12-11 13:29:52] INFO:     127.0.0.1:59150 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:52] INFO:     127.0.0.1:59070 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:52] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:29:52] INFO:     127.0.0.1:59088 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:52] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 1, #queue-req: 0, 
+[2026-12-11 13:29:52] INFO:     127.0.0.1:59080 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:52] INFO:     127.0.0.1:59110 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:52] INFO:     127.0.0.1:59118 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:52] INFO:     127.0.0.1:59216 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:52] INFO:     127.0.0.1:59204 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:52] INFO:     127.0.0.1:59166 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:52] INFO:     127.0.0.1:59196 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:52] INFO:     127.0.0.1:59058 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:52] INFO:     127.0.0.1:59232 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:52] INFO:     127.0.0.1:59180 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:52] INFO:     127.0.0.1:59094 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:52] INFO:     127.0.0.1:59130 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:52] INFO:     127.0.0.1:59136 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:52] INFO:     127.0.0.1:59228 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:52] INFO:     127.0.0.1:59188 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:52] INFO:     127.0.0.1:59242 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:52] INFO:     127.0.0.1:59246 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:52] INFO:     127.0.0.1:59262 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:52] INFO:     127.0.0.1:59266 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:52] INFO:     127.0.0.1:59268 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:52] INFO:     127.0.0.1:59278 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:52] INFO:     127.0.0.1:59292 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:52] INFO:     127.0.0.1:59302 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:52] INFO:     127.0.0.1:59318 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:52] INFO:     127.0.0.1:59326 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:52] INFO:     127.0.0.1:59332 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:52] INFO:     127.0.0.1:59334 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:52] INFO:     127.0.0.1:59336 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:52] INFO:     127.0.0.1:59338 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:52] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.01, #running-req: 2, #queue-req: 26, 
+[2026-12-11 13:29:52] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.02, #running-req: 6, #queue-req: 22, 
+[2026-12-11 13:29:52] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.03, #running-req: 10, #queue-req: 18, 
+[2026-12-11 13:29:52] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.05, #running-req: 14, #queue-req: 14, 
+[2026-12-11 13:29:52] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.06, #running-req: 18, #queue-req: 10, 
+[2026-12-11 13:29:53] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.08, #running-req: 22, #queue-req: 6, 
+[2026-12-11 13:29:53] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.09, #running-req: 26, #queue-req: 2, 
+[2026-12-11 13:29:53] Prefill batch. #new-seq: 2, #new-token: 1024, #cached-token: 0, token usage: 0.10, #running-req: 30, #queue-req: 0, 
+[2026-12-11 13:29:53] Decode batch. #running-req: 32, #token: 17120, token usage: 0.12, cuda graph: True, gen throughput (token/s): 708.81, #queue-req: 0, 
+[2026-12-11 13:29:54] Decode batch. #running-req: 32, #token: 18400, token usage: 0.12, cuda graph: True, gen throughput (token/s): 3783.11, #queue-req: 0, 
+[2026-12-11 13:29:54] Decode batch. #running-req: 32, #token: 19680, token usage: 0.13, cuda graph: True, gen throughput (token/s): 3469.22, #queue-req: 0, 
+[2026-12-11 13:29:54] INFO:     127.0.0.1:59354 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:54] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:29:54] Decode batch. #running-req: 1, #token: 527, token usage: 0.00, cuda graph: True, gen throughput (token/s): 2203.91, #queue-req: 0, 
+[2026-12-11 13:29:55] Decode batch. #running-req: 1, #token: 567, token usage: 0.00, cuda graph: True, gen throughput (token/s): 147.97, #queue-req: 0, 
+[2026-12-11 13:29:55] Decode batch. #running-req: 1, #token: 607, token usage: 0.00, cuda graph: True, gen throughput (token/s): 140.85, #queue-req: 0, 
+[2026-12-11 13:29:55] INFO:     127.0.0.1:59362 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:55] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:29:55] INFO:     127.0.0.1:59364 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:55] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 1, #queue-req: 0, 
+[2026-12-11 13:29:55] Decode batch. #running-req: 2, #token: 1037, token usage: 0.01, cuda graph: True, gen throughput (token/s): 102.21, #queue-req: 0, 
+[2026-12-11 13:29:56] Decode batch. #running-req: 2, #token: 1117, token usage: 0.01, cuda graph: True, gen throughput (token/s): 291.68, #queue-req: 0, 
+[2026-12-11 13:29:56] Decode batch. #running-req: 2, #token: 1197, token usage: 0.01, cuda graph: True, gen throughput (token/s): 292.70, #queue-req: 0, 
+[2026-12-11 13:29:56] Decode batch. #running-req: 2, #token: 1277, token usage: 0.01, cuda graph: True, gen throughput (token/s): 277.38, #queue-req: 0, 
+[2026-12-11 13:29:56] INFO:     127.0.0.1:59402 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:56] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:29:56] INFO:     127.0.0.1:59376 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:56] INFO:     127.0.0.1:59386 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:56] INFO:     127.0.0.1:59404 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:56] Prefill batch. #new-seq: 3, #new-token: 1536, #cached-token: 0, token usage: 0.00, #running-req: 1, #queue-req: 0, 
+[2026-12-11 13:29:57] Decode batch. #running-req: 4, #token: 2197, token usage: 0.01, cuda graph: True, gen throughput (token/s): 350.99, #queue-req: 0, 
+[2026-12-11 13:29:57] Decode batch. #running-req: 4, #token: 2357, token usage: 0.02, cuda graph: True, gen throughput (token/s): 555.51, #queue-req: 0, 
+[2026-12-11 13:29:57] Decode batch. #running-req: 4, #token: 2517, token usage: 0.02, cuda graph: True, gen throughput (token/s): 544.27, #queue-req: 0, 
+[2026-12-11 13:29:57] INFO:     127.0.0.1:59406 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:57] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:29:57] INFO:     127.0.0.1:59418 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:57] INFO:     127.0.0.1:59408 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:57] INFO:     127.0.0.1:59430 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:57] INFO:     127.0.0.1:59450 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:57] INFO:     127.0.0.1:59446 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:57] INFO:     127.0.0.1:59458 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:57] INFO:     127.0.0.1:59466 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:57] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.00, #running-req: 1, #queue-req: 3, 
+[2026-12-11 13:29:57] Prefill batch. #new-seq: 3, #new-token: 1536, #cached-token: 0, token usage: 0.02, #running-req: 5, #queue-req: 0, 
+[2026-12-11 13:29:58] Decode batch. #running-req: 8, #token: 4321, token usage: 0.03, cuda graph: True, gen throughput (token/s): 469.00, #queue-req: 0, 
+[2026-12-11 13:29:58] Decode batch. #running-req: 8, #token: 4641, token usage: 0.03, cuda graph: True, gen throughput (token/s): 1061.94, #queue-req: 0, 
+[2026-12-11 13:29:58] Decode batch. #running-req: 8, #token: 4961, token usage: 0.03, cuda graph: True, gen throughput (token/s): 1046.63, #queue-req: 0, 
+[2026-12-11 13:29:58] INFO:     127.0.0.1:59474 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:58] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:29:58] INFO:     127.0.0.1:59494 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:58] INFO:     127.0.0.1:59516 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:58] INFO:     127.0.0.1:59502 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:58] INFO:     127.0.0.1:59526 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:58] INFO:     127.0.0.1:59486 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:58] INFO:     127.0.0.1:59536 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:58] INFO:     127.0.0.1:59506 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:29:58] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.00, #running-req: 1, #queue-req: 3, 
+[2026-12-11 13:29:58] Prefill batch. #new-seq: 3, #new-token: 1536, #cached-token: 0, token usage: 0.02, #running-req: 5, #queue-req: 0, 
+[2026-12-11 13:29:59] Decode batch. #running-req: 8, #token: 4249, token usage: 0.03, cuda graph: True, gen throughput (token/s): 556.64, #queue-req: 0, 
+[2026-12-11 13:29:59] Decode batch. #running-req: 8, #token: 4569, token usage: 0.03, cuda graph: True, gen throughput (token/s): 1039.67, #queue-req: 0, 
+[2026-12-11 13:29:59] Decode batch. #running-req: 8, #token: 4889, token usage: 0.03, cuda graph: True, gen throughput (token/s): 1038.35, #queue-req: 0, 
+[2026-12-11 13:30:00] INFO:     127.0.0.1:59538 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:00] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:30:00] INFO:     127.0.0.1:59540 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:00] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 1, #queue-req: 0, 
+[2026-12-11 13:30:00] Decode batch. #running-req: 2, #token: 1045, token usage: 0.01, cuda graph: True, gen throughput (token/s): 656.69, #queue-req: 0, 
+[2026-12-11 13:30:00] Decode batch. #running-req: 2, #token: 1125, token usage: 0.01, cuda graph: True, gen throughput (token/s): 280.06, #queue-req: 0, 
+[2026-12-11 13:30:00] Decode batch. #running-req: 2, #token: 1205, token usage: 0.01, cuda graph: True, gen throughput (token/s): 283.03, #queue-req: 0, 
+[2026-12-11 13:30:01] INFO:     127.0.0.1:58250 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:01] INFO:     127.0.0.1:58256 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:01] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:30:01] INFO:     127.0.0.1:58244 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:01] INFO:     127.0.0.1:58254 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:01] Prefill batch. #new-seq: 3, #new-token: 1536, #cached-token: 0, token usage: 0.00, #running-req: 1, #queue-req: 0, 
+[2026-12-11 13:30:01] Decode batch. #running-req: 1, #token: 2049, token usage: 0.01, cuda graph: True, gen throughput (token/s): 236.35, #queue-req: 0, 
+[2026-12-11 13:30:01] Decode batch. #running-req: 4, #token: 2213, token usage: 0.01, cuda graph: True, gen throughput (token/s): 397.32, #queue-req: 0, 
+[2026-12-11 13:30:01] Decode batch. #running-req: 4, #token: 2373, token usage: 0.02, cuda graph: True, gen throughput (token/s): 518.24, #queue-req: 0, 
+[2026-12-11 13:30:02] Decode batch. #running-req: 4, #token: 2533, token usage: 0.02, cuda graph: True, gen throughput (token/s): 519.82, #queue-req: 0, 
+[2026-12-11 13:30:02] INFO:     127.0.0.1:58272 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:02] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:30:02] INFO:     127.0.0.1:58264 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:02] INFO:     127.0.0.1:58286 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:02] Prefill batch. #new-seq: 2, #new-token: 1024, #cached-token: 0, token usage: 0.00, #running-req: 1, #queue-req: 0, 
+[2026-12-11 13:30:02] INFO:     127.0.0.1:58320 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:02] INFO:     127.0.0.1:58330 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:02] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.01, #running-req: 3, #queue-req: 0, 
+[2026-12-11 13:30:02] INFO:     127.0.0.1:58318 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:02] INFO:     127.0.0.1:58284 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:02] INFO:     127.0.0.1:58344 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:02] INFO:     127.0.0.1:58314 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:02] INFO:     127.0.0.1:58358 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:02] INFO:     127.0.0.1:58298 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:02] INFO:     127.0.0.1:58364 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:02] INFO:     127.0.0.1:58382 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:02] INFO:     127.0.0.1:58374 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:02] INFO:     127.0.0.1:58396 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:02] INFO:     127.0.0.1:58400 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:02] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.01, #running-req: 4, #queue-req: 8, 
+[2026-12-11 13:30:02] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.03, #running-req: 8, #queue-req: 4, 
+[2026-12-11 13:30:02] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.04, #running-req: 12, #queue-req: 0, 
+[2026-12-11 13:30:03] Decode batch. #running-req: 16, #token: 8653, token usage: 0.06, cuda graph: True, gen throughput (token/s): 533.99, #queue-req: 0, 
+[2026-12-11 13:30:03] Decode batch. #running-req: 16, #token: 9293, token usage: 0.06, cuda graph: True, gen throughput (token/s): 1864.71, #queue-req: 0, 
+[2026-12-11 13:30:03] Decode batch. #running-req: 16, #token: 9933, token usage: 0.07, cuda graph: True, gen throughput (token/s): 1789.72, #queue-req: 0, 
+[2026-12-11 13:30:04] INFO:     127.0.0.1:58412 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:04] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:30:04] Decode batch. #running-req: 1, #token: 532, token usage: 0.00, cuda graph: True, gen throughput (token/s): 922.24, #queue-req: 0, 
+[2026-12-11 13:30:04] Decode batch. #running-req: 1, #token: 572, token usage: 0.00, cuda graph: True, gen throughput (token/s): 139.82, #queue-req: 0, 
+[2026-12-11 13:30:04] Decode batch. #running-req: 1, #token: 612, token usage: 0.00, cuda graph: True, gen throughput (token/s): 141.05, #queue-req: 0, 
+[2026-12-11 13:30:05] INFO:     127.0.0.1:58478 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:05] INFO:     127.0.0.1:58442 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:05] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:30:05] INFO:     127.0.0.1:58450 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:05] INFO:     127.0.0.1:58446 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:05] INFO:     127.0.0.1:58428 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:05] INFO:     127.0.0.1:58456 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:05] INFO:     127.0.0.1:58562 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:05] INFO:     127.0.0.1:58512 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:05] INFO:     127.0.0.1:58486 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:05] INFO:     127.0.0.1:58626 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:05] INFO:     127.0.0.1:58552 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:05] INFO:     127.0.0.1:58592 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:05] INFO:     127.0.0.1:58494 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:05] INFO:     127.0.0.1:58518 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:05] INFO:     127.0.0.1:58536 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:05] INFO:     127.0.0.1:58436 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:05] INFO:     127.0.0.1:58544 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:05] INFO:     127.0.0.1:58578 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:05] INFO:     127.0.0.1:58598 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:05] INFO:     127.0.0.1:58468 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:05] INFO:     127.0.0.1:58520 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:05] INFO:     127.0.0.1:58612 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:05] INFO:     127.0.0.1:58502 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:05] INFO:     127.0.0.1:58628 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:05] INFO:     127.0.0.1:58644 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:05] INFO:     127.0.0.1:58650 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:05] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.00, #running-req: 1, #queue-req: 20, 
+[2026-12-11 13:30:05] INFO:     127.0.0.1:58652 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:05] INFO:     127.0.0.1:58664 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:05] INFO:     127.0.0.1:58672 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:05] INFO:     127.0.0.1:58676 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:05] INFO:     127.0.0.1:58692 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:05] INFO:     127.0.0.1:58700 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:05] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.02, #running-req: 5, #queue-req: 23, 
+[2026-12-11 13:30:05] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.03, #running-req: 9, #queue-req: 19, 
+[2026-12-11 13:30:05] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.04, #running-req: 13, #queue-req: 15, 
+[2026-12-11 13:30:05] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.06, #running-req: 17, #queue-req: 11, 
+[2026-12-11 13:30:05] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.07, #running-req: 21, #queue-req: 7, 
+[2026-12-11 13:30:05] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.09, #running-req: 25, #queue-req: 3, 
+[2026-12-11 13:30:05] Prefill batch. #new-seq: 3, #new-token: 1536, #cached-token: 0, token usage: 0.10, #running-req: 29, #queue-req: 0, 
+[2026-12-11 13:30:06] Decode batch. #running-req: 32, #token: 16737, token usage: 0.11, cuda graph: True, gen throughput (token/s): 255.92, #queue-req: 0, 
+[2026-12-11 13:30:06] Decode batch. #running-req: 32, #token: 18017, token usage: 0.12, cuda graph: True, gen throughput (token/s): 3593.57, #queue-req: 0, 
+[2026-12-11 13:30:06] Decode batch. #running-req: 32, #token: 19297, token usage: 0.13, cuda graph: True, gen throughput (token/s): 3453.83, #queue-req: 0, 
+[2026-12-11 13:30:07] INFO:     127.0.0.1:58708 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:07] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:30:07] INFO:     127.0.0.1:58818 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:07] INFO:     127.0.0.1:58802 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:07] INFO:     127.0.0.1:58744 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:07] INFO:     127.0.0.1:58736 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:07] INFO:     127.0.0.1:58832 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:07] INFO:     127.0.0.1:58858 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:07] INFO:     127.0.0.1:58884 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:07] INFO:     127.0.0.1:58724 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:07] INFO:     127.0.0.1:58896 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:07] INFO:     127.0.0.1:58786 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:07] INFO:     127.0.0.1:58710 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:07] INFO:     127.0.0.1:58842 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:07] INFO:     127.0.0.1:58740 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:07] INFO:     127.0.0.1:58800 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:07] INFO:     127.0.0.1:58922 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:07] INFO:     127.0.0.1:58798 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:07] INFO:     127.0.0.1:58868 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:07] INFO:     127.0.0.1:58760 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:07] INFO:     127.0.0.1:58776 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:07] INFO:     127.0.0.1:58950 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:07] INFO:     127.0.0.1:58788 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:07] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.00, #running-req: 1, #queue-req: 17, 
+[2026-12-11 13:30:07] INFO:     127.0.0.1:58820 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:07] INFO:     127.0.0.1:58888 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:07] INFO:     127.0.0.1:58916 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:07] INFO:     127.0.0.1:58742 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:07] INFO:     127.0.0.1:58910 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:07] INFO:     127.0.0.1:58962 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:07] INFO:     127.0.0.1:58938 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:07] INFO:     127.0.0.1:58830 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:07] INFO:     127.0.0.1:58978 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:07] INFO:     127.0.0.1:58982 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:07] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.02, #running-req: 5, #queue-req: 23, 
+[2026-12-11 13:30:07] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.03, #running-req: 9, #queue-req: 19, 
+[2026-12-11 13:30:07] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.04, #running-req: 13, #queue-req: 15, 
+[2026-12-11 13:30:07] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.06, #running-req: 17, #queue-req: 11, 
+[2026-12-11 13:30:07] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.07, #running-req: 21, #queue-req: 7, 
+[2026-12-11 13:30:07] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.09, #running-req: 25, #queue-req: 3, 
+[2026-12-11 13:30:08] Prefill batch. #new-seq: 3, #new-token: 1536, #cached-token: 0, token usage: 0.10, #running-req: 29, #queue-req: 0, 
+[2026-12-11 13:30:08] Decode batch. #running-req: 32, #token: 16449, token usage: 0.11, cuda graph: True, gen throughput (token/s): 853.62, #queue-req: 0, 
+[2026-12-11 13:30:08] Decode batch. #running-req: 32, #token: 17729, token usage: 0.12, cuda graph: True, gen throughput (token/s): 3552.14, #queue-req: 0, 
+[2026-12-11 13:30:09] Decode batch. #running-req: 32, #token: 19009, token usage: 0.13, cuda graph: True, gen throughput (token/s): 3566.07, #queue-req: 0, 
+[2026-12-11 13:30:09] Decode batch. #running-req: 32, #token: 20289, token usage: 0.14, cuda graph: True, gen throughput (token/s): 3303.98, #queue-req: 0, 
+[2026-12-11 13:30:09] INFO:     127.0.0.1:59010 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:09] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:30:09] INFO:     127.0.0.1:59026 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:09] INFO:     127.0.0.1:59020 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:09] INFO:     127.0.0.1:59002 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:09] INFO:     127.0.0.1:59062 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:09] INFO:     127.0.0.1:59070 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:09] INFO:     127.0.0.1:59082 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:09] INFO:     127.0.0.1:59006 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:09] INFO:     127.0.0.1:59038 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:09] INFO:     127.0.0.1:59054 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:09] INFO:     127.0.0.1:59094 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:09] INFO:     127.0.0.1:58994 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:09] INFO:     127.0.0.1:59100 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:09] INFO:     127.0.0.1:59108 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:09] INFO:     127.0.0.1:59110 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:09] INFO:     127.0.0.1:59124 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:09] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.00, #running-req: 1, #queue-req: 11, 
+[2026-12-11 13:30:09] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.02, #running-req: 5, #queue-req: 7, 
+[2026-12-11 13:30:09] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.03, #running-req: 9, #queue-req: 3, 
+[2026-12-11 13:30:09] Prefill batch. #new-seq: 3, #new-token: 1536, #cached-token: 0, token usage: 0.04, #running-req: 13, #queue-req: 0, 
+[2026-12-11 13:30:10] Decode batch. #running-req: 16, #token: 8721, token usage: 0.06, cuda graph: True, gen throughput (token/s): 834.39, #queue-req: 0, 
+[2026-12-11 13:30:10] Decode batch. #running-req: 16, #token: 9361, token usage: 0.06, cuda graph: True, gen throughput (token/s): 1896.70, #queue-req: 0, 
+[2026-12-11 13:30:11] Decode batch. #running-req: 16, #token: 10001, token usage: 0.07, cuda graph: True, gen throughput (token/s): 1893.77, #queue-req: 0, 
+[2026-12-11 13:30:11] INFO:     127.0.0.1:47300 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:11] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:30:11] INFO:     127.0.0.1:47312 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:11] INFO:     127.0.0.1:47318 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:11] INFO:     127.0.0.1:47324 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:11] INFO:     127.0.0.1:47330 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:11] INFO:     127.0.0.1:47344 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:11] INFO:     127.0.0.1:47358 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:11] INFO:     127.0.0.1:47364 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:11] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.00, #running-req: 1, #queue-req: 3, 
+[2026-12-11 13:30:11] Prefill batch. #new-seq: 3, #new-token: 1536, #cached-token: 0, token usage: 0.02, #running-req: 5, #queue-req: 0, 
+[2026-12-11 13:30:11] Decode batch. #running-req: 8, #token: 4289, token usage: 0.03, cuda graph: True, gen throughput (token/s): 723.64, #queue-req: 0, 
+[2026-12-11 13:30:11] Decode batch. #running-req: 8, #token: 4609, token usage: 0.03, cuda graph: True, gen throughput (token/s): 1025.89, #queue-req: 0, 
+[2026-12-11 13:30:12] Decode batch. #running-req: 8, #token: 4929, token usage: 0.03, cuda graph: True, gen throughput (token/s): 994.81, #queue-req: 0, 
+[2026-12-11 13:30:12] INFO:     127.0.0.1:47378 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:12] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:30:12] INFO:     127.0.0.1:47380 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:12] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 1, #queue-req: 0, 
+[2026-12-11 13:30:12] Decode batch. #running-req: 2, #token: 1056, token usage: 0.01, cuda graph: True, gen throughput (token/s): 587.07, #queue-req: 0, 
+[2026-12-11 13:30:12] Decode batch. #running-req: 2, #token: 1136, token usage: 0.01, cuda graph: True, gen throughput (token/s): 288.65, #queue-req: 0, 
+[2026-12-11 13:30:13] Decode batch. #running-req: 2, #token: 1216, token usage: 0.01, cuda graph: True, gen throughput (token/s): 286.13, #queue-req: 0, 
+[2026-12-11 13:30:13] INFO:     127.0.0.1:47392 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:13] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:30:13] INFO:     127.0.0.1:47402 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:13] INFO:     127.0.0.1:47406 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:13] INFO:     127.0.0.1:47422 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:13] Prefill batch. #new-seq: 3, #new-token: 1536, #cached-token: 0, token usage: 0.00, #running-req: 1, #queue-req: 0, 
+[2026-12-11 13:30:13] Decode batch. #running-req: 4, #token: 2077, token usage: 0.01, cuda graph: True, gen throughput (token/s): 216.00, #queue-req: 0, 
+[2026-12-11 13:30:13] Decode batch. #running-req: 4, #token: 2237, token usage: 0.02, cuda graph: True, gen throughput (token/s): 558.55, #queue-req: 0, 
+[2026-12-11 13:30:14] Decode batch. #running-req: 4, #token: 2397, token usage: 0.02, cuda graph: True, gen throughput (token/s): 541.41, #queue-req: 0, 
+[2026-12-11 13:30:14] Decode batch. #running-req: 4, #token: 1918, token usage: 0.01, cuda graph: True, gen throughput (token/s): 521.47, #queue-req: 0, 
+[2026-12-11 13:30:14] INFO:     127.0.0.1:47424 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:14] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:30:14] Decode batch. #running-req: 1, #token: 551, token usage: 0.00, cuda graph: True, gen throughput (token/s): 142.66, #queue-req: 0, 
+[2026-12-11 13:30:15] Decode batch. #running-req: 1, #token: 591, token usage: 0.00, cuda graph: True, gen throughput (token/s): 142.77, #queue-req: 0, 
+[2026-12-11 13:30:15] Decode batch. #running-req: 1, #token: 631, token usage: 0.00, cuda graph: True, gen throughput (token/s): 143.94, #queue-req: 0, 
+[2026-12-11 13:30:15] INFO:     127.0.0.1:47466 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:15] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:30:15] INFO:     127.0.0.1:47450 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:15] INFO:     127.0.0.1:47426 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:15] INFO:     127.0.0.1:47434 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:15] Prefill batch. #new-seq: 3, #new-token: 1536, #cached-token: 0, token usage: 0.00, #running-req: 1, #queue-req: 0, 
+[2026-12-11 13:30:15] Decode batch. #running-req: 4, #token: 2169, token usage: 0.01, cuda graph: True, gen throughput (token/s): 299.86, #queue-req: 0, 
+[2026-12-11 13:30:16] Decode batch. #running-req: 4, #token: 2329, token usage: 0.02, cuda graph: True, gen throughput (token/s): 541.47, #queue-req: 0, 
+[2026-12-11 13:30:16] Decode batch. #running-req: 4, #token: 2489, token usage: 0.02, cuda graph: True, gen throughput (token/s): 509.71, #queue-req: 0, 
+[2026-12-11 13:30:16] INFO:     127.0.0.1:47468 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:16] INFO:     127.0.0.1:47480 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:16] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:30:16] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 1, #queue-req: 0, 
+[2026-12-11 13:30:16] Decode batch. #running-req: 2, #token: 1068, token usage: 0.01, cuda graph: True, gen throughput (token/s): 310.44, #queue-req: 0, 
+[2026-12-11 13:30:17] Decode batch. #running-req: 2, #token: 1148, token usage: 0.01, cuda graph: True, gen throughput (token/s): 280.89, #queue-req: 0, 
+[2026-12-11 13:30:17] Decode batch. #running-req: 2, #token: 1228, token usage: 0.01, cuda graph: True, gen throughput (token/s): 277.08, #queue-req: 0, 
+[2026-12-11 13:30:17] INFO:     127.0.0.1:47542 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:17] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:30:17] INFO:     127.0.0.1:47550 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:17] INFO:     127.0.0.1:47642 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:17] INFO:     127.0.0.1:47494 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:17] INFO:     127.0.0.1:47526 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:17] INFO:     127.0.0.1:47594 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:17] INFO:     127.0.0.1:47654 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:17] INFO:     127.0.0.1:47578 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:17] INFO:     127.0.0.1:47624 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:17] INFO:     127.0.0.1:47502 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:17] INFO:     127.0.0.1:47598 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:17] INFO:     127.0.0.1:47612 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:17] INFO:     127.0.0.1:47518 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:17] INFO:     127.0.0.1:47586 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:17] INFO:     127.0.0.1:47534 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:17] INFO:     127.0.0.1:47640 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:17] INFO:     127.0.0.1:47566 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:17] INFO:     127.0.0.1:47670 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:17] INFO:     127.0.0.1:47672 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:17] INFO:     127.0.0.1:47688 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:17] INFO:     127.0.0.1:47702 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:17] INFO:     127.0.0.1:47716 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:17] INFO:     127.0.0.1:47730 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:17] INFO:     127.0.0.1:47742 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:17] INFO:     127.0.0.1:47752 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:17] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.00, #running-req: 1, #queue-req: 19, 
+[2026-12-11 13:30:17] INFO:     127.0.0.1:47764 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:17] INFO:     127.0.0.1:47766 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:17] INFO:     127.0.0.1:47770 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:17] INFO:     127.0.0.1:47786 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:17] INFO:     127.0.0.1:47796 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:17] INFO:     127.0.0.1:47802 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:17] INFO:     127.0.0.1:47804 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:17] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.02, #running-req: 5, #queue-req: 23, 
+[2026-12-11 13:30:17] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.03, #running-req: 9, #queue-req: 19, 
+[2026-12-11 13:30:17] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.04, #running-req: 13, #queue-req: 15, 
+[2026-12-11 13:30:18] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.06, #running-req: 17, #queue-req: 11, 
+[2026-12-11 13:30:18] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.07, #running-req: 21, #queue-req: 7, 
+[2026-12-11 13:30:18] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.09, #running-req: 25, #queue-req: 3, 
+[2026-12-11 13:30:18] Prefill batch. #new-seq: 3, #new-token: 1536, #cached-token: 0, token usage: 0.10, #running-req: 29, #queue-req: 0, 
+[2026-12-11 13:30:18] Decode batch. #running-req: 32, #token: 16801, token usage: 0.11, cuda graph: True, gen throughput (token/s): 320.93, #queue-req: 0, 
+[2026-12-11 13:30:19] Decode batch. #running-req: 32, #token: 18081, token usage: 0.12, cuda graph: True, gen throughput (token/s): 3570.39, #queue-req: 0, 
+[2026-12-11 13:30:19] Decode batch. #running-req: 32, #token: 19361, token usage: 0.13, cuda graph: True, gen throughput (token/s): 3449.52, #queue-req: 0, 
+[2026-12-11 13:30:19] INFO:     127.0.0.1:47816 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:19] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:30:19] Decode batch. #running-req: 1, #token: 517, token usage: 0.00, cuda graph: True, gen throughput (token/s): 2830.36, #queue-req: 0, 
+[2026-12-11 13:30:20] Decode batch. #running-req: 1, #token: 557, token usage: 0.00, cuda graph: True, gen throughput (token/s): 141.60, #queue-req: 0, 
+[2026-12-11 13:30:20] Decode batch. #running-req: 1, #token: 597, token usage: 0.00, cuda graph: True, gen throughput (token/s): 138.36, #queue-req: 0, 
+[2026-12-11 13:30:20] Decode batch. #running-req: 1, #token: 637, token usage: 0.00, cuda graph: True, gen throughput (token/s): 138.02, #queue-req: 0, 
+[2026-12-11 13:30:20] INFO:     127.0.0.1:47848 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:20] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:30:20] INFO:     127.0.0.1:47832 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:20] INFO:     127.0.0.1:47870 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:20] INFO:     127.0.0.1:47884 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:20] INFO:     127.0.0.1:47830 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:20] INFO:     127.0.0.1:47862 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:20] INFO:     127.0.0.1:47900 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:20] INFO:     127.0.0.1:47872 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:20] INFO:     127.0.0.1:47860 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:20] INFO:     127.0.0.1:47902 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:20] INFO:     127.0.0.1:47910 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:20] INFO:     127.0.0.1:47868 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:20] INFO:     127.0.0.1:47922 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:20] INFO:     127.0.0.1:47932 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:20] INFO:     127.0.0.1:47934 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:20] INFO:     127.0.0.1:47940 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:20] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.00, #running-req: 1, #queue-req: 11, 
+[2026-12-11 13:30:20] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.02, #running-req: 5, #queue-req: 7, 
+[2026-12-11 13:30:20] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.03, #running-req: 9, #queue-req: 3, 
+[2026-12-11 13:30:21] Prefill batch. #new-seq: 3, #new-token: 1536, #cached-token: 0, token usage: 0.04, #running-req: 13, #queue-req: 0, 
+[2026-12-11 13:30:21] Decode batch. #running-req: 16, #token: 8769, token usage: 0.06, cuda graph: True, gen throughput (token/s): 663.00, #queue-req: 0, 
+[2026-12-11 13:30:21] Decode batch. #running-req: 16, #token: 9409, token usage: 0.06, cuda graph: True, gen throughput (token/s): 1941.59, #queue-req: 0, 
+[2026-12-11 13:30:22] Decode batch. #running-req: 16, #token: 10049, token usage: 0.07, cuda graph: True, gen throughput (token/s): 1857.51, #queue-req: 0, 
+[2026-12-11 13:30:22] INFO:     127.0.0.1:50754 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:22] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:30:22] INFO:     127.0.0.1:50770 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:22] INFO:     127.0.0.1:50778 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:22] INFO:     127.0.0.1:50760 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:22] INFO:     127.0.0.1:50784 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:22] INFO:     127.0.0.1:50750 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:22] INFO:     127.0.0.1:50790 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:22] INFO:     127.0.0.1:50806 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:22] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.00, #running-req: 1, #queue-req: 3, 
+[2026-12-11 13:30:22] Prefill batch. #new-seq: 3, #new-token: 1536, #cached-token: 0, token usage: 0.02, #running-req: 5, #queue-req: 0, 
+[2026-12-11 13:30:22] Decode batch. #running-req: 8, #token: 4313, token usage: 0.03, cuda graph: True, gen throughput (token/s): 677.89, #queue-req: 0, 
+[2026-12-11 13:30:23] Decode batch. #running-req: 8, #token: 4633, token usage: 0.03, cuda graph: True, gen throughput (token/s): 981.92, #queue-req: 0, 
+[2026-12-11 13:30:23] Decode batch. #running-req: 8, #token: 4953, token usage: 0.03, cuda graph: True, gen throughput (token/s): 1004.54, #queue-req: 0, 
+[2026-12-11 13:30:23] INFO:     127.0.0.1:50816 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:23] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:30:23] INFO:     127.0.0.1:50898 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:23] INFO:     127.0.0.1:50882 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:23] INFO:     127.0.0.1:51004 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:23] INFO:     127.0.0.1:51026 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:23] INFO:     127.0.0.1:50902 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:23] INFO:     127.0.0.1:50836 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:23] INFO:     127.0.0.1:50922 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:23] INFO:     127.0.0.1:50916 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:23] INFO:     127.0.0.1:50858 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:23] INFO:     127.0.0.1:50964 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:23] INFO:     127.0.0.1:50868 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:23] INFO:     127.0.0.1:50936 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:23] INFO:     127.0.0.1:50854 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:23] INFO:     127.0.0.1:50938 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:23] INFO:     127.0.0.1:50830 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:23] INFO:     127.0.0.1:50948 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:23] INFO:     127.0.0.1:50976 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:23] INFO:     127.0.0.1:50874 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:23] INFO:     127.0.0.1:50844 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:23] INFO:     127.0.0.1:51012 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:23] INFO:     127.0.0.1:50974 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:23] INFO:     127.0.0.1:51036 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:23] INFO:     127.0.0.1:50912 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:23] INFO:     127.0.0.1:50990 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:23] INFO:     127.0.0.1:50880 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:23] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.00, #running-req: 1, #queue-req: 19, 
+[2026-12-11 13:30:23] INFO:     127.0.0.1:51050 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:23] INFO:     127.0.0.1:51056 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:23] INFO:     127.0.0.1:51062 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:23] INFO:     127.0.0.1:51072 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:23] INFO:     127.0.0.1:51080 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:23] INFO:     127.0.0.1:51088 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:23] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.02, #running-req: 5, #queue-req: 23, 
+[2026-12-11 13:30:23] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.03, #running-req: 9, #queue-req: 19, 
+[2026-12-11 13:30:24] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.04, #running-req: 13, #queue-req: 15, 
+[2026-12-11 13:30:24] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.06, #running-req: 17, #queue-req: 11, 
+[2026-12-11 13:30:24] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.07, #running-req: 21, #queue-req: 7, 
+[2026-12-11 13:30:24] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.09, #running-req: 25, #queue-req: 3, 
+[2026-12-11 13:30:24] Prefill batch. #new-seq: 3, #new-token: 1536, #cached-token: 0, token usage: 0.10, #running-req: 29, #queue-req: 0, 
+[2026-12-11 13:30:24] Decode batch. #running-req: 32, #token: 16961, token usage: 0.11, cuda graph: True, gen throughput (token/s): 502.76, #queue-req: 0, 
+[2026-12-11 13:30:25] Decode batch. #running-req: 32, #token: 18241, token usage: 0.12, cuda graph: True, gen throughput (token/s): 3492.02, #queue-req: 0, 
+[2026-12-11 13:30:25] Decode batch. #running-req: 32, #token: 19521, token usage: 0.13, cuda graph: True, gen throughput (token/s): 3342.90, #queue-req: 0, 
+[2026-12-11 13:30:26] INFO:     127.0.0.1:51092 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:26] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:30:26] Decode batch. #running-req: 1, #token: 522, token usage: 0.00, cuda graph: True, gen throughput (token/s): 2481.90, #queue-req: 0, 
+[2026-12-11 13:30:26] Decode batch. #running-req: 1, #token: 562, token usage: 0.00, cuda graph: True, gen throughput (token/s): 136.09, #queue-req: 0, 
+[2026-12-11 13:30:26] Decode batch. #running-req: 1, #token: 602, token usage: 0.00, cuda graph: True, gen throughput (token/s): 134.08, #queue-req: 0, 
+[2026-12-11 13:30:26] INFO:     127.0.0.1:51094 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:26] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:30:26] INFO:     127.0.0.1:51096 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:27] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 1, #queue-req: 0, 
+[2026-12-11 13:30:27] Decode batch. #running-req: 1, #token: 1025, token usage: 0.01, cuda graph: True, gen throughput (token/s): 115.80, #queue-req: 0, 
+[2026-12-11 13:30:27] Decode batch. #running-req: 2, #token: 1107, token usage: 0.01, cuda graph: True, gen throughput (token/s): 260.90, #queue-req: 0, 
+[2026-12-11 13:30:27] Decode batch. #running-req: 2, #token: 1187, token usage: 0.01, cuda graph: True, gen throughput (token/s): 277.03, #queue-req: 0, 
+[2026-12-11 13:30:27] Decode batch. #running-req: 2, #token: 1267, token usage: 0.01, cuda graph: True, gen throughput (token/s): 280.39, #queue-req: 0, 
+[2026-12-11 13:30:27] INFO:     127.0.0.1:51124 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:27] INFO:     127.0.0.1:51178 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:27] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:30:27] INFO:     127.0.0.1:51194 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:27] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 1, #queue-req: 0, 
+[2026-12-11 13:30:27] INFO:     127.0.0.1:51228 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:27] INFO:     127.0.0.1:51212 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:27] INFO:     127.0.0.1:51150 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:27] INFO:     127.0.0.1:51134 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:27] INFO:     127.0.0.1:51224 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:27] INFO:     127.0.0.1:51162 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:27] INFO:     127.0.0.1:51234 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:27] INFO:     127.0.0.1:51170 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:27] INFO:     127.0.0.1:51218 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:27] INFO:     127.0.0.1:51226 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:27] INFO:     127.0.0.1:51250 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:27] INFO:     127.0.0.1:51196 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:28] INFO:     127.0.0.1:51262 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:28] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.01, #running-req: 2, #queue-req: 10, 
+[2026-12-11 13:30:28] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.02, #running-req: 6, #queue-req: 6, 
+[2026-12-11 13:30:28] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.03, #running-req: 10, #queue-req: 2, 
+[2026-12-11 13:30:28] Prefill batch. #new-seq: 2, #new-token: 1024, #cached-token: 0, token usage: 0.05, #running-req: 14, #queue-req: 0, 
+[2026-12-11 13:30:28] Decode batch. #running-req: 16, #token: 8720, token usage: 0.06, cuda graph: True, gen throughput (token/s): 601.07, #queue-req: 0, 
+[2026-12-11 13:30:29] Decode batch. #running-req: 16, #token: 9360, token usage: 0.06, cuda graph: True, gen throughput (token/s): 1929.64, #queue-req: 0, 
+[2026-12-11 13:30:29] Decode batch. #running-req: 16, #token: 10000, token usage: 0.07, cuda graph: True, gen throughput (token/s): 1910.44, #queue-req: 0, 
+[2026-12-11 13:30:29] INFO:     127.0.0.1:51290 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:29] INFO:     127.0.0.1:51268 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:29] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:30:29] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 1, #queue-req: 0, 
+[2026-12-11 13:30:29] INFO:     127.0.0.1:51276 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:29] INFO:     127.0.0.1:51270 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:29] INFO:     127.0.0.1:51306 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:29] INFO:     127.0.0.1:51308 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:29] INFO:     127.0.0.1:51312 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:29] INFO:     127.0.0.1:51314 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:29] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.01, #running-req: 2, #queue-req: 2, 
+[2026-12-11 13:30:29] Prefill batch. #new-seq: 2, #new-token: 1024, #cached-token: 0, token usage: 0.02, #running-req: 6, #queue-req: 0, 
+[2026-12-11 13:30:30] Decode batch. #running-req: 8, #token: 4296, token usage: 0.03, cuda graph: True, gen throughput (token/s): 730.98, #queue-req: 0, 
+[2026-12-11 13:30:30] Decode batch. #running-req: 8, #token: 4616, token usage: 0.03, cuda graph: True, gen throughput (token/s): 1020.34, #queue-req: 0, 
+[2026-12-11 13:30:30] Decode batch. #running-req: 8, #token: 4936, token usage: 0.03, cuda graph: True, gen throughput (token/s): 1029.28, #queue-req: 0, 
+[2026-12-11 13:30:30] INFO:     127.0.0.1:51324 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:30] INFO:     127.0.0.1:51336 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:30] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:30:30] INFO:     127.0.0.1:51346 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:30] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 1, #queue-req: 0, 
+[2026-12-11 13:30:30] INFO:     127.0.0.1:51348 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:30] Prefill batch. #new-seq: 2, #new-token: 1024, #cached-token: 0, token usage: 0.01, #running-req: 2, #queue-req: 0, 
+[2026-12-11 13:30:31] Decode batch. #running-req: 4, #token: 2116, token usage: 0.01, cuda graph: True, gen throughput (token/s): 557.60, #queue-req: 0, 
+[2026-12-11 13:30:31] Decode batch. #running-req: 4, #token: 2276, token usage: 0.02, cuda graph: True, gen throughput (token/s): 534.06, #queue-req: 0, 
+[2026-12-11 13:30:31] Decode batch. #running-req: 4, #token: 2436, token usage: 0.02, cuda graph: True, gen throughput (token/s): 538.15, #queue-req: 0, 
+[2026-12-11 13:30:31] INFO:     127.0.0.1:51288 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:31] INFO:     127.0.0.1:51286 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:31] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:30:32] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 1, #queue-req: 0, 
+[2026-12-11 13:30:32] Decode batch. #running-req: 2, #token: 1042, token usage: 0.01, cuda graph: True, gen throughput (token/s): 378.13, #queue-req: 0, 
+[2026-12-11 13:30:32] Decode batch. #running-req: 2, #token: 1122, token usage: 0.01, cuda graph: True, gen throughput (token/s): 286.72, #queue-req: 0, 
+[2026-12-11 13:30:32] Decode batch. #running-req: 2, #token: 1202, token usage: 0.01, cuda graph: True, gen throughput (token/s): 285.80, #queue-req: 0, 
+[2026-12-11 13:30:32] Decode batch. #running-req: 2, #token: 0, token usage: 0.00, cuda graph: True, gen throughput (token/s): 280.13, #queue-req: 0, 
+[2026-12-11 13:30:32] INFO:     127.0.0.1:51316 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:32] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:30:32] INFO:     127.0.0.1:51310 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:32] INFO:     127.0.0.1:51314 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:32] INFO:     127.0.0.1:51332 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:32] INFO:     127.0.0.1:51320 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:32] INFO:     127.0.0.1:51336 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:32] INFO:     127.0.0.1:51350 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:32] INFO:     127.0.0.1:51360 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:32] INFO:     127.0.0.1:51370 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:33] INFO:     127.0.0.1:51386 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:33] INFO:     127.0.0.1:51402 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:33] INFO:     127.0.0.1:51416 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:33] INFO:     127.0.0.1:51424 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:33] INFO:     127.0.0.1:51430 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:33] INFO:     127.0.0.1:51438 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:33] INFO:     127.0.0.1:51452 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:33] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.00, #running-req: 1, #queue-req: 11, 
+[2026-12-11 13:30:33] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.02, #running-req: 5, #queue-req: 7, 
+[2026-12-11 13:30:33] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.03, #running-req: 9, #queue-req: 3, 
+[2026-12-11 13:30:33] Prefill batch. #new-seq: 3, #new-token: 1536, #cached-token: 0, token usage: 0.04, #running-req: 13, #queue-req: 0, 
+[2026-12-11 13:30:33] Decode batch. #running-req: 16, #token: 8833, token usage: 0.06, cuda graph: True, gen throughput (token/s): 709.04, #queue-req: 0, 
+[2026-12-11 13:30:34] Decode batch. #running-req: 16, #token: 9473, token usage: 0.06, cuda graph: True, gen throughput (token/s): 1853.52, #queue-req: 0, 
+[2026-12-11 13:30:34] Decode batch. #running-req: 16, #token: 10113, token usage: 0.07, cuda graph: True, gen throughput (token/s): 1831.55, #queue-req: 0, 
+[2026-12-11 13:30:34] INFO:     127.0.0.1:51456 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:34] INFO:     127.0.0.1:51464 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:34] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:30:34] INFO:     127.0.0.1:51478 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:34] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 1, #queue-req: 0, 
+[2026-12-11 13:30:34] INFO:     127.0.0.1:51494 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:34] Prefill batch. #new-seq: 2, #new-token: 1024, #cached-token: 0, token usage: 0.01, #running-req: 2, #queue-req: 0, 
+[2026-12-11 13:30:35] Decode batch. #running-req: 4, #token: 2176, token usage: 0.01, cuda graph: True, gen throughput (token/s): 551.58, #queue-req: 0, 
+[2026-12-11 13:30:35] Decode batch. #running-req: 4, #token: 2336, token usage: 0.02, cuda graph: True, gen throughput (token/s): 522.92, #queue-req: 0, 
+[2026-12-11 13:30:35] Decode batch. #running-req: 4, #token: 2496, token usage: 0.02, cuda graph: True, gen throughput (token/s): 509.16, #queue-req: 0, 
+[2026-12-11 13:30:35] INFO:     127.0.0.1:51550 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:35] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:30:35] INFO:     127.0.0.1:51572 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:35] INFO:     127.0.0.1:51604 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:35] INFO:     127.0.0.1:51510 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:35] INFO:     127.0.0.1:51512 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:35] INFO:     127.0.0.1:51636 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:35] INFO:     127.0.0.1:51624 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:35] INFO:     127.0.0.1:51580 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:35] INFO:     127.0.0.1:51682 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:35] INFO:     127.0.0.1:51534 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:35] INFO:     127.0.0.1:51706 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:35] INFO:     127.0.0.1:51646 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:35] INFO:     127.0.0.1:51720 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:35] INFO:     127.0.0.1:51688 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:35] INFO:     127.0.0.1:51660 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:35] INFO:     127.0.0.1:51596 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:35] INFO:     127.0.0.1:51732 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:35] INFO:     127.0.0.1:51668 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:35] INFO:     127.0.0.1:51696 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:35] INFO:     127.0.0.1:51700 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:35] INFO:     127.0.0.1:51640 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:35] INFO:     127.0.0.1:51564 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:35] INFO:     127.0.0.1:51514 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:35] INFO:     127.0.0.1:51736 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:35] INFO:     127.0.0.1:51728 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:35] INFO:     127.0.0.1:51518 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:35] INFO:     127.0.0.1:51620 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:35] INFO:     127.0.0.1:51738 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:35] INFO:     127.0.0.1:51744 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:35] INFO:     127.0.0.1:51756 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:35] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.00, #running-req: 1, #queue-req: 23, 
+[2026-12-11 13:30:35] INFO:     127.0.0.1:51762 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:35] INFO:     127.0.0.1:51776 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:35] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.02, #running-req: 5, #queue-req: 23, 
+[2026-12-11 13:30:36] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.03, #running-req: 9, #queue-req: 19, 
+[2026-12-11 13:30:36] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.04, #running-req: 13, #queue-req: 15, 
+[2026-12-11 13:30:36] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.06, #running-req: 17, #queue-req: 11, 
+[2026-12-11 13:30:36] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.07, #running-req: 21, #queue-req: 7, 
+[2026-12-11 13:30:36] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.09, #running-req: 25, #queue-req: 3, 
+[2026-12-11 13:30:36] Prefill batch. #new-seq: 3, #new-token: 1536, #cached-token: 0, token usage: 0.10, #running-req: 29, #queue-req: 0, 
+[2026-12-11 13:30:37] Decode batch. #running-req: 32, #token: 17121, token usage: 0.12, cuda graph: True, gen throughput (token/s): 524.44, #queue-req: 0, 
+[2026-12-11 13:30:37] Decode batch. #running-req: 32, #token: 18401, token usage: 0.12, cuda graph: True, gen throughput (token/s): 3398.28, #queue-req: 0, 
+[2026-12-11 13:30:37] Decode batch. #running-req: 32, #token: 19681, token usage: 0.13, cuda graph: True, gen throughput (token/s): 3321.66, #queue-req: 0, 
+[2026-12-11 13:30:38] INFO:     127.0.0.1:51782 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:38] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:30:38] INFO:     127.0.0.1:51794 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:38] INFO:     127.0.0.1:51792 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:38] INFO:     127.0.0.1:51802 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:38] INFO:     127.0.0.1:51814 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:38] INFO:     127.0.0.1:51818 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:38] INFO:     127.0.0.1:51826 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:38] INFO:     127.0.0.1:51834 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:38] Prefill batch. #new-seq: 4, #new-token: 2048, #cached-token: 0, token usage: 0.00, #running-req: 1, #queue-req: 3, 
+[2026-12-11 13:30:38] Prefill batch. #new-seq: 3, #new-token: 1536, #cached-token: 0, token usage: 0.02, #running-req: 5, #queue-req: 0, 
+[2026-12-11 13:30:38] Decode batch. #running-req: 8, #token: 4209, token usage: 0.03, cuda graph: True, gen throughput (token/s): 1437.39, #queue-req: 0, 
+[2026-12-11 13:30:38] Decode batch. #running-req: 8, #token: 4529, token usage: 0.03, cuda graph: True, gen throughput (token/s): 998.53, #queue-req: 0, 
+[2026-12-11 13:30:39] Decode batch. #running-req: 8, #token: 4849, token usage: 0.03, cuda graph: True, gen throughput (token/s): 975.18, #queue-req: 0, 
+[2026-12-11 13:30:39] INFO:     127.0.0.1:51850 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:39] Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:30:39] Decode batch. #running-req: 1, #token: 518, token usage: 0.00, cuda graph: True, gen throughput (token/s): 800.89, #queue-req: 0, 
+[2026-12-11 13:30:39] Decode batch. #running-req: 1, #token: 558, token usage: 0.00, cuda graph: True, gen throughput (token/s): 131.67, #queue-req: 0, 
+[2026-12-11 13:30:40] Decode batch. #running-req: 1, #token: 598, token usage: 0.00, cuda graph: True, gen throughput (token/s): 131.85, #queue-req: 0, 
+[2026-12-11 13:30:40] Decode batch. #running-req: 1, #token: 638, token usage: 0.00, cuda graph: True, gen throughput (token/s): 136.09, #queue-req: 0, 
+[2026-12-11 13:30:40] Prefill batch. #new-seq: 1, #new-token: 43, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:30:40] INFO:     127.0.0.1:51866 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:40] Prefill batch. #new-seq: 1, #new-token: 43, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:30:40] INFO:     127.0.0.1:51870 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:40] Prefill batch. #new-seq: 1, #new-token: 44, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-11 13:30:40] INFO:     127.0.0.1:51884 - "POST /v1/completions HTTP/1.1" 200 OK
+[2026-12-11 13:30:40] SIGTERM received. signum=None frame=None. Draining requests and shutting down...
+[2026-12-11 13:30:44] Gracefully exiting... remaining number of requests 0

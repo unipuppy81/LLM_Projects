@@ -1,0 +1,10 @@
+{
+  "engine": "sglang",
+  "graph": "on",
+  "concurrency": 1,
+  "input_length": 512,
+  "output_tokens": 128,
+  "warmup_waves": 1,
+  "captured_waves": 1,
+  "scope": "서버 준비 및 워밍업 이후 단일 HTTP 요청 묶음; 초기화 제외; 프로파일러 오버헤드 포함"
+}

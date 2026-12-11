@@ -1,0 +1,2 @@
+INFO 12-11 11:09:09 [__init__.py:216] Automatically detected platform cuda.
+0.10.2

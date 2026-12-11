@@ -1,0 +1,267 @@
+[
+  {
+    "engine": "vllm",
+    "command": [
+      "/home/user_uni/llm-workspace/.venv/bin/vllm",
+      "serve",
+      "/home/user_uni/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "--served-model-name",
+      "qwen25-1.5b",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "50673",
+      "--dtype",
+      "float16",
+      "--max-model-len",
+      "2048",
+      "--max-num-seqs",
+      "1",
+      "--gpu-memory-utilization",
+      "0.85",
+      "--no-enable-prefix-caching",
+      "--generation-config",
+      "vllm",
+      "--enforce-eager"
+    ],
+    "help_returncode": 0,
+    "version_returncode": 0,
+    "expected_prompt_tokens": 43,
+    "before_server": {
+      "returncode": 0,
+      "stdout": "NVIDIA GeForce RTX 3080 Ti, 1323, 12288, 34.11, 200.00",
+      "stderr": ""
+    },
+    "models": {
+      "object": "list",
+      "data": [
+        {
+          "id": "qwen25-1.5b",
+          "object": "model",
+          "created": 1796954971,
+          "owned_by": "vllm",
+          "root": "/home/user_uni/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "parent": null,
+          "max_model_len": 2048,
+          "permission": [
+            {
+              "id": "modelperm-9e5e6148fd6c4fa9b4ce059a973888f3",
+              "object": "model_permission",
+              "created": 1796954971,
+              "allow_create_engine": false,
+              "allow_sampling": true,
+              "allow_logprobs": true,
+              "allow_search_indices": false,
+              "allow_view": true,
+              "allow_fine_tuning": false,
+              "organization": "*",
+              "group": null,
+              "is_blocking": false
+            }
+          ]
+        }
+      ]
+    },
+    "server_ready_gpu": {
+      "returncode": 0,
+      "stdout": "NVIDIA GeForce RTX 3080 Ti, 11901, 12288, 145.76, 200.00",
+      "stderr": ""
+    },
+    "request": {
+      "model": "qwen25-1.5b",
+      "prompt": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nWhat is 2 + 3? Reply with only the number.<|im_end|>\n<|im_start|>assistant\n",
+      "temperature": 0.0,
+      "max_tokens": 32,
+      "stream": false
+    },
+    "request_latency_ms": 71.54211499982921,
+    "response": {
+      "id": "cmpl-cc561f4c54304f7f885fbe8081e71b21",
+      "object": "text_completion",
+      "created": 1796954971,
+      "model": "qwen25-1.5b",
+      "choices": [
+        {
+          "index": 0,
+          "text": "5",
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "prompt_logprobs": null,
+          "prompt_token_ids": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": null,
+      "usage": {
+        "prompt_tokens": 43,
+        "total_tokens": 45,
+        "completion_tokens": 2,
+        "prompt_tokens_details": null
+      },
+      "kv_transfer_params": null
+    },
+    "answer": "5",
+    "usage": {
+      "prompt_tokens": 43,
+      "total_tokens": 45,
+      "completion_tokens": 2,
+      "prompt_tokens_details": null
+    },
+    "prompt_count_match": true,
+    "quality_pass": true,
+    "after_request_gpu": {
+      "returncode": 0,
+      "stdout": "NVIDIA GeForce RTX 3080 Ti, 11901, 12288, 145.68, 200.00",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "after_shutdown_gpu": {
+      "returncode": 0,
+      "stdout": "NVIDIA GeForce RTX 3080 Ti, 1277, 12288, 141.64, 200.00",
+      "stderr": ""
+    }
+  },
+  {
+    "engine": "llama.cpp",
+    "command": [
+      "/home/user_uni/llm-workspace/llama-cpp/source/build/bin/llama-server",
+      "-m",
+      "/home/user_uni/llm-workspace/llama-cpp/models/qwen2.5-1.5b-f16.gguf",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "41577",
+      "-ngl",
+      "99",
+      "-c",
+      "2048",
+      "-np",
+      "1",
+      "-ctk",
+      "f16",
+      "-ctv",
+      "f16"
+    ],
+    "help_returncode": 0,
+    "version_returncode": 0,
+    "expected_prompt_tokens": 43,
+    "before_server": {
+      "returncode": 0,
+      "stdout": "NVIDIA GeForce RTX 3080 Ti, 1284, 12288, 129.69, 200.00",
+      "stderr": ""
+    },
+    "models": {
+      "models": [
+        {
+          "name": "/home/user_uni/llm-workspace/llama-cpp/models/qwen2.5-1.5b-f16.gguf",
+          "model": "/home/user_uni/llm-workspace/llama-cpp/models/qwen2.5-1.5b-f16.gguf",
+          "modified_at": "",
+          "size": "",
+          "digest": "",
+          "type": "model",
+          "description": "",
+          "tags": [
+            ""
+          ],
+          "capabilities": [
+            "completion"
+          ],
+          "parameters": "",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "",
+            "families": [
+              ""
+            ],
+            "parameter_size": "",
+            "quantization_level": ""
+          }
+        }
+      ],
+      "object": "list",
+      "data": [
+        {
+          "id": "/home/user_uni/llm-workspace/llama-cpp/models/qwen2.5-1.5b-f16.gguf",
+          "object": "model",
+          "created": 1796954973,
+          "owned_by": "llamacpp",
+          "meta": {
+            "vocab_type": 2,
+            "n_vocab": 151936,
+            "n_ctx_train": 32768,
+            "n_embd": 1536,
+            "n_params": 1543714304,
+            "size": 3087718400
+          }
+        }
+      ]
+    },
+    "server_ready_gpu": {
+      "returncode": 0,
+      "stdout": "NVIDIA GeForce RTX 3080 Ti, 4882, 12288, 139.47, 200.00",
+      "stderr": ""
+    },
+    "request": {
+      "model": "/home/user_uni/llm-workspace/llama-cpp/models/qwen2.5-1.5b-f16.gguf",
+      "prompt": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nWhat is 2 + 3? Reply with only the number.<|im_end|>\n<|im_start|>assistant\n",
+      "temperature": 0.0,
+      "max_tokens": 32,
+      "stream": false,
+      "cache_prompt": false
+    },
+    "request_latency_ms": 125.04009299937024,
+    "response": {
+      "choices": [
+        {
+          "text": "5",
+          "index": 0,
+          "logprobs": null,
+          "finish_reason": "stop"
+        }
+      ],
+      "created": 1796954973,
+      "model": "/home/user_uni/llm-workspace/llama-cpp/models/qwen2.5-1.5b-f16.gguf",
+      "system_fingerprint": "b1-c49daff",
+      "object": "text_completion",
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 43,
+        "total_tokens": 45
+      },
+      "id": "chatcmpl-YTYy0xISEtQ2i5f5kWrjJ6peVV9tSK54",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 43,
+        "prompt_ms": 115.415,
+        "prompt_per_token_ms": 2.6840697674418608,
+        "prompt_per_second": 372.56855694667064,
+        "predicted_n": 2,
+        "predicted_ms": 6.833,
+        "predicted_per_token_ms": 3.4165,
+        "predicted_per_second": 292.6972047416947
+      }
+    },
+    "answer": "5",
+    "usage": {
+      "completion_tokens": 2,
+      "prompt_tokens": 43,
+      "total_tokens": 45
+    },
+    "prompt_count_match": true,
+    "quality_pass": true,
+    "after_request_gpu": {
+      "returncode": 0,
+      "stdout": "NVIDIA GeForce RTX 3080 Ti, 4930, 12288, 142.28, 200.00",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "after_shutdown_gpu": {
+      "returncode": 0,
+      "stdout": "NVIDIA GeForce RTX 3080 Ti, 1295, 12288, 140.98, 200.00",
+      "stderr": ""
+    }
+  }
+]

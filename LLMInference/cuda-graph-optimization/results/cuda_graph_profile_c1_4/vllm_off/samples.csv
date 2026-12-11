@@ -1,0 +1,2 @@
+valid,error,input_tokens,output_tokens,expected_input_tokens,first_text_ms,last_text_ms,tpot_est_ms,latency_ms,text_chunks,finish_reason,done,start_monotonic,end_monotonic,engine,input_length,concurrency,repeat,request
+True,,512,128,512,31.48874600083218,1596.2812260004284,12.321200629918081,1596.4060610021988,128,length,True,17369.646786897,17371.243192958,vllm,512,1,0,0

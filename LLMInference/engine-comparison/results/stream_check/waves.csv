@@ -1,0 +1,4 @@
+engine,input_length,concurrency,repeat,requests,valid,elapsed_ms,total_output_tokens,peak_sampled_gpu_mib,aggregate_tok_s
+vllm,512,1,0,1,1,1304.595462001089,128,11952.0,98.11470584426513
+llama.cpp,512,1,0,1,1,1078.500855999664,128,4945.0,118.68326231540782
+sglang,512,1,0,1,1,1867.3259560000588,128,10024.0,68.547218330422

@@ -1,0 +1,20 @@
+
+$ /opt/nvidia/nsight-systems/2025.6.3/bin/nsys launch --session-new=graph_fbc5d8e88737 --trace=cuda,nvtx --cuda-graph-trace=node --show-output=true /home/user_uni/llm-workspace/engine-comparison/.venv-sglang/bin/python -m sglang.launch_server --model-path /home/user_uni/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --served-model-name qwen25-1.5b --host 127.0.0.1 --port 48011 --dtype float16 --context-length 4352 --max-running-requests 32 --mem-fraction-static 0.65 --disable-radix-cache --attention-backend triton --sampling-backend pytorch --cuda-graph-max-bs 32 --random-seed 42
+
+$ /opt/nvidia/nsight-systems/2025.6.3/bin/nsys start --session=graph_fbc5d8e88737 --sample=none --cpuctxsw=none -o /home/user_uni/llm-workspace/engine-comparison/results/cuda_graph_profile_c1_4/sglang_on/sglang_graph_on
+
+returncode=0
+
+$ /opt/nvidia/nsight-systems/2025.6.3/bin/nsys stop --session=graph_fbc5d8e88737
+Generating '/tmp/nsys-report-9caa.qdstrm'
+[1/1] [0%                          ] sglang_graph_on.nsys-rep[1/1] [0%                          ] sglang_graph_on.nsys-rep[1/1] [=17%                        ] sglang_graph_on.nsys-rep[1/1] [13%                         ] sglang_graph_on.nsys-rep[1/1] [====26%                     ] sglang_graph_on.nsys-rep[1/1] [=======38%                  ] sglang_graph_on.nsys-rep[1/1] [===========50%              ] sglang_graph_on.nsys-rep[1/1] [========================100%] sglang_graph_on.nsys-rep[1/1] [========================100%] sglang_graph_on.nsys-rep
+Generated:
+	/home/user_uni/llm-workspace/engine-comparison/results/cuda_graph_profile_c1_4/sglang_on/sglang_graph_on.nsys-rep
+
+returncode=0
+
+$ /opt/nvidia/nsight-systems/2025.6.3/bin/nsys shutdown --session=graph_fbc5d8e88737 --kill=sigterm
+
+returncode=0
+
+launch_returncode=0

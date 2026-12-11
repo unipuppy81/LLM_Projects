@@ -1,0 +1,9 @@
+{
+  "graph_launch_lines": [],
+  "kernel_launch_lines": [
+    "     39.3        177892405      26156    6801.2    6333.0      3128    279470       3775.0  cudaLaunchKernel               ",
+    "     29.3        132459445      21688    6107.5    5714.0      2811    280360       4029.2  cuLaunchKernel                 ",
+    "      0.0           225517         28    8054.2    7576.5      6748     12852       1394.2  cudaLaunchKernelExC_v11060     "
+  ],
+  "report_bytes": 2628561
+}

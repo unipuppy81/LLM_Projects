@@ -1,0 +1,59 @@
+{
+  "engine": "sglang",
+  "before_server": {
+    "returncode": 0,
+    "stdout": "NVIDIA GeForce RTX 3080 Ti, 1242, 12288, 172.95, 200.00",
+    "stderr": ""
+  },
+  "command": [
+    "/home/user_uni/llm-workspace/engine-comparison/.venv-sglang/bin/python",
+    "-m",
+    "sglang.launch_server",
+    "--model-path",
+    "/home/user_uni/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "--served-model-name",
+    "qwen25-1.5b",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "47997",
+    "--dtype",
+    "float16",
+    "--context-length",
+    "4352",
+    "--max-running-requests",
+    "1",
+    "--mem-fraction-static",
+    "0.75",
+    "--disable-radix-cache",
+    "--disable-cuda-graph",
+    "--attention-backend",
+    "triton",
+    "--sampling-backend",
+    "pytorch"
+  ],
+  "ready_gpu": {
+    "returncode": 0,
+    "stdout": "NVIDIA GeForce RTX 3080 Ti, 9987, 12288, 123.83, 200.00",
+    "stderr": ""
+  },
+  "models": {
+    "object": "list",
+    "data": [
+      {
+        "id": "qwen25-1.5b",
+        "object": "model",
+        "created": 1796956651,
+        "owned_by": "sglang",
+        "root": "qwen25-1.5b",
+        "max_model_len": 4352
+      }
+    ]
+  },
+  "status": "PASS",
+  "after_shutdown_gpu": {
+    "returncode": 0,
+    "stdout": "NVIDIA GeForce RTX 3080 Ti, 1243, 12288, 72.94, 200.00",
+    "stderr": ""
+  }
+}

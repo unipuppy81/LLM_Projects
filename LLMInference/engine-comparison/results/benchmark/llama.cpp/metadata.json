@@ -1,0 +1,85 @@
+{
+  "engine": "llama.cpp",
+  "before_server": {
+    "returncode": 0,
+    "stdout": "NVIDIA GeForce RTX 3080 Ti, 1225, 12288, 174.47, 200.00",
+    "stderr": ""
+  },
+  "command": [
+    "/home/user_uni/llm-workspace/llama-cpp/source/build/bin/llama-server",
+    "-m",
+    "/home/user_uni/llm-workspace/llama-cpp/models/qwen2.5-1.5b-f16.gguf",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "46599",
+    "-ngl",
+    "99",
+    "-c",
+    "139264",
+    "-np",
+    "32",
+    "-ctk",
+    "f16",
+    "-ctv",
+    "f16"
+  ],
+  "ready_gpu": {
+    "returncode": 0,
+    "stdout": "NVIDIA GeForce RTX 3080 Ti, 8591, 12288, 149.33, 200.00",
+    "stderr": ""
+  },
+  "models": {
+    "models": [
+      {
+        "name": "/home/user_uni/llm-workspace/llama-cpp/models/qwen2.5-1.5b-f16.gguf",
+        "model": "/home/user_uni/llm-workspace/llama-cpp/models/qwen2.5-1.5b-f16.gguf",
+        "modified_at": "",
+        "size": "",
+        "digest": "",
+        "type": "model",
+        "description": "",
+        "tags": [
+          ""
+        ],
+        "capabilities": [
+          "completion"
+        ],
+        "parameters": "",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "",
+          "families": [
+            ""
+          ],
+          "parameter_size": "",
+          "quantization_level": ""
+        }
+      }
+    ],
+    "object": "list",
+    "data": [
+      {
+        "id": "/home/user_uni/llm-workspace/llama-cpp/models/qwen2.5-1.5b-f16.gguf",
+        "object": "model",
+        "created": 1796956842,
+        "owned_by": "llamacpp",
+        "meta": {
+          "vocab_type": 2,
+          "n_vocab": 151936,
+          "n_ctx_train": 32768,
+          "n_embd": 1536,
+          "n_params": 1543714304,
+          "size": 3087718400
+        }
+      }
+    ]
+  },
+  "status": "PASS",
+  "after_shutdown_gpu": {
+    "returncode": 0,
+    "stdout": "NVIDIA GeForce RTX 3080 Ti, 1325, 12288, 161.28, 200.00",
+    "stderr": ""
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "assets": {
+    "hf": {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "path": "/home/user_uni/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "missing": [],
+      "architectures": [
+        "Qwen2ForCausalLM"
+      ],
+      "model_type": "qwen2",
+      "dtype": "bfloat16",
+      "max_position_embeddings": 32768,
+      "quantization_config": null,
+      "weight_files": [
+        "model.safetensors"
+      ],
+      "weight_bytes": 3087467144,
+      "files_present": true
+    },
+    "gguf": "/home/user_uni/llm-workspace/llama-cpp/models/qwen2.5-1.5b-f16.gguf",
+    "llama": "/home/user_uni/llm-workspace/llama-cpp/source/build/bin/llama-server",
+    "vllm": "/home/user_uni/llm-workspace/.venv/bin/vllm"
+  },
+  "engines": [
+    "vllm",
+    "llama.cpp",
+    "sglang"
+  ],
+  "lengths": [
+    512,
+    2048,
+    4096
+  ],
+  "suffix_tokens": 128,
+  "repeats": 5,
+  "output_tokens": 128,
+  "concurrency": 1,
+  "precision": "FP16",
+  "warmup_pairs": 1,
+  "method": "각 반복의 신규 접두사 A 요청 직후 동일 접두사와 다른 접미사 B 요청. 캐시 OFF/ON 동일 입력.",
+  "limitation": "첫 텍스트 수신 기반 TTFT 및 TPOT 추정. cached_tokens_reported 누락은 0이 아님. llama.cpp 실제 재사용은 서버 로그 확인."
+}

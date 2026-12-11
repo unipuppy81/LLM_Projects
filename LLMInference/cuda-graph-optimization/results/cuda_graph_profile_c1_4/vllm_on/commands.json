@@ -1,0 +1,59 @@
+{
+  "launch": [
+    "/opt/nvidia/nsight-systems/2025.6.3/bin/nsys",
+    "launch",
+    "--session-new=graph_30c7e73da0e9",
+    "--trace=cuda,nvtx",
+    "--cuda-graph-trace=node",
+    "--show-output=true",
+    "/home/user_uni/llm-workspace/.venv/bin/vllm",
+    "serve",
+    "/home/user_uni/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "--served-model-name",
+    "qwen25-1.5b",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "47181",
+    "--dtype",
+    "float16",
+    "--max-model-len",
+    "4352",
+    "--max-num-seqs",
+    "32",
+    "--gpu-memory-utilization",
+    "0.75",
+    "--no-enable-prefix-caching",
+    "--generation-config",
+    "vllm",
+    "--compilation-config",
+    "{\"level\": 3, \"cudagraph_mode\": \"PIECEWISE\", \"cudagraph_capture_sizes\": [1, 2, 4, 8, 16, 32]}"
+  ],
+  "start": [
+    "/opt/nvidia/nsight-systems/2025.6.3/bin/nsys",
+    "start",
+    "--session=graph_30c7e73da0e9",
+    "--sample=none",
+    "--cpuctxsw=none",
+    "-o",
+    "/home/user_uni/llm-workspace/engine-comparison/results/cuda_graph_profile_c1_4/vllm_on/vllm_graph_on"
+  ],
+  "stop": [
+    "/opt/nvidia/nsight-systems/2025.6.3/bin/nsys",
+    "stop",
+    "--session=graph_30c7e73da0e9"
+  ],
+  "shutdown": [
+    "/opt/nvidia/nsight-systems/2025.6.3/bin/nsys",
+    "shutdown",
+    "--session=graph_30c7e73da0e9",
+    "--kill=sigterm"
+  ],
+  "stats": [
+    "/opt/nvidia/nsight-systems/2025.6.3/bin/nsys",
+    "stats",
+    "--report",
+    "cuda_api_sum,cuda_gpu_kern_sum",
+    "/home/user_uni/llm-workspace/engine-comparison/results/cuda_graph_profile_c1_4/vllm_on/vllm_graph_on.nsys-rep"
+  ]
+}

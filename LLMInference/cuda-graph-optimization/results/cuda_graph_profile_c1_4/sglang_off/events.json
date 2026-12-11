@@ -1,0 +1,2491 @@
+[
+  {
+    "valid": true,
+    "error": null,
+    "input_tokens": 512,
+    "output_tokens": 128,
+    "expected_input_tokens": 512,
+    "first_text_ms": 34.62427900012699,
+    "last_text_ms": 1813.8053729999228,
+    "tpot_est_ms": 14.009299952754297,
+    "latency_ms": 1813.901346999046,
+    "text_chunks": 128,
+    "finish_reason": "length",
+    "done": true,
+    "start_monotonic": 17420.432093524,
+    "end_monotonic": 17422.245994871,
+    "payload": {
+      "model": "qwen25-1.5b",
+      "prompt": " mountain stone window orange blue window science silver train blue forest forest silver orange river green silver silver ocean planet book ocean book blue garden window paper garden silver green train science mountain book train train water mountain blue cloud garden mountain orange garden water planet science silver orange paper book train mountain book green mountain music blue planet green cloud stone stone book silver mountain train book garden river green ocean flower planet forest science planet stone music stone blue paper music silver flower blue forest planet stone book forest forest planet planet stone water train book window music mountain stone train flower orange green river blue green silver orange train paper paper mountain blue music window science silver orange orange window science river book water paper flower ocean blue ocean silver paper book silver garden water cloud ocean flower forest paper water paper science ocean stone train flower ocean water planet planet ocean paper silver blue stone water ocean orange blue music science silver mountain silver planet green paper mountain stone planet music silver flower train water ocean planet silver water music river ocean planet garden green paper forest train silver orange music garden garden cloud water blue music blue cloud ocean stone window garden blue river forest book window silver green window ocean green blue water water window ocean river train orange silver train paper science garden book garden blue paper forest science mountain silver stone water flower science music mountain planet river cloud ocean book garden paper paper water planet music silver planet paper paper planet mountain forest garden stone cloud science ocean river garden science window blue paper ocean window music silver book book ocean planet paper water silver cloud cloud blue water book planet music green river blue window stone ocean orange book flower train flower cloud forest music river green paper stone book paper music green music ocean orange cloud book blue cloud orange forest forest forest train ocean blue silver blue planet train orange mountain forest science science blue green planet paper orange flower green forest cloud science ocean stone ocean paper water paper cloud silver forest garden science orange ocean cloud mountain garden music planet book ocean orange river blue garden blue cloud river paper planet ocean water garden forest window cloud flower train paper ocean silver train window cloud green silver planet silver stone flower orange mountain cloud river train science orange forest blue book cloud stone mountain mountain music river science flower ocean green ocean stone paper train green planet orange river water orange blue forest flower train music mountain orange window water forest ocean paper stone window mountain mountain garden forest orange paper water science water water orange window silver river river orange planet garden paper orange river window window river paper water science forest ocean window green river planet blue stone window planet science silver silver music paper window water science science science paper science blue mountain stone orange book flower book window garden silver ocean river green forest cloud planet planet river blue science flower planet train river",
+      "temperature": 0.0,
+      "max_tokens": 128,
+      "ignore_eos": true,
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      }
+    },
+    "usage": {
+      "prompt_tokens": 512,
+      "total_tokens": 640,
+      "completion_tokens": 128,
+      "reasoning_tokens": 0
+    },
+    "text": " blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue green river blue paper blue",
+    "events": [
+      {
+        "arrival_ms": 34.62427900012699,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 51.0170890011068,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 65.40034499994363,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 81.46777599904453,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 96.14201200020034,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 112.4739020015113,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 125.8581990005041,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 139.60541800042847,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 153.66473399990355,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 167.95749100128887,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 181.50319699998363,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 195.90835599956335,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 210.3182540013222,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 224.70757200062508,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 238.51857400222798,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 252.22794200089993,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 265.88658599939663,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 279.3667900004948,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 293.09421600191854,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 306.4330870001868,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 319.8132540019287,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 333.41059400117956,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 346.9869370019296,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 360.86356500163674,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 374.50004700076533,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 390.4906400020991,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 403.86537100130226,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 417.17350000180886,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 431.86567000157083,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 445.2729949989589,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 461.09735800200724,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 475.29833700173185,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 488.739363001514,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 501.7386979998264,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 515.9909809990495,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 529.5196090009995,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 542.6796739993733,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 556.7776999996568,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 570.6372700005886,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 584.0697730018292,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 597.7928390020679,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 611.6640450018167,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 625.5601400007436,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 639.5102130009036,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 652.4153669997759,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 668.7353740016988,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 683.2696380006382,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 697.5554460004787,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 710.864930999378,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 724.243545999343,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 737.5120940014313,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 751.069866000762,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 765.4120420011168,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 779.6639600019262,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 794.4936080020852,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 807.8327219991479,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 820.8378210001683,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 835.2965129997756,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 848.9074169992818,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 862.9203550008242,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 876.806624000892,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 890.3258860009373,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 903.8972060006927,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 917.9288609993819,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 932.9863160019158,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 947.7318640019803,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 960.7283400000597,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 974.9914480016741,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 990.181590001157,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1004.6351689998119,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1019.1587379995326,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1032.8398090023256,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1046.445150001091,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1059.5089689995802,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1073.2165360022918,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1087.1157530018536,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1100.8234760010964,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1114.3614360007632,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1128.8909210015845,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1143.040500999632,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1156.9380319997435,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1172.3508120012411,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1186.427567001374,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1200.8057000020926,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1216.4525910011434,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1230.7857859996147,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1244.7605170018505,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1258.491184002196,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1271.8900050022057,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1331.5696290010237,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1331.6625430015847,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1331.6942890014616,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1331.7022310002358,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1343.4908210001595,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1358.1397910020314,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1373.4630870021647,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1387.3056070005987,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1401.9769059996179,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1418.652327000018,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1431.9987519993447,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1445.759263002401,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1458.6846099991817,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1472.46556400205,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1485.7497890006925,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1499.329726000724,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1513.9734299991687,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1527.5070280004002,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1541.5847750009561,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1555.5476990011812,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1569.9894380013575,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1583.9489649988536,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1597.4546290017315,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1610.3908910008613,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1626.1348810003255,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1639.087178002228,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1651.5773510000145,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1665.9472690007533,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1680.3281909997168,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1693.5941369993088,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1707.3521970014554,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1719.9721360011608,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1733.035445002315,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1746.0190759993566,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1759.5175019996532,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " green",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1773.442908001016,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " river",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1787.4987360009982,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1800.5154660022527,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " paper",
+              "logprobs": null,
+              "finish_reason": null,
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1813.8053729999228,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [
+            {
+              "index": 0,
+              "text": " blue",
+              "logprobs": null,
+              "finish_reason": "length",
+              "matched_stop": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "arrival_ms": 1813.8504119997378,
+        "event": {
+          "id": "d6564eb313e24be7893d1725012abf1a",
+          "object": "text_completion",
+          "created": 1796964320,
+          "model": "qwen25-1.5b",
+          "choices": [],
+          "usage": {
+            "prompt_tokens": 512,
+            "total_tokens": 640,
+            "completion_tokens": 128,
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ],
+    "engine": "sglang",
+    "input_length": 512,
+    "concurrency": 1,
+    "repeat": 0,
+    "request": 0
+  }
+]

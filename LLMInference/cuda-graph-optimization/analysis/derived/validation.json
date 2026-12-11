@@ -1,0 +1,23 @@
+{
+  "benchmark": {
+    "events": 1512,
+    "measured": 1260,
+    "warmup": 252,
+    "quality_correct": 12,
+    "quality_total": 12,
+    "pairs": 630,
+    "matches": 608,
+    "profile_events": 8
+  },
+  "smoke": {
+    "events": 8,
+    "measured": 4,
+    "warmup": 4,
+    "quality_correct": 12,
+    "quality_total": 12,
+    "pairs": 2,
+    "matches": 2
+  },
+  "sqlite_conditions": 4,
+  "profiles": 4
+}

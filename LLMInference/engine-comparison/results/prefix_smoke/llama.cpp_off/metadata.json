@@ -1,0 +1,39 @@
+{
+  "engine": "llama.cpp",
+  "cache": "off",
+  "before_server": {
+    "returncode": 0,
+    "stdout": "NVIDIA GeForce RTX 3080 Ti, 1243, 12288, 172.71, 200.00",
+    "stderr": ""
+  },
+  "command": [
+    "/home/user_uni/llm-workspace/llama-cpp/source/build/bin/llama-server",
+    "-m",
+    "/home/user_uni/llm-workspace/llama-cpp/models/qwen2.5-1.5b-f16.gguf",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "48465",
+    "-ngl",
+    "99",
+    "-c",
+    "4352",
+    "-np",
+    "1",
+    "-ctk",
+    "f16",
+    "-ctv",
+    "f16"
+  ],
+  "ready_gpu": {
+    "returncode": 0,
+    "stdout": "NVIDIA GeForce RTX 3080 Ti, 4898, 12288, 137.44, 200.00",
+    "stderr": ""
+  },
+  "status": "PASS",
+  "after_shutdown_gpu": {
+    "returncode": 0,
+    "stdout": "NVIDIA GeForce RTX 3080 Ti, 1243, 12288, 183.14, 200.00",
+    "stderr": ""
+  }
+}
