@@ -1,17 +1,29 @@
 # LLM Projects
 
-LLM의 기본 모델 구조를 직접 구현하는 단계와, 기존 언어 모델을 이용해 문서 기반 질의응답 서비스를 만드는 단계를 담은 저장소다.
+LLM 모델 직접 구현, AI 서비스 개발, 검색·랭킹 시스템 및 추론 성능 최적화 프로젝트.
 
-| 프로젝트 | 내용 | 문서 |
-|---|---|---|
-| MiniGPT | 문자 단위 GPT의 Tokenizer, Causal Attention, 학습·평가·생성 구현 | [MiniGPT README](MiniGPT/README.md) |
-| IBMTechSupport | IBM 기술 문서 검색, Qwen 기반 답변 생성·검증, Agent/Harness, 로컬 Serving·Docker UI | [IBMTechSupport README](IBMTechSupport/README.md) |
+## 1. [MiniGPT](MiniGPT/README.md)
 
-## 구성
+- LLM 아키텍처 이해 및 구현
+- PyTorch 기반 Decoder-only Transformer구현
+- 모델 학습·평가·추론 파이프라인 구현
 
-`MiniGPT/`는 작은 Decoder-only GPT를 PyTorch로 조립해 다음 문자 예측 과정을 확인한다.  
-`IBMTechSupport/`는 사전 학습된 Qwen2.5-1.5B-Instruct를 사용하며,  
-데이터 정리부터 검색·RAG·Fine-tuning·Agent/Harness·Serving/Deployment 까지 개발 실험과 현재 서비스를 기록했다.
+## 2. [IBMTechSupport](IBMTechSupport/README.md)
 
-프로젝트별 실행 순서, 평가 기준, 결과와 한계는 각 README에 정리했다.  
-IBMTechSupport의 상세 문서 5개는 `IBMTechSupport/docs/`에 둔다.
+IBM 기술 문서 기반 질의응답 서비스 개발.
+
+- End-to-End 시스템 설계
+- RAG 및 모델 품질 개선
+- [검색·랭킹 모델 학습 및 최적화](IBMTechSupport/SearchRanking/README.md)
+- Agent 및 Harness 구현
+- GPU 서빙 및 Docker 배포
+
+## 3. [LLMInference](LLMInference/README.md)
+
+LLM 추론 엔진 내부 구조 분석 및 GPU 성능 최적화. 총 13개 실험으로 구성.
+
+- [모델 양자화](LLMInference/ModelQuantization/README.md)
+- [vLLM 내부 실행 구조 분석](LLMInference/vllm_internals/README.md)
+- [Triton Kernel Fusion](LLMInference/triton-kernel-fusion/README.md)
+- [CUDA Graph 실행 최적화](LLMInference/cuda-graph-optimization/README.md)
+- [추론 엔진 성능 비교](LLMInference/engine-comparison/README.md)
