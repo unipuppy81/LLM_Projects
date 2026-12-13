@@ -1,0 +1,37 @@
+{
+  "reference_commit": "8e6126bc924ec15a3ac72db8520f11dfcf8214f9",
+  "source_documents": {
+    "README.md": "edc581f0e2b10409a9017f5993e07f63caed4356",
+    "ENVIRONMENT.md": "0a274e15a91c0b70d27a1072961be58f1022ec14",
+    "RESULTS.md": "8393c3e418253f0fef8342e2f5b88a43bcb06f39"
+  },
+  "source_matches_reference": {
+    "README.md": true,
+    "ENVIRONMENT.md": true,
+    "RESULTS.md": true
+  },
+  "reproducibility": [
+    {
+      "document": "ENVIRONMENT.md",
+      "line": 30,
+      "original": "| Commit | `01efc7ef781391e744ed08c3292817a773d654e6` |"
+    },
+    {
+      "document": "ENVIRONMENT.md",
+      "line": 76,
+      "original": "온라인 KV Cache는 4,406,962,176 bytes, 9,606 blocks로 보고되었다. 실제 동시 요청 성능은 이론적 용량과 동일하지 않다."
+    },
+    {
+      "document": "ENVIRONMENT.md",
+      "line": 227,
+      "original": "MMLU-Pro Test 70문항(14개 범주별 5개)과 HumanEval Test 20문항을 Model Routing의 고정 Test에서 그대로 재사용했다. Calibration 문항은 평가에서 제외한다. 데이터셋 SHA-256은 `d4809bcc284a91f23b1324c09fc2aaffae23c660536de549878755a9089032a9`이다. 데이터셋 revision은 MMLU-Pro `3373e0b32277875b8db2aa555a333b78a08477ea`, HumanEval `7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544`이며 seed 42 고정 표본이다. MMLU-Pro는 선택지 문자/선택지 텍스트 파싱 후 Accuracy, HumanEval은 생성 코드 추출 및 공식 테스트 통과 여부의 pass@1을 사용한다. 파싱 실패는 오답으로 처리한다. HumanEval은 네트워크·호스트 마운트 없이 제한된 Docker 컨테이너에서 실행하며 코드 제한 시간은 5초다. 기록된 Docker 이미지 ID는 `sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016`이다."
+    },
+    {
+      "document": "ENVIRONMENT.md",
+      "line": 241,
+      "original": "공통 평가 코드는 [benchmark_common_quality.py](../model-routing/scripts/benchmark_common_quality.py), 데이터와 원본은 [model-routing](../model-routing/)에 위치한다. 채점 코드는 `ModelEvaluation/scripts/evaluate_mmlu_pro.py`와 `evaluate_humaneval.py`를 사용하며 기록된 SHA-256은 각각 `b8c9d536ee08d7384e9ea20ba177103f27826d478d93ce37516f1157246b355f`, `93579bb2f4db39c8cdda560d74411a425f1ce154e1c5fa9ef33843ea5fd1308d`이다."
+    }
+  ],
+  "source": "사용자 첨부 LLMInference.zip",
+  "source_archive_sha256": "1ac436b1bc993c9a2a707dad7d12d970ebd8be37de229f141cd5a6cd3318160a"
+}

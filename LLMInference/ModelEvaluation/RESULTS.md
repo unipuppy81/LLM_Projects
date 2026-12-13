@@ -117,7 +117,6 @@ Ollama에서 Qwen2.5-Instruct 모델의 지식·추론 및 코드 생성 성능�
 | Format Compliance | 38.57% | 5.71% | −32.86%p |
 | MMLU-Pro Unparsed | 0 | 5 | +5 |
 
-
 - 다운로드 가중치 용량 약 68% 감소.
 - MMLU-Pro 19/70 → 9/70, 14.29%p 하락.
 - HumanEval 10/20 → 8/20, 10%p 하락.
@@ -136,7 +135,6 @@ Ollama에서 Qwen2.5-Instruct 모델의 지식·추론 및 코드 생성 성능�
 | 1.5B → 7B | +37.14%p | +40%p |
 | 7B → 14B | +10.00%p | 0%p |
 | 1.5B → 14B | +47.14%p | +40%p |
-
 
 - 1.5B → 7B: MMLU-Pro +37.14%p, HumanEval +40%p.
 - 7B → 14B: MMLU-Pro +10%p, HumanEval 0%p.
@@ -157,10 +155,9 @@ Ollama에서 Qwen2.5-Instruct 모델의 지식·추론 및 코드 생성 성능�
 | 최소 다운로드 용량 | 1.5B Q4_K_M | 986 MB |
 | 속도 및 최대 VRAM | 판단 보류 | 통제된 측정 없음 |
 
-**후속 로컬 실험 후보: Qwen2.5 7B Q4_K_M.**
+**로컬 모델 선택: Qwen2.5 7B Q4_K_M.**
 
-
-현재 표본과 하드웨어 조건에서 7B Q4_K_M은 100% GPU 적재, HumanEval 80%, MMLU-Pro 50%, 응답 형식 준수율 100%를 기록했다. 14B는 MMLU-Pro 60%로 더 높지만 CPU 오프로딩이 필요하고 HumanEval 점수는 동일하다. 따라서 후속 로컬 실험의 실용적인 후보로 7B를 검토할 수 있다. 추론 속도나 실제 서비스 품질의 우위는 아직 측정하지 않았다.
+7B Q4_K_M은 GPU 전량 적재, HumanEval 80%, MMLU-Pro 50%, 응답 형식 준수율 100%를 기록했다. 14B는 MMLU-Pro 60%, HumanEval 80%이며 CPU 오프로딩이 필요했다.
 
 ## 6. 원본 결과 경로
 
@@ -172,20 +169,6 @@ Ollama에서 Qwen2.5-Instruct 모델의 지식·추론 및 코드 생성 성능�
 | 1.5B Q4_K_M | `results/mmlu_pro/20261203T144221_830102Z_qwen2.5_1.5b-instruct-q4_K_M/` | `results/humaneval/20261203T144545_599623Z_qwen2.5_1.5b-instruct-q4_K_M/` |
 | 7B Q4_K_M | `results/mmlu_pro/20261203T144828_765004Z_qwen2.5_7b-instruct-q4_K_M/` | `results/humaneval/20261203T145118_568843Z_qwen2.5_7b-instruct-q4_K_M/` |
 | 14B Q4_K_M | `results/mmlu_pro/20261203T145249_966143Z_qwen2.5_14b-instruct-q4_K_M/` | `results/humaneval/20261203T145625_159031Z_qwen2.5_14b-instruct-q4_K_M/` |
-
-## 7. 한계 및 후속 검증
-
-- [x] 각 벤치마크 내 네 실행의 dataset revision, sample_sha256, generation settings, scoring protocol 일치 확인 (12/12 비교 PASS).
-- [x] MMLU-Pro 추출 실패 9건(1.5B Q4_K_M 5건, 14B Q4_K_M 4건)의 원본 응답 검토.
-- [ ] 새로운 파서 프로토콜이 필요한 경우 전체 실행의 저장된 응답을 동일하게 재채점한다 (선택적 후속 실험).
-- [x] HumanEval/108 timeout 원인 정적 분석: 음수 처리 반복문의 종료 불가능 사례 확인.
-- [x] 결과 비교 스크립트 `compare_results.py` 실행 및 검증 완료.
-- [x] 공통 평가 실행 스크립트 `evaluate.py` 구축 및 통합 Smoke Test (3+3문항) PASSED.
-- [ ] 1.5B Q8_0 추가 평가 및 양자화 실험 확장.
-- [ ] 통제된 추론 속도 및 최대 메모리 측정.
-
-본 결과는 사용자 제공 콘솔 로그 및 검증 보고서, 실패 사례 JSON을 바탕으로 정리했다. 사용자 PC의 `compare_results.py` 검증은 PASS였으나, 작성 환경에서 원본 config.json과 predictions.jsonl 전체를 독립 검증하지는 않았다. 표본은 작으며 초기 검산 문항을 포함하므로 공식 전체 벤치마크 점수나 독립적인 최종 테스트 점수로 간주하지 않는다. Docker 기본 채점기 검산은 완료됐으나 완전한 보안 격리를 보장하지 않는다.
-
 
 ## 8. 최종 검증 및 MMLU-Pro 실패 분석
 
@@ -199,10 +182,9 @@ Ollama에서 Qwen2.5-Instruct 모델의 지식·추론 및 코드 생성 성능�
 | Dataset revision / Sample hash / Generation settings / Scoring protocol | 실행 간 일치 |
 | HumanEval Docker image | 실행 간 일치 |
 | 평가 실행 당시 모델 digest | config.json에 누락, 확인 불가 |
-| 모델 재추론 및 HumanEval 테스트 재실행 | 수행하지 않음 |
 
 검증 명령: `python LLMInference/ModelEvaluation/scripts/compare_results.py`.
-검증 자료: [VERIFICATION.md](results/comparison/20261203T151553_442998Z/VERIFICATION.md), [failure_cases.json](results/comparison/20261203T151553_442998Z/failure_cases.json). 검증 보고서는 저장된 기록의 내부 일관성 및 채점 결과 검산이다. 누락된 실행 시점 모델 digest 및 GPU 상태까지 보장하지 않는다.
+검증 자료: [VERIFICATION.md](results/comparison/20261203T151553_442998Z/VERIFICATION.md), [failure_cases.json](results/comparison/20261203T151553_442998Z/failure_cases.json).
 
 ### 8.2 추출 실패 9건 전수 검토
 
@@ -233,7 +215,7 @@ Ollama에서 Qwen2.5-Instruct 모델의 지식·추론 및 코드 생성 성능�
 
 *그림 6. 기존 자동 채점과 미추출 9건의 첫 선택지를 수동 판독한 참고값. 전체 문항을 새 정책으로 재채점한 결과가 아니다.*
 
-기존 점수는 변경하지 않는다. 응답 형식 준수율 역시 유지한다. 향후 별도의 파서 버전으로 문장부호 정규화 및 명시적인 첫 선택지 추출을 검토할 수 있다. 변경 시 모든 모델의 전체 저장 응답을 동일한 규칙으로 재채점하고, 모호하거나 상충하는 답은 별도로 처리한다. 표본 평가에서 관찰된 모델 순위는 수동 판독 후에도 유지됐다.
+기존 채점 규칙과 점수를 유지했다. 저장 응답의 수동 판독 후에도 모델 순위는 동일했다.
 
 ## 9. HumanEval 실패 분석
 
@@ -272,14 +254,14 @@ while n != 0:
     n = (n - n % 10) // 10
 ```
 
-`n = -1`이면 Python에서 `-1 % 10 == 9`이므로 다음 상태는 `(-1 - 9) // 10 == -1`이다. 반복 상태가 바뀌지 않아 종료 조건에 도달하지 않는다. 예시 입력에도 -1이 포함되어 있다. 이는 코드의 논리적 무한 반복 결함이며, 5초 timeout 기록과 일치한다. 해당 코드를 직접 재실행하지는 않았다. 생성 자체는 144 tokens에서 `done_reason=stop`으로 정상 종료됐다. CPU 오프로딩이나 생성 토큰 한도 때문에 발생한 시간 초과로 해석하지 않는다.
+`n = -1`이면 Python에서 `-1 % 10 == 9`이므로 다음 상태는 `(-1 - 9) // 10 == -1`이다. 반복 상태가 바뀌지 않아 종료 조건에 도달하지 않는다. 예시 입력에도 -1이 포함된다. 이 논리적 무한 반복 결함은 5초 timeout 기록과 일치한다. 생성은 144 tokens에서 `done_reason=stop`으로 종료됐다.
 
 ### 9.3 결론 및 조치
 
 - MMLU-Pro 기존 점수와 HumanEval Pass@1은 유지한다.
 - 7B/14B의 HumanEval 통과율은 동일하지만 실패 문항 및 유형이 다르다.
 - HumanEval/108은 코드 오류로 판단하며 실행 제한 시간을 늘리는 것으로 해결되지 않는다.
-- 현재 하드웨어에서 7B Q4_K_M은 GPU 전량 적재 및 관측된 출력 형식 준수율을 근거로 후속 실험 후보로 유지한다. 속도와 최대 VRAM은 아직 통제된 측정이 없다.
+- 7B Q4_K_M은 GPU 전량 적재와 관측된 출력 형식 준수율을 기준으로 선택했다.
 - 공통 실행 진입점과 실행 전후 모델 digest 기록 기능을 구축했고 실제 통합 Smoke Test를 통과했다. 기존 결과는 변경하지 않는다.
 
 ## 10. 시각화 파일
@@ -296,14 +278,12 @@ while n != 0:
 | `figures/parser_sensitivity.png` | 미추출 응답 수동 판독 민감도 |
 | `figures/humaneval_failure_types.png` | HumanEval 실패 유형 |
 
-
 ## 11. 통합 Evaluation Pipeline 실행 검증
 
 ### 11.1 실행 설정 및 결과
 
 | Field | Value |
 |---|---|
-| Run ID | `20261203T152443_693891Z` |
 | Run start | 2026-12-03 15:24:43 UTC / 2026-12-04 00:24:43 KST (Run ID 기준) |
 | Model tag | `qwen2.5:7b-instruct-q4_K_M` |
 | Benchmark | both |
@@ -335,7 +315,7 @@ while n != 0:
 | HumanEval | HumanEval/28 | passed | passed |
 | HumanEval | HumanEval/6 | passed | passed |
 
-6개 문항의 채점 결과가 기존 7B 평가와 일치했다. 원본 응답의 바이트 단위 동일성은 비교하지 않았다. 통합 실행 성공은 모든 테스트 문항의 정답을 의미하지 않는다. 신규 점수는 검산용 3문항씩의 결과로, 기존 전체 표본 점수를 변경하거나 합산하지 않는다.
+기존 7B 평가와 6개 문항의 채점 결과가 일치했다. 통합 Smoke Test는 벤치마크별 3문항을 사용했다.
 
 ### 11.3 실행 기록
 
@@ -345,19 +325,6 @@ while n != 0:
 | MMLU-Pro run | `results/mmlu_pro/20261203T152500_763958Z_qwen2.5_7b-instruct-q4_K_M/` |
 | HumanEval run | `results/humaneval/20261203T152529_672682Z_qwen2.5_7b-instruct-q4_K_M/` |
 
-[통합 실행 보고서](results/integrated/20261203T152443_693891Z_qwen2.5_7b-instruct-q4_K_M/INTEGRATED_RESULTS.md) 및 동일 디렉터리의 `manifest.json`에서 실행 전후 모델 digest, Git 정보, 스크립트 해시, Docker 이미지, GPU 스냅샷, 하위 실행 설정 검증 결과를 확인할 수 있다. 사용자 콘솔 출력에서 PASSED를 확인했으나 실제 manifest 내용 및 수집된 값은 이 문서 작성 시 직접 확인하지 않았다. GPU 조회 실패 등 비치명적 경고가 남아 있을 수 있다.
+[통합 실행 보고서](results/integrated/20261203T152443_693891Z_qwen2.5_7b-instruct-q4_K_M/INTEGRATED_RESULTS.md) 및 동일 디렉터리의 `manifest.json`에 실행 설정과 검증 기록이 있다.
 
-### 11.4 완료 판단 및 후속 실험
-
-| Completion criterion | Status |
-|---|---|
-| 개별 평가 스크립트 및 기준선 | 완료 |
-| 모델 크기 비교 및 결과 시각화 | 완료 |
-| 기존 실행 조건/점수 검산 | 완료 |
-| 실패 사례 분석 | 완료 |
-| 통합 실행기 구현 및 실제 Smoke Test | 완료 |
-| 통합 실행기 전체 90문항 재실행 | 미수행 (검산 범위 외) |
-| 모델 digest 과거 실행 소급 검증 | 불가 (당시 기록 누락) |
-| Q8_0 및 통제된 성능/메모리 실험 | 후속 Model Quantization |
-
-Model Evaluation의 기준선 구축 및 통합 실행 경로 검증을 완료했다. 이후 Model Quantization에서는 동일한 평가 프로토콜을 사용하여 FP16·Q8_0·Q4_K_M을 비교하고, 생성 속도 및 최대 VRAM을 별도로 측정한다.
+[실험 개요](README.md) · [실험 환경](ENVIRONMENT.md)

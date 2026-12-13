@@ -8,7 +8,7 @@
 | GPU | NVIDIA GeForce RTX 3080 Ti, 12 GiB, Compute Capability 8.6 |
 | OS | WSL2 Ubuntu 22.04 |
 | CUDA Toolkit (llama.cpp 빌드) | 12.8 |
-| llama.cpp | b7100, `c49daff5baf34cabe41b70f99cc42a9dec87c8ae` |
+| llama.cpp | b7100 |
 | vLLM | 0.10.2, V1 engine |
 | Nsight Systems | 2025.6.3 |
 
@@ -19,14 +19,12 @@ CPU/GPU는 벤치마크 JSON, 엔진 및 서버 설정은 원본 로그에서 �
 | 항목 | Target | Draft |
 |---|---|---|
 | Hugging Face 모델 | Qwen/Qwen2.5-1.5B-Instruct | Qwen/Qwen2.5-0.5B-Instruct |
-| Snapshot | `989aa7980e4cf806f80c7fef2b1adb7bc71aa306` | `7ae557604adf67be50417f59c2c2f167def9a775` |
 | llama.cpp 파일 | `qwen2.5-1.5b-f16.gguf` | `qwen2.5-0.5b-f16.gguf` |
 | 정밀도 | FP16 GGUF | FP16 GGUF |
 | 레이어 | 28 | 24 |
 | Hidden size | 1536 | 896 |
 | Attention heads / KV heads | 12 / 2 | 14 / 2 |
 | 기본 context | 32768 | 32768 |
-| GGUF SHA-256 | `e17dc0c9a36c393a79cd00ba0d5409bda7e599e0cce52465f09131fd30100ba2` | `5faa8f06848d0b07963cd8578ffdd3979669184137d8a2b8dc595adaf2b35ee2` |
 
 vLLM은 동일 Target HF snapshot을 `--dtype float16`으로 적재한다. GGUF는 `convert_hf_to_gguf.py --outtype f16`으로 변환했으며 일부 norm/bias 텐서는 FP32다. 모델 가중치는 패키지에 포함하지 않는다.
 
@@ -80,3 +78,9 @@ vLLM은 동일 Target HF snapshot을 `--dtype float16`으로 적재한다. GGUF�
 각 서버 기동 후 32-token warmup 1회를 제외한다. Baseline 서버가 기본 설정을 자동 변경하는 b7100 분기를 제거해 1 slot 및 kv_unified=false로 통일했다. 해당 분기는 Draft 모드에는 적용되지 않는다. 수정 Baseline 15개와 기존 Draft 45개를 최종 비교에 사용한다. 원본 명령 JSON 및 서버 로그를 보존했다. `predicted_n`은 서버 보고 수이며 실제 반환 토큰 배열 길이와 별도로 취급한다.
 
 실행 코드: `scripts/benchmark_speculative.py`, `scripts/benchmark_speculative_baseline.py`. 소스 변경은 `scripts/llama_cpp_commands.md` 참조.
+
+## 재현성 메타데이터
+
+[모델·데이터 리비전 및 체크섬](document_metadata.json)
+
+[실험 개요](README.md) · [측정 결과](RESULTS.md)

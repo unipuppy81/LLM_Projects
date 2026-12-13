@@ -1,44 +1,129 @@
 # MiniGPT
 
-문자 단위의 작은 GPT를 PyTorch로 직접 구현한 프로젝트다. Transformer의 각 연산이 **다음 토큰 예측 → 손실 계산 → 가중치 업데이트 → 텍스트 생성**으로 어떻게 이어지는지 확인하는 것이 목표다. IBMTechSupport의 Qwen 기반 서비스와는 별도의 학습 프로젝트다.
+**PyTorch 기반 Decoder-only Transformer 직접 구현**
 
-## 전체 흐름
+문자 단위 GPT를 직접 구현하여 LLM의 입력 처리, Attention 연산, 다음 토큰 예측, 학습 및 자기회귀 생성까지의 전체 동작 원리를 확인한 프로젝트다. 사전 학습된 모델을 호출하는 대신 PyTorch의 기본 연산과 모듈을 사용해 Transformer와 학습·추론 파이프라인을 구성했다.
+
+**Tech Stack:** Python · PyTorch · CUDA
+
+## 1. 전체 파이프라인
+
+```mermaid
+flowchart LR
+    A[Raw Text] --> B[Preprocessing]
+    B --> C[Character Tokenizer]
+    C --> D[MiniGPT]
+    D --> E[Next-token Loss]
+    E --> F[Backpropagation / AdamW]
+    F --> G[Checkpoint]
+    G --> H[Validation / Test]
+    G --> I[Autoregressive Generation]
+```
+
+- **Data:** 원본 텍스트를 정제하고 Train / Validation / Test로 분리한다. Train 데이터에서만 문자 어휘를 구축한다.
+- **Training:** 입력 시퀀스를 한 토큰 이동한 정답과 비교하여 Cross-Entropy Loss를 계산하고 가중치를 갱신한다.
+- **Inference:** 체크포인트를 로딩하고 마지막 위치의 Logits에서 다음 토큰을 선택하여 입력에 반복적으로 추가한다.
+
+## 2. Model Architecture
 
 ```mermaid
 flowchart TD
-    A["원본 텍스트"] --> B["정제 및 Train/Validation/Test 분할"]
-    B --> C["Train에서 문자 어휘 생성"]
-    C --> D["토큰화 및 64자 입력·정답 구성"]
-    D --> E["GPT: Embedding → Transformer → Logits"]
-    E --> F["Cross-Entropy Loss → AdamW 학습"]
-    F --> G["체크포인트 저장"]
-    G --> H["Validation/Test 평가"]
-    G --> I["프롬프트 입력 후 다음 문자 반복 생성"]
-    B --> H
+    A["Token IDs: B × T"] --> B["Token Embedding + Position Embedding"]
+    B --> C["Pre-LayerNorm"]
+    C --> D["Causal Multi-Head Self-Attention"]
+    D --> E["Residual Add"]
+    B --> E
+    E --> F["Pre-LayerNorm"]
+    F --> G["Feed-Forward Network / GELU"]
+    G --> H["Residual Add"]
+    E --> H
+    H --> I["Final LayerNorm"]
+    I --> J["Output Projection"]
+    J --> K["Logits: B × T × V"]
+    subgraph BLOCK["Transformer Block × 2"]
+        C
+        D
+        E
+        F
+        G
+        H
+    end
 ```
 
-Train은 한 칸 뒤의 문자를 예측하도록 모델을 학습한다. 저장된 체크포인트는 평가와 텍스트 생성에 공통으로 사용한다.
+| 구성 요소 | 구현 내용 |
+|---|---|
+| Character Tokenizer | 문자와 정수 Token ID 간 양방향 변환 |
+| Token / Position Embedding | 토큰 표현과 학습 가능한 위치 표현의 합 |
+| Multi-Head Self-Attention | Q/K/V Projection, Head 분리, Scaled Dot-Product, Causal Mask, Softmax, Head 결합 및 출력 Projection |
+| Transformer Block | Pre-LayerNorm, Residual Connection, Feed-Forward Network |
+| Output Projection | Hidden State를 Vocabulary 크기의 Logits로 변환 |
 
-## 무엇을 구현했나
+### Attention 연산 흐름
 
-입력 문자를 정수 토큰으로 바꾸고, Token Embedding과 학습 가능한 Position Embedding을 더한다. 각 Transformer Block은 미래 문자를 볼 수 없도록 가린 Multi-Head Self-Attention과 Feed-Forward Network로 구성했다. 두 연산 앞에는 LayerNorm을, 뒤에는 Residual Connection을 적용했다. 마지막에는 LayerNorm과 출력층을 거쳐 다음 문자별 Logits를 계산한다.
+```text
+Input (B, T, C)
+  → Q / K / V Projection
+  → Head 분리 (B, H, T, D)
+  → QKᵀ / √D
+  → Causal Mask
+  → Softmax
+  → Attention Weights × V
+  → Head 결합 및 Output Projection (B, T, C)
+```
 
-학습에서는 길이 64의 입력에 대해 한 칸 뒤 문자를 정답으로 삼아 Cross-Entropy Loss를 계산하고 AdamW로 가중치를 갱신한다. 생성은 직전 출력 문자를 다시 입력하는 방식이며 Greedy와 Temperature·Top-k·Top-p Sampling을 구현했다.
+Causal Mask를 통해 현재 위치 이후의 토큰에 대한 Attention을 차단한다. `B`는 Batch Size, `T`는 Sequence Length, `C`는 Embedding Dimension, `H`는 Head 수, `D=C/H`는 Head Dimension, `V`는 Vocabulary Size다.
 
-| 설정 | 현재 값 |
+## 3. Training & Inference
+
+| 설정 | 값 |
 |---|---:|
-| Tokenizer | 문자 단위, 학습 데이터에서 어휘 생성 |
-| Embedding / Attention | 16차원 / 4 heads |
-| Transformer Blocks | 2개 |
-| 최대 문맥 / Batch | 64자 / 32개 |
-| 학습 | 1,000 steps, AdamW, learning rate 3e-4 |
+| Tokenizer | Character-level |
+| Train / Validation / Test | 90% / 5% / 5% |
+| Embedding Dimension | 16 |
+| Attention Heads / Head Dimension | 4 / 4 |
+| Transformer Blocks | 2 |
+| FFN Hidden Dimension | 64 |
+| Maximum Context Length | 64 tokens (문자) |
+| Batch Size | 32 |
+| Training Steps | 1,000 |
+| Optimizer / Learning Rate | AdamW / 3e-4 |
+| Gradient Clipping | Max Norm 1.0 |
+| Random Seed | 42 |
+| 학습 및 평가 장치 | CUDA GPU |
 
-## 데이터와 검증
+학습 시 무작위로 선택한 연속 65개 토큰에서 앞 64개를 입력, 뒤 64개를 정답으로 구성한다. 전체 위치의 Logits에 대해 Cross-Entropy Loss를 계산하고 Backpropagation과 AdamW로 학습한다.
 
-원본 텍스트는 순서를 유지한 채 Train 90%, Validation 5%, Test 5%로 분리한다. 어휘는 Train에서만 만들고, 다른 분할에 어휘 밖 문자가 없는지 검사한다. 학습 중 Loss를 기록하며 Validation/Test에서 **Loss, Perplexity, 다음 문자 Accuracy**를 출력한다. 저장한 모델을 새 객체로 다시 불러온 뒤 가중치와 같은 입력에 대한 Logits가 일치하는지도 확인한다.
+추론 시에는 최근 64개 토큰을 입력으로 사용하고 마지막 위치의 Logits를 기반으로 다음 문자를 생성한다. Greedy Decoding과 Temperature, Top-k, Top-p Sampling을 구현했다. KV Cache 없이 매 생성 단계에서 현재 입력 문맥을 다시 계산하는 구조다.
 
-각 구성요소는 Embedding, Attention, Block, 역전파, Optimizer 순서로 따로 실행하며 출력 모양과 Gradient 등의 기본 동작을 검사할 수 있다. 이는 학습된 모델의 언어 품질을 증명하는 평가와는 구분한다.
+## 4. Evaluation & Verification
 
-## 범위
+| 검증 항목 | 검증 방법 |
+|---|---|
+| 데이터 및 Tokenizer | 분할 데이터 복원, Encode/Decode 일치, Validation/Test 미등록 문자 검사 |
+| Attention | 출력 Tensor Shape, 미래 토큰 Attention이 0인지 확인, Attention 확률 합 검사 |
+| Transformer Block | 입력·출력 Shape 및 연산에 따른 출력 변화 검사 |
+| 학습 | 유한한 Loss 검사, Backpropagation 및 가중치 업데이트 확인 |
+| 모델 평가 | Validation/Test 전체 다음 토큰 쌍의 Loss, Perplexity, Accuracy 산출 |
+| 모델 저장 및 복원 | 가중치 정확 일치 및 동일 입력의 Logits 수치 일치 검사 (`atol=1e-6`, `rtol=1e-5`) |
 
-작은 문자 단위 Decoder-only 모델로, Transformer 학습 흐름을 구현하고 확인하는 데 초점을 맞췄다. 지시문 학습이나 대화형 서비스는 포함하지 않는다. 모델 품질을 주장할 고정 평가 결과는 README에 기재하지 않았다.
+구성 요소별 검증 코드와 학습·평가 스크립트를 구현했다. 저장된 체크포인트는 평가, 생성, 모델 내보내기에 공통으로 사용한다. 고정된 언어 품질 평가 수치나 실행 로그는 기존 README에서 확인되지 않아 별도로 제시하지 않는다.
+
+## 5. 주요 구현 코드
+
+| 구분 | 파일 |
+|---|---|
+| 데이터 전처리 및 토큰화 | [`preprocess.py`](scripts/preprocess.py), [`tokenizer.py`](scripts/tokenizer.py) |
+| Embedding | [`embedding.py`](scripts/embedding.py), [`positional_embedding.py`](scripts/positional_embedding.py) |
+| Attention | [`multi_head_attention.py`](scripts/multi_head_attention.py) |
+| Transformer | [`transformer_block.py`](scripts/transformer_block.py), [`feed_forward.py`](scripts/feed_forward.py) |
+| GPT 모델 | [`gpt_model.py`](scripts/gpt_model.py), [`output_projection.py`](scripts/output_projection.py) |
+| 학습 | [`loss.py`](scripts/loss.py), [`train_gpt.py`](scripts/train_gpt.py) |
+| 평가 | [`evaluate.py`](scripts/evaluate.py) |
+| 추론 및 Sampling | [`inference.py`](scripts/inference.py), [`sampling.py`](scripts/sampling.py) |
+| 모델 저장 및 로딩 | [`save_load.py`](scripts/save_load.py) |
+
+## 6. 기술적 결론
+
+Decoder-only Transformer의 핵심 구성 요소를 직접 구현하고, 데이터 전처리부터 Next-token Prediction, 가중치 학습, 체크포인트 관리, 자기회귀 생성까지 하나의 파이프라인으로 연결했다.
+
+본 프로젝트는 소규모 문자 단위 모델을 통한 LLM 구조 및 학습·추론 원리의 이해에 초점을 맞췄다. 지시문 학습, 대화형 서비스, 대규모 모델의 언어 품질 및 추론 성능 최적화는 구현 범위에 포함하지 않는다.

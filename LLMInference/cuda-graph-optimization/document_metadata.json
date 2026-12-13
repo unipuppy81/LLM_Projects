@@ -1,0 +1,31 @@
+{
+  "reference_commit": "8e6126bc924ec15a3ac72db8520f11dfcf8214f9",
+  "source_documents": {
+    "README.md": "37ffe76409efed8901ab0bde849dce300ad54de9",
+    "ENVIRONMENT.md": "6dbfb82134c3006da79914ce4515a4dfa22f17f2",
+    "RESULTS.md": "bbe84a21aa2277e153fd83c2bd3c6981f9afef21"
+  },
+  "source_matches_reference": {
+    "README.md": true,
+    "ENVIRONMENT.md": true,
+    "RESULTS.md": true
+  },
+  "reproducibility": [
+    {
+      "document": "ENVIRONMENT.md",
+      "line": 38,
+      "original": "Qwen/Qwen2.5-1.5B-Instruct, HF revision `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`. 저장 BF16 safetensors 3,087,467,144 bytes, 실행 FP16, 양자화 없음. 모델 최대 컨텍스트 32,768, 이번 서버 컨텍스트 한도 4,352."
+    }
+  ],
+  "source": "사용자 첨부 LLMInference.zip",
+  "source_archive_sha256": "1ac436b1bc993c9a2a707dad7d12d970ebd8be37de229f141cd5a6cd3318160a",
+  "model": {
+    "name": "Qwen/Qwen2.5-1.5B-Instruct",
+    "hf_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "weight_dtype": "BF16",
+    "runtime_dtype": "FP16",
+    "safetensors_bytes": 3087467144,
+    "model_context_length": 32768,
+    "server_context_length": 4352
+  }
+}

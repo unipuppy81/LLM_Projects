@@ -37,7 +37,7 @@
 
 ![VRAM delta](results/figures/vram_delta.png)
 
-FP16 대비 BF16의 VRAM 순증가량 차이는 Prefill에서 -35 MiB(-0.98%), Decode에서 +3 MiB(+0.09%)였다. 두 형식은 가중치당 16비트를 사용하고 KV Cache 형식이 동일하므로 유사한 점유량은 이론과 일치한다. GPU 전체의 Idle 차감량은 모델 프로세스의 정확한 할당량과 동일하지 않다. Prefill의 더 큰 순증가량은 배치 처리 시의 임시 연산 버퍼 등과 관련될 수 있으나 개별 버퍼 할당은 분리 측정하지 않았다.
+FP16 대비 BF16의 VRAM 순증가량 차이는 Prefill −35 MiB(−0.98%), Decode +3 MiB(+0.09%)였다. 두 형식 모두 16비트 가중치와 동일한 KV Cache 형식을 사용한다. VRAM 순증가량은 GPU 전체 Peak에서 Idle을 뺀 값이다. Prefill의 더 큰 순증가량은 배치 처리 중 임시 버퍼와 관련될 수 있다.
 
 ## 4. 전력·클럭·활용률
 
@@ -58,7 +58,7 @@ FP16 대비 BF16의 VRAM 순증가량 차이는 Prefill에서 -35 MiB(-0.98%), D
 
 ![BF16 decode power](results/figures/bf16_tg128_power.png)
 
-전력 그래프의 가로축은 원본 CSV의 표본 순번이며 경과 시간이 아니다. 네 조건 모두 부하 평균 전력이 설정값에 근접했다. 일부 전력 센서 표본은 200 W를 소폭 초과하지만 해당 행의 Power Limit 값은 계속 200 W였다. 평균 SM Clock은 FP16 Prefill에서 더 낮았는데도 처리량은 높았다. 같은 전력 제한이 같은 SM Clock을 의미하지 않으며, 실제 커널 종류·연산 및 전력 관리 특성은 이 결과만으로 분리할 수 없다. GPU Utilization은 SM 연산 처리율이나 DRAM 대역폭을 직접 나타내는 지표가 아니다.
+전력 그래프의 가로축은 CSV 표본 순번이다. 네 조건의 부하 평균 전력은 200 W 설정값에 근접했다. 일부 전력 센서 표본은 200 W를 소폭 초과했다. FP16 Prefill은 BF16보다 평균 SM Clock이 낮았지만 처리량은 높았다. GPU Utilization은 장치 활용률 표본이며 SM 연산 처리율과 DRAM 대역폭은 별도 지표다.
 
 ## 5. 추정 에너지 효율
 
@@ -71,23 +71,24 @@ FP16 대비 BF16의 VRAM 순증가량 차이는 Prefill에서 -35 MiB(-0.98%), D
 | FP16 Decode | 121.43 | 198.87 | 0.611 |
 | BF16 Decode | 122.28 | 198.84 | 0.615 |
 
-Prefill의 추정 효율은 FP16이 높고, Decode에서는 두 형식이 유사하다. 서로 다른 Prefill·Decode workload의 토큰을 동일한 연산량으로 해석하면 안 된다. 처리량과 부하 평균 전력은 완전히 같은 시간 구간에 대한 동기화 측정값이 아니므로, 이 지표는 GPU 단위의 근사 효율이며 실제 에너지 소비량 또는 시스템 전체 전력 효율이 아니다.
+Prefill의 추정 tok/J는 FP16이 높고 Decode에서는 두 형식이 유사하다. 추정 효율은 평균 처리량을 부하 평균 GPU 전력으로 나눈 값이다.
 
 ## 6. 기술적 결론
 
 - 200 W 전력 제한이 네 조건 전체에서 확인됐고, 부하 평균 전력은 198.84~199.05 W였다.
-- FP16의 Prefill 처리량이 약간 높았지만 Decode의 처리량 차이는 1% 미만이었다. 이 실험만으로 정밀도 자체의 우위를 확정할 수 없다.
+- FP16의 Prefill 처리량은 BF16보다 높았고 Decode 처리량 차이는 1% 미만이었다.
 - FP16·BF16은 동일한 16비트 저장 폭과 동일한 KV Cache 형식으로 인해 VRAM 점유량이 유사했다.
 - Prefill과 Decode의 연산 구조 차이는 관측된 처리량 특성을 설명하는 이론적 근거다. 직접 측정한 DRAM bandwidth 또는 SM throughput 데이터가 없으므로 Compute-bound/Memory-bound 판정은 수행하지 않았다.
-- 수치 정확도, 출력 품질, 실제 요청 지연시간은 본 측정의 범위가 아니다.
 
 ## 7. 원본 데이터 및 집계
 
 | Workload | GPU 원본 CSV | 벤치마크 로그 |
 |---|---|---|
-| FP16 Prefill | [CSV](results/telemetry/f16_pp512_gpu.csv) | [LOG](results/telemetry/f16_pp512_bench.log) |
-| BF16 Prefill | [CSV](results/telemetry/bf16_pp512_gpu.csv) | [LOG](results/telemetry/bf16_pp512_bench.log) |
-| FP16 Decode | [CSV](results/telemetry/f16_tg128_gpu.csv) | [LOG](results/telemetry/f16_tg128_bench.log) |
-| BF16 Decode | [CSV](results/telemetry/bf16_tg128_gpu.csv) | [LOG](results/telemetry/bf16_tg128_bench.log) |
+| FP16 Prefill | [CSV](results/telemetry/f16_pp512_gpu.csv) | LOG (`results/telemetry/f16_pp512_bench.log`) |
+| BF16 Prefill | [CSV](results/telemetry/bf16_pp512_gpu.csv) | LOG (`results/telemetry/bf16_pp512_bench.log`) |
+| FP16 Decode | [CSV](results/telemetry/f16_tg128_gpu.csv) | LOG (`results/telemetry/f16_tg128_bench.log`) |
+| BF16 Decode | [CSV](results/telemetry/bf16_tg128_gpu.csv) | LOG (`results/telemetry/bf16_tg128_bench.log`) |
 
 [전체 집계 CSV](results/summary_200w.csv) · [집계 및 그래프 생성 코드](scripts/analyze_telemetry.py)
+
+[실험 개요](README.md) · [실험 환경](ENVIRONMENT.md)

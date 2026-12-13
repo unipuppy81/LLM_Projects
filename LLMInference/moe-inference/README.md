@@ -8,7 +8,7 @@
 
 입력 토큰 벡터 $x$에 대해 Router가 Expert 점수 $s=W_rx$를 계산하고, 상위 $K$개 Expert 집합 $S(x)$를 선택한다. Granite의 선택된 점수에 대한 정규화 가중치는 $g_i=\exp(s_i)/\sum_{j\in S(x)}\exp(s_j)$이며, MoE 출력은 $y=\sum_{i\in S(x)}g_i E_i(x)$이다. Expert FFN은 gate/up projection, 활성화 및 원소별 곱, down projection으로 구성된다.
 
-Granite의 구현은 선택된 Expert 인덱스를 정렬하고 토큰을 Expert별로 그룹화한다. Expert별 입력을 분할하여 선형 연산을 실행한 후, Routing Weight를 곱하고 `index_add`로 원래 토큰 위치에 합산한다. 토큰당 선택 Expert는 K개지만, 여러 토큰의 선택 집합을 합치면 전체 Expert가 활성화될 수 있다. Sparse 활성화는 모든 가중치를 GPU에 상주시킨 본 실험에서 모델 전체 가중치 메모리의 비례 감소를 의미하지 않는다.
+Granite는 선택된 Expert 인덱스를 정렬하고 토큰을 Expert별로 그룹화한다. Expert별 입력을 분할해 선형 연산을 실행한 후 Routing Weight를 곱하고 `index_add`로 원래 토큰 위치에 합산한다. 토큰당 선택 Expert는 K개지만 요청 전체에서 활성화되는 Expert는 더 많을 수 있다. 본 실험은 모든 Expert 가중치를 GPU에 상주시켰다.
 
 ### 설치된 Transformers 소스 비교
 
@@ -39,27 +39,13 @@ Hook 없이 batch 1, Greedy Decoding, KV cache, 최대 16개 생성 토큰으로
 
 Nsight Systems는 M=1,512와 K=1,8,32의 두 구현을 수집한다. NVTX 조건별 10회 호출 구간을 사용하고 CUDA API, GPU 커널, GPU 작업을 구분한다. 커널 실행 시간 합계는 CPU 대기 및 커널 간 공백을 포함하는 벽시계 시간과 다르다.
 
-## 실행 및 분석
+## 주요 결과
 
-기존 CUDA BF16 환경 및 모델 캐시를 사용한다. 환경은 [ENVIRONMENT.md](ENVIRONMENT.md), 측정값은 [RESULTS.md](RESULTS.md)를 참조한다. 아래 명령은 프로젝트 루트의 VS Code WSL 터미널에서 실행하는 재현 절차이다. 원본 결과가 있는 이 패키지에서 실험 스크립트를 그대로 재실행하면 기존 결과 보호 기능 때문에 종료될 수 있다. 새 작업 복사본에서 원본 `results/`를 별도 보존한 후 실행한다. 환경 추출 및 기본 라우팅부터 순서대로 실행하며, 최초 캐시가 없으면 모델 다운로드가 필요하다.
+Router의 Expert 할당 43,968건을 분석했다. Prefill 평균 CV는 0.6763, Decode 평균 CV는 0.5601이었다. 직접 구현은 수치 검증을 통과했으나 대부분의 조건에서 Transformers보다 느렸다.
 
-```bash
-python scripts/inspect_moe.py
-python scripts/measure_moe_routing.py --revision ffec3c35bdfd97a06f0b4cd5fcc92cd9b1584445
-python scripts/benchmark_moe.py
-python scripts/check_moe_determinism.py
-python scripts/check_routing_determinism.py
-python scripts/benchmark_moe_topk.py
-python scripts/profile_moe_topk.py
-```
+## 실행 및 재현
 
-수집된 원본 데이터를 분석하는 데 GPU나 모델 다운로드는 필요하지 않다. 분석 환경의 NumPy, pandas, Matplotlib 요구 버전은 [analysis/requirements.txt](analysis/requirements.txt)에 분리하였다. 원본 패키지에서 아래 명령으로 그래프와 파생 통계를 다시 생성할 수 있다.
-
-```bash
-python analysis/analyze.py
-```
-
-원본 프로파일 수집은 `--capture-range-end=stop`, `--kill=none` 옵션이 없는 명령으로 수행되어 종료 상태 143이 발생했다. 이후 해당 옵션과 `--stats-only`를 추가한 스크립트로 기존 리포트의 통계를 복구했다. 패키지에는 전달받은 최종 스크립트와 실제 실행 명령, 원본 리포트 및 로그를 그대로 보존한다. 수정된 수집 명령 자체는 재실행하지 않았다.
+실행 명령과 상세 설정은 [ENVIRONMENT.md](ENVIRONMENT.md)를 참조한다.
 
 ## 자료 구성
 
@@ -70,3 +56,8 @@ python analysis/analyze.py
 - `images/`: 실측 기반 그래프.
 - `constraints.txt`: 원본 가상환경 패키지 목록.
 - `SHA256SUMS.txt`: 전달받은 원본 파일의 해시.
+
+## 상세 문서
+
+- [실험 환경](ENVIRONMENT.md)
+- [측정 결과](RESULTS.md)

@@ -19,7 +19,7 @@
 | 가상환경 | `~/llm-workspace/.venv` |
 | Nsight Systems | 2025.6.3 |
 
-근거: [environment.json](results/environment.json), [nvidia-smi.txt](results/nvidia-smi.txt), [프로파일 명령](results/profile/commands.json), [서버 로그](results/serving/server.log). CPU 모델, 시스템 RAM 및 CUDA Toolkit 별도 설치 버전은 이번 원본 기록에서 확인하지 않았다.
+근거: [environment.json](results/environment.json), [nvidia-smi.txt](results/nvidia-smi.txt), [프로파일 명령](results/profile/commands.json), 서버 로그 (`results/serving/server.log`). CPU 모델, 시스템 RAM 및 CUDA Toolkit 별도 설치 버전은 이번 원본 기록에서 확인하지 않았다.
 
 ## 라이브러리
 
@@ -44,7 +44,6 @@
 | 설정 | 값 |
 |---|---|
 | 모델 ID | `Qwen/Qwen2.5-VL-3B-Instruct` |
-| Revision | `66285546d2b821cf421d4f5eb2576359d3770cd3` |
 | 전체 파라미터 수 | 3,754,622,976 (실제 모델 적재 결과) |
 | 가중치 정밀도 | BF16 |
 | Transformers Attention | SDPA |
@@ -77,12 +76,40 @@
 | 서버 초기화 시 가중치 메모리 | 7.16 GiB (서버 로그) |
 | 오프라인 모델 재사용 | 활성 |
 
-[실제 서버 명령 및 측정 범위](results/serving/metadata.json), [서버 초기화 및 종료 로그](results/serving/server.log)를 보존한다. KV cache 용량은 실제 최대 동시 요청 측정값이 아니며, PyTorch allocator peak와 직접 비교할 수 없다.
+[실제 서버 명령 및 측정 범위](results/serving/metadata.json), 서버 초기화 및 종료 로그 (`results/serving/server.log`)를 보존한다. KV cache 용량은 실제 최대 동시 요청 측정값이 아니며, PyTorch allocator peak와 직접 비교할 수 없다.
 
 ## 프로파일러
 
-`nsys profile --trace=cuda,nvtx --sample=none --cpuctxsw=none --capture-range=cudaProfilerApi --capture-range-end=stop --kill=none`을 사용한다. 워밍업은 수집 범위 밖에 있다. `cuda_gpu_kern_sum`, `cuda_api_sum`, `nvtx_gpu_proj_sum` 통계를 추출한다. [명령 원문](results/profile/commands.json), [수집 로그](results/profile/profile.log), [통계 로그](results/profile/stats.log)를 참조한다.
+`nsys profile --trace=cuda,nvtx --sample=none --cpuctxsw=none --capture-range=cudaProfilerApi --capture-range-end=stop --kill=none`을 사용한다. 워밍업은 수집 범위 밖에 있다. `cuda_gpu_kern_sum`, `cuda_api_sum`, `nvtx_gpu_proj_sum` 통계를 추출한다. [명령 원문](results/profile/commands.json), 수집 로그 (`results/profile/profile.log`), 통계 로그 (`results/profile/stats.log`)를 참조한다.
 
 ## 오프라인 분석 환경
 
 GPU 실험과 분리된 분석 환경에서 Python 표준 라이브러리, NumPy 2.3.5, Matplotlib 3.10.8을 사용하여 원시 기록을 검증하고 그래프를 작성했다. [분석 요구사항](analysis/requirements.txt)은 원본 GPU 환경을 변경하지 않는다.
+
+## 재현성 메타데이터
+
+[모델·데이터 리비전 및 체크섬](document_metadata.json)
+
+## 실행 및 재현
+
+[환경 및 설정](ENVIRONMENT.md), [실측 결과](RESULTS.md)를 참조한다. GPU 실험은 기존 가상환경과 모델 캐시를 사용한다. 분석에는 GPU나 모델 가중치가 필요 없다.
+
+원본 결과가 있는 이 패키지에서는 다음 명령으로 분석 통계와 PNG를 다시 생성한다. 분석용 `matplotlib`, `numpy`는 [별도 요구사항](analysis/requirements.txt)에 기록한다.
+
+```bash
+python analysis/analyze.py
+```
+
+기존 결과와 분리된 작업공간에서 아래 스크립트를 실행한다. 모델 캐시가 없으면 `inspect_vlm.py --download`를 사용하고 [재현성 메타데이터](document_metadata.json)의 모델 revision을 확인한다.
+
+```bash
+python scripts/inspect_vlm.py
+python scripts/benchmark_vlm.py
+python scripts/check_vlm_quality.py
+python scripts/profile_vlm.py
+python scripts/benchmark_vlm_serving.py
+```
+
+원본 Nsight 리포트만 재집계할 경우 `python scripts/profile_vlm.py --stats-only`를 사용한다. 이 옵션은 추가 통계 로그를 생성한다. 측정 명령과 원본 리포트는 [프로파일 설정](results/profile/commands.json)과 [프로파일 결과](results/profile/)에 보존한다.
+
+[실험 개요](README.md) · [측정 결과](RESULTS.md)

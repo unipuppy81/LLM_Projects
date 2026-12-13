@@ -18,7 +18,7 @@
 | PyTorch CUDA 런타임 | 12.8 |
 | Python | 3.10.12 |
 
-근거: [environment.json](results/environment.json), [nvidia-smi.txt](results/nvidia-smi.txt), [SGLang CUDA 검증](results/sglang_setup/cuda_check.log). CPU 모델과 물리 디스크 전체 용량은 원본 환경 인벤토리에서 확인되지 않는다. WSL 내부 논리 디스크 여유량은 Windows 물리 디스크 여유량과 다르므로 실제 물리 디스크 여유량으로 사용하지 않는다.
+[환경 원본](results/environment.json), [GPU 기록](results/nvidia-smi.txt), [SGLang CUDA 검증](results/sglang_setup/cuda_check.log).
 
 ## 소프트웨어
 
@@ -35,8 +35,7 @@
 | sgl-kernel | 사용하지 않음 | 0.3.9.post2 |
 | FlashInfer | 설치 기록 없음 | 0.3.1 (설치 패키지, attention backend는 Triton) |
 
-vLLM editable 설치 commit: `01efc7ef781391e744ed08c3292817a773d654e6`.
-llama.cpp는 별도 CUDA 빌드 바이너리를 실행한다. 버전 `1 (c49daff)`, GCC 11.4.0, CUDA device 0 (SM 8.6). 전체 40자리 commit과 CMake 설정은 원본 자료에 없다.
+llama.cpp는 별도 CUDA 빌드 바이너리(버전 1, c49daff), GCC 11.4.0, CUDA device 0(SM 8.6)을 사용한다.
 
 - [공용 환경 freeze](constraints.txt)
 - [SGLang 환경 freeze](results/sglang_setup/constraints.txt), [설치 제약](results/sglang_setup/install_constraints.txt), [pip check](results/sglang_setup/pip_check.log): 의존성 오류 없음.
@@ -53,7 +52,7 @@ llama.cpp는 별도 CUDA 빌드 바이너리를 실행한다. 버전 `1 (c49daff
 | 양자화 | 없음 | F16 파일 |
 | 원본 모델 최대 컨텍스트 | 32,768 | 32,768 |
 
-HF snapshot revision: `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`. GGUF 변환에 사용한 원본 revision 및 변환 방식은 기록되지 않았으므로 가중치의 bitwise 동일성을 보장하지 않는다. llama.cpp의 서버 모델 메타데이터에는 1,543,714,304 parameters가 기록되어 있다.
+HF 가중치와 GGUF는 별도 포맷이다. GGUF 원본 revision 및 변환 방식은 기록되지 않았다. llama.cpp 모델 메타데이터의 파라미터 수는 1,543,714,304개다.
 
 모델·바이너리 위치는 [benchmark metadata](results/benchmark/metadata.json), [local inventory](results/local_inventory.json)에 기록되어 있다.
 
@@ -74,6 +73,32 @@ HF snapshot revision: `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`. GGUF 변환에
 
 성능 비교는 32개 동시 요청 가능 설정으로 서버를 구동한다. 캐시 비교는 최대 동시 요청/슬롯을 1로 줄이며, llama.cpp의 전체 컨텍스트도 4,352로 줄인다. 캐시 비교의 ON/OFF는 그 외 동일 설정을 사용한다. SGLang 샘플링 backend는 `pytorch`, vLLM generation config는 `vllm`이다.
 
-성능 비교 서버 로그에서 확인된 메모리 설정 결과: vLLM KV 풀 264,096토큰 (7.05 GiB 가용 KV 메모리), llama.cpp GPU offload 29/29 layers 및 CUDA KV 버퍼 3,808 MiB, SGLang KV 풀 188,653토큰. 엔진별 풀 크기가 다르므로 VRAM 사용량을 동일한 캐시 용량에서 비교한 값으로 해석하지 않는다.
+메모리 설정: vLLM KV 풀 264,096토큰(가용 KV 메모리 7.05 GiB), llama.cpp GPU offload 29/29 layers 및 CUDA KV 버퍼 3,808 MiB, SGLang KV 풀 188,653토큰.
 
 실제 실행 명령과 초기·종료 GPU 스냅샷: [benchmark status](results/benchmark/status.json), [prefix cache status](results/prefix_cache/status.json). 실제 backend 근거: [vLLM 로그](results/benchmark/vllm/server.log), [llama.cpp 로그](results/benchmark/llama.cpp/server.log), [SGLang 로그](results/benchmark/sglang/server.log).
+
+## 실행 및 재현
+
+[실험 환경](ENVIRONMENT.md)에 기록된 공용 가상환경, 모델 캐시, llama.cpp 바이너리와 SGLang 전용 환경이 필요하다. 기존 환경을 사용하는 WSL 작업 디렉터리에서 아래 명령을 실행한다. `setup_sglang.py`는 전용 환경이 필요한 경우에만 사용한다. 스크립트는 로컬 인벤토리와 서버 검증 입력을 참조한다. 재실험은 원본 기록과 분리한 복사본에서 수행한다.
+
+```bash
+python scripts/inspect_engines.py
+python scripts/check_engine_servers.py
+python scripts/setup_sglang.py
+python scripts/benchmark_engines.py --smoke
+python scripts/benchmark_engines.py
+python scripts/benchmark_prefix_cache.py --smoke
+python scripts/benchmark_prefix_cache.py
+```
+
+GPU 없이 원본 집계를 검증하고 그래프를 재생성할 수 있다. 분석 의존성은 `analysis/requirements.txt`에 기록하였다.
+
+```bash
+python analysis/analyze.py
+```
+
+## 재현성 메타데이터
+
+[모델·데이터 리비전 및 체크섬](document_metadata.json)
+
+[실험 개요](README.md) · [측정 결과](RESULTS.md)

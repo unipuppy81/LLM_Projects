@@ -1,0 +1,97 @@
+{
+  "reference_commit": "8e6126bc924ec15a3ac72db8520f11dfcf8214f9",
+  "source_documents": {
+    "README.md": "9df6f9eabc3fd95eac85a9679cc11c7e304ed99b",
+    "ENVIRONMENT.md": "14328207a1fc736ddd0fa2119c3e0c7b818c264d",
+    "RESULTS.md": "a3dc06509f95b446b8b4bfae8925262b7b105658"
+  },
+  "source_matches_reference": {
+    "README.md": true,
+    "ENVIRONMENT.md": true,
+    "RESULTS.md": true
+  },
+  "reproducibility": [
+    {
+      "document": "ENVIRONMENT.md",
+      "line": 44,
+      "original": "| Git commit (환경 확인 시점 HEAD) | `7306369a48270958b394a755edca5aeed6b976ae` |"
+    },
+    {
+      "document": "ENVIRONMENT.md",
+      "line": 66,
+      "original": "| Model ID | `d8035f049126` |"
+    },
+    {
+      "document": "ENVIRONMENT.md",
+      "line": 74,
+      "original": "| Model File Size | 3093682753 bytes (약 3.09 GB) |"
+    },
+    {
+      "document": "ENVIRONMENT.md",
+      "line": 86,
+      "original": "| `qwen2.5:1.5b-instruct-fp16` | `d8035f049126b916d6dd500c31d123e369f9e32867b05001c09c1da56fef739f` | 3093682753 | F16 |"
+    },
+    {
+      "document": "ENVIRONMENT.md",
+      "line": 87,
+      "original": "| `qwen2.5:7b` | `845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e` | 4683087332 | 미확인 |"
+    },
+    {
+      "document": "ENVIRONMENT.md",
+      "line": 88,
+      "original": "| `qwen2.5:3b` | `357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b` | 1929912432 | 미확인 |"
+    },
+    {
+      "document": "ENVIRONMENT.md",
+      "line": 117,
+      "original": "| Split / Revision | test / `3373e0b32277875b8db2aa555a333b78a08477ea` (스크립트 기본값) | 확정 후 기록 |"
+    },
+    {
+      "document": "ENVIRONMENT.md",
+      "line": 147,
+      "original": "| Dataset Revision | `3373e0b32277875b8db2aa555a333b78a08477ea` (스크립트 기본값; 실행 결과에서 확인) |"
+    },
+    {
+      "document": "ENVIRONMENT.md",
+      "line": 215,
+      "original": "| Run ID | `20261203T141828_945250Z` |"
+    },
+    {
+      "document": "ENVIRONMENT.md",
+      "line": 216,
+      "original": "| Run Date | 2026-12-03 |"
+    },
+    {
+      "document": "ENVIRONMENT.md",
+      "line": 219,
+      "original": "| Model Digest | `d8035f049126b916d6dd500c31d123e369f9e32867b05001c09c1da56fef739f` (환경 확인 시점) |"
+    },
+    {
+      "document": "ENVIRONMENT.md",
+      "line": 222,
+      "original": "| Git Commit | 평가 실행 시점 미확인 |"
+    },
+    {
+      "document": "ENVIRONMENT.md",
+      "line": 272,
+      "original": "| Run ID | `20261203T142656_140781Z` |"
+    },
+    {
+      "document": "ENVIRONMENT.md",
+      "line": 273,
+      "original": "| Run Date | 2026-12-03 |"
+    },
+    {
+      "document": "ENVIRONMENT.md",
+      "line": 292,
+      "original": "| Image Digest | `sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016` |"
+    },
+    {
+      "document": "RESULTS.md",
+      "line": 306,
+      "original": "| Run ID | `20261203T152443_693891Z` |"
+    }
+  ],
+  "source": "사용자 첨부 LLMInference.zip",
+  "source_archive_sha256": "1ac436b1bc993c9a2a707dad7d12d970ebd8be37de229f141cd5a6cd3318160a"
+}

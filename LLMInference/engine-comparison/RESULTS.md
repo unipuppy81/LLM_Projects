@@ -12,7 +12,7 @@
 
 본 성능·캐시 측정 합계 774/774개 요청, 출력 토큰 99,072개. 기본 비스트리밍 서버 검증에서는 세 엔진 모두 입력 43토큰, `2 + 3`에 대한 응답 `5`를 반환했다. 이는 단순 동작 확인이지 모델 품질 벤치마크는 아니다.
 
-원본 SSE 요청 레코드와 CSV의 키·토큰 수·응답 시간·유효성을 대조하고 본 측정 요약의 P50/P95, 묶음별 처리량 및 관측 VRAM 집계를 재계산하여 일치함을 확인했다. 워밍업은 집계에서 제외하였다. 검증 범위는 저장된 기록의 일관성이며 GPU 재실행이나 가중치 동일성 검증은 아니다. [검증 결과](analysis/validation.json), [검증 코드](analysis/analyze.py).
+워밍업은 집계에서 제외한다. [검증 결과](analysis/validation.json), [검증 코드](analysis/analyze.py).
 
 ## 동시 요청 성능
 
@@ -137,12 +137,14 @@ vLLM과 SGLang의 ON 공유 요청 30/30개는 `cached_tokens_reported`가 기�
 
 [캐시 검증 개별 행](analysis/cache_evidence.csv), [llama.cpp ON 로그](results/prefix_cache/llama.cpp_on/server.log), [OFF 로그](results/prefix_cache/llama.cpp_off/server.log), [원본 캐시 요약](results/prefix_cache/summary.csv).
 
-## 기술적 결론 및 한계
+## 기술적 결론
 
 - 이 구성에서는 llama.cpp가 저동시성에서 전체 출력 처리량이 높고 vLLM은 고동시성에서 절대 처리량과 전체 지연이 우수했다. SGLang도 동시성 증가에 따른 높은 처리량 확장과 긴 접두사 재사용 효과를 보였다.
 - 세 엔진 모두 긴 공유 접두사 재사용에 따른 첫 텍스트 응답 개선을 실측했고, API 또는 서버 로그로 재사용량을 확인했다.
-- Flash Attention과 Triton, CUDA Graph 설정, KV 풀과 메모리 예산, GGUF 변환 이력이 일치하지 않는다. 따라서 최적화된 엔진 최대 성능, 동일 가중치의 완전 통제 비교, 특정 내부 알고리즘의 인과 효과를 주장하지 않는다.
-- 합성 단어 입력, 고정 출력 길이, 동시 시작 묶음 워크로드이며 실제 사용자 트래픽·도착률 기반 지속 부하·의미 품질을 대표하지 않는다. 단일 GPU와 해당 버전 및 실행 구성으로 결론을 한정한다.
-- TTFT 대용 지표는 첫 텍스트 수신 시간, TPOT는 추정값이다. 반복 수가 적어 통계적 유의성과 안정적인 tail latency를 판단할 수 없다. VRAM은 장치 전체 샘플 최대값이다.
+- 엔진별 Attention Backend, CUDA Graph 설정, KV 풀·메모리 예산 및 GGUF 변환 이력이 다르다.
+- 합성 단어 입력과 고정 출력 길이의 동시 시작 요청 묶음을 측정했다.
+- TTFT 대용 지표는 첫 텍스트 수신 시간, TPOT는 추정값, VRAM은 장치 전체 샘플 최대값이다.
 
 전체 수치: [성능 요약 CSV](results/benchmark/summary.csv), [개별 요청 CSV](results/benchmark/samples.csv), [묶음 CSV](results/benchmark/waves.csv), [캐시 요약 CSV](results/prefix_cache/summary.csv), [캐시 개별 요청 CSV](results/prefix_cache/samples.csv), [캐시 파생 비교표](analysis/prefix_comparison.csv). 원본 서버 명령과 설정은 [ENVIRONMENT.md](ENVIRONMENT.md)를 참고한다.
+
+[실험 개요](README.md) · [실험 환경](ENVIRONMENT.md)

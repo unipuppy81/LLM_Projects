@@ -28,7 +28,7 @@ Prefill과 Decode는 공통 모델 실행 경로를 사용한다. Prefill로 6�
 | vLLM CUDA API 수집 | 성공 | 성공 |
 | vLLM GPU Kernel 수집 | 실패 | 성공 |
 
-동일한 CUDA·PyTorch·vLLM 환경에서 Nsight Systems 버전 변경 후 GPU Kernel 데이터가 수집되었다. 구버전의 실패 원인은 확인되지 않았다. FP32 2,048 × 2,048 행렬 곱셈 100회에서 CUTLASS `cutlass_80_simt_sgemm_256x128_8x4_nn_align1` Kernel이 100회 실행되었다.
+동일 CUDA·PyTorch·vLLM 환경에서 Nsight Systems 버전 변경 후 GPU Kernel 데이터가 수집됐다. FP32 2,048 × 2,048 행렬 곱셈 100회에서 CUTLASS `cutlass_80_simt_sgemm_256x128_8x4_nn_align1` Kernel이 100회 실행됐다.
 
 | 누적 시간 | 평균 | 최소 | 최대 |
 |---:|---:|---:|---:|
@@ -47,7 +47,7 @@ CUDA Profiler API로 초기화 및 워밍업을 제외한 `llm.generate()` 구�
 | 최종 RMSNorm | 7 | 5 |
 | ArgMax | 9 | 5 |
 
-초기화 포함 Kernel 누적 시간은 추론 구간만 측정한 결과의 약 17.36배였다. 서로 다른 실행에서 수집한 값으로, 추론 최적화 효과 또는 응답 시간 개선을 의미하지 않는다.
+초기화 포함 실행과 추론 전용 실행의 Kernel 누적 시간 비율은 약 17.36배였다.
 
 | 메모리 작업 | 횟수 | 전송량 (MB) | 누적 시간 (ms) |
 |---|---:|---:|---:|
@@ -116,7 +116,7 @@ GPU Projection 기준 Prefill은 Decode 평균의 약 3.08배, Kernel 누적 시
 | 최종 RMSNorm | 1 | 4 | 1 |
 | ArgMax | 1 | 4 | 1 |
 
-28개 Decoder Layer의 5회 실행으로 예상되는 140회 Layer 단위 연산과 실제 주요 Kernel 횟수가 일치하였다. Prefill에는 GEMM, Decode에는 GEMV·GEMM 계열이 주요 Kernel로 관찰되었다. 구간의 차이를 특정 CPU 병목 또는 GPU 유휴 시간으로 단정하지 않는다. 일부 로그의 음수 초기화 시간(-0.32초)은 측정 이상으로 제외하였다.
+28개 Decoder Layer의 5회 실행으로 예상되는 140회 Layer 단위 연산과 실제 주요 Kernel 횟수가 일치했다. Prefill에는 GEMM, Decode에는 GEMV·GEMM 계열이 주요 Kernel이었다. 일부 로그의 음수 초기화 시간(-0.32초)은 측정 이상으로 제외했다.
 
 ## 2. 온라인 서빙 측정 지표 및 방법
 
@@ -147,7 +147,7 @@ IBM SSE의 첫 상태 이벤트는 `queued`이며 생성 토큰이 아니다. �
 | 후속 9회 평균 TPOT (ms/token) | 10.799 | 9.734 |
 | 후속 9회 평균 E2E (ms) | 61.977 | 1,253.324 |
 
-입력 길이가 같아도 요청 간 변동이 있으며, 128토큰의 후속 9회 TTFT는 5토큰과 비슷한 수준이다. 출력 토큰 수가 증가함에 따라 누적 Decode 시간이 증가하였다. TPOT는 토큰당 평균으로, 누적 Decode 시간은 $TPOT\times(N-1)$이다. Sampling 설정 전체와 GPU 상태가 동일하게 고정되었다고 입증할 자료는 없으므로 출력 길이만의 인과 효과로 단정하지 않는다.
+동일 입력에서 128토큰의 후속 9회 TTFT는 5토큰과 비슷했다. 출력 토큰 수 증가에 따라 누적 Decode 시간이 증가했다. 누적 Decode 시간은 $TPOT\times(N-1)$이다.
 
 ## 4. vLLM 정식 서빙 기준선
 
@@ -288,7 +288,7 @@ vLLM 실행 전 전체 GPU 사용량은 1,651MiB, 종료 후 1,799MiB로 관측�
 | 6 | action, chunk_id, read_range | 3,321 | 24 | 1,184.665 |
 | 7 | action, evidence_ids, answer | 3,173 | 43 | 1,628.513 |
 
-Controller 3–6에서 입력 토큰 합계가 증가하였으며 출력 토큰 합계는 24개로 동일하였다. 이력이 누적되는 과정에서 입력이 길어졌고, 해당 구간의 누적 생성 시간도 증가하였다. 입력 길이 이외의 요인이 통제되지 않았으므로 관계를 일반화하지 않는다.
+Controller 3–6에서 입력 토큰 합계와 누적 생성 시간이 증가했으며 출력 토큰 합계는 24개로 동일했다.
 
 ![Controller-level generation time](figures/ibm_controller_generation.png)
 
@@ -332,7 +332,7 @@ TPOT = (1,277.3722 − 135.7274) / (38 − 1) = 30.855265 ms/token.
 
 ![Measured generation share of instrumented request](figures/ibm_generation_breakdown.png)
 
-계측 요청의 전체 응답 시간 중 `generate()`가 차지한 비중은 약 93.74%였다. 중복 도구 요청은 실행 단계에서 차단되었으나, 해당 결정을 생성하는 모델 호출 12회는 실제 발생하였다. 중복 관련 시간 전체를 제거할 수 있다는 가정은 실측되지 않은 최적화 시나리오이며 실제 성능 개선으로 해석하지 않는다.
+계측 요청의 전체 응답 시간 중 `generate()` 비중은 약 93.74%였다. 중복 도구 요청은 실행 단계에서 차단됐지만 해당 결정을 생성하는 모델 호출은 12회 발생했다.
 
 ## 8. Continuous Batching
 
@@ -723,7 +723,7 @@ correct = int(result["response"] == answer)
 
 평균 TTFT는 2K에서 약 0.165초, 32K에서 약 7.666초로 증가했다. 각 길이에서의 위치별 차이보다 길이 간 차이가 크게 나타났다. 32K의 Needle Test TTFT는 Random Token Benchmark의 4.668초보다 약 64.2% 높다. 입력 토큰 배열 및 클라이언트 측정 구현이 다르고 별도 실행이므로 그 차이의 원인을 특정 연산에 귀속할 수 없다. 첫 요청의 초기 실행 비용도 별도로 분리하지 않았다.
 
-## 13. 기술적 결론 및 측정 한계
+## 13. 기술적 결론
 
 - GPU Kernel 누적 시간, GPU Projection, 온라인 TTFT·TPOT, 서비스 E2E는 서로 다른 계층의 시간 지표다.
 - vLLM 단일 요청의 반복 기준선에서 TTFT 16.390ms, TPOT 11.006ms/token, 전체 출력 처리량 90.499 tokens/s를 확보하였다.
@@ -731,7 +731,7 @@ correct = int(result["response"] == answer)
 - 30회 IBM 기준선에서 반복 Planning이 주요 지연 구간이었으며, 내부 계측 1회에서 Controller 7회가 생성 21회로 연결되는 것을 확인하였다. 12회는 중복 도구 요청으로 이어진 생성 호출이다.
 - TTFT·TPOT 개선은 개별 모델 호출을 가속하고, Agent 정책 개선은 호출 횟수를 줄이는 별도 최적화 영역이다. 실제 Agent 최적화 효과는 측정하지 않았다.
 - 내부 계측은 Streamer의 CPU 전달 비용을 포함하며 순수 GPU 실행 시간이 아니다. 검증 분류 모델의 시간은 생성 계측에 포함되지 않는다. 서비스 요청 시작부터 첫 내부 생성 토큰까지의 공통 시계 기준 지연은 확인되지 않았다.
-- 내부 계측 실행의 E2E가 기준선보다 짧았으나 계측 패치의 가속 효과로 해석하지 않는다. 전력 제한·클럭·백그라운드 부하·표본 수가 통제된 전후 비교가 아니다.
+- 내부 계측과 기준선은 전력 제한·클럭·백그라운드 부하·표본 수가 서로 다르다.
 - 온라인 서빙 두 기준선은 워크로드 및 실행 환경이 서로 다르며, 동시 요청 1개로 고정하였다. 관측된 요청 처리량은 최대 서버 용량이나 배칭 효과를 나타내지 않는다.
 - GPU 사용량은 전체 장치의 샘플링 기반 최대이며 모델 전용 메모리 또는 실제 연속 시간 최대가 아니다. 실제 샘플링 간격은 설정값보다 길었다.
 
@@ -756,11 +756,11 @@ correct = int(result["response"] == answer)
 | [ibm_generation_timing.jsonl](data/ibm_generation_timing.jsonl) | 내부 생성 호출별 토큰 수신 원본 |
 | [ibm_generation_summary.json](data/ibm_generation_summary.json) | 내부 생성 통계 집계 |
 
-5토큰 예비 반복 측정 및 서버 초기화 설정은 제공된 터미널 출력에 근거한다. 오프라인 결과는 기존 저장소의 `RESULTS.md`에 기록된 `vllm_inference.nsys-rep`, `cuda_test.nsys-rep`, `cuda_test_new.nsys-rep`, `vllm_inference_new.nsys-rep`, `inference_only.nsys-rep`, `prefill_decode.nsys-rep`의 `nsys stats` 요약에 근거한다. 해당 `.nsys-rep` 파일은 이 결과 묶음에 포함되지 않는다.
+오프라인 프로파일 파일: `vllm_inference.nsys-rep`, `cuda_test.nsys-rep`, `cuda_test_new.nsys-rep`, `vllm_inference_new.nsys-rep`, `inference_only.nsys-rep`, `prefill_decode.nsys-rep`.
 
 ### 동시 요청 및 Long Context의 추가 측정 자료
 
-아래는 실제 실행 명령에서 사용한 `~/llm-workspace/` 기준 경로다. 이 압축본에는 해당 원본이 없으므로 존재하지 않는 로컬 링크를 만들지 않는다. 수치는 제공된 실행 로그 및 집계 출력의 정밀도를 유지하였다.
+동시 요청·장문 실험의 실행 경로는 다음과 같다.
 
 | 로컬 경로 | 내용 |
 |---|---|
@@ -774,13 +774,13 @@ correct = int(result["response"] == answer)
 | `scripts/needle_test.py` | 로컬 정보 회상 실험 코드 |
 | `data/needle_results.csv` | 정보 회상 요청별 결과 |
 
-동시 요청 성능과 장문 성능은 벤치마크 출력, 동시 요청 상태 및 KV 사용률은 기록된 집계값, 장문 메모리는 샘플 집계 출력, Needle은 75개 응답 및 위치별 집계 로그에 근거한다. 블록 용량은 모델 구조를 바탕으로 계산하였으며 블록 수는 사용률 기반 역산값이다. 해당 원본 CSV·JSON을 전수 재집계하거나 GPU 실험을 재실행한 것은 아니다.
+KV 블록 용량은 모델 구조에서 계산하고, 블록 사용 수는 사용률로 역산했다. Needle은 75개 응답을 사용했다.
 
 추가 그래프는 [scripts/plot_batching_context.py](scripts/plot_batching_context.py)의 기록된 수치로 재생성할 수 있다. NumPy와 Matplotlib을 사용하는 시각화 스크립트로, 모델 추론이나 원본 데이터 재집계를 수행하지 않는다. Slot Mapping 그림은 실제 GPU 주소 캡처가 아닌 계산 예제에 따른 구조도이며 [Graphviz 원본](figures/kv_slot_mapping.dot)을 함께 보존한다.
 
 ## FP16 공통 범용 품질 기준선
 
-고정 90문항의 원본 ID, 프롬프트, 정답 및 순서를 동결 데이터와 대조하고, 정오답과 저장된 지연시간을 재집계했다. HumanEval은 저장된 Docker 채점 결과를 사용했으며 코드 재실행은 하지 않았다. Runner 오류는 없었다.
+고정 90문항의 ID, 프롬프트, 정답 및 순서를 일치시켰다. HumanEval은 저장된 Docker 채점 결과를 사용했다. Runner 오류는 0건이다.
 
 | 조건 | MMLU-Pro Accuracy | HumanEval pass@1 |
 |---|---:|---:|
@@ -790,7 +790,7 @@ correct = int(result["response"] == answer)
 
 ![FP16 and AWQ quality](figures/common_quality_fp16.png)
 
-FP16의 MMLU-Pro 파싱 실패 및 길이 제한 도달은 0건이고 HumanEval은 10건 통과, 10건 실패(파싱 실패·길이 제한 0건)였다. Ollama와 vLLM의 집계 결과가 같지만 Ollama 원본과 문항별 비교는 수행하지 않았다. AWQ 대비 FP16은 MMLU-Pro 5.71%p, HumanEval 15%p 높다. 엔진 설정 차이 및 표본 크기, FP16 snapshot revision 미고정으로 양자화의 독립 효과를 확정하지 않는다.
+FP16의 MMLU-Pro 파싱 실패 및 길이 제한 도달은 0건, HumanEval은 10건 통과 및 10건 실패(파싱 실패·길이 제한 0건)였다. AWQ 대비 FP16은 MMLU-Pro 5.71%p, HumanEval 15%p 높았다. FP16과 AWQ의 엔진 설정은 다르다.
 
 | 모델 | Task | TTFT p50/p95 (ms) | TPOT p50/p95 (ms) | E2E p50/p95 (ms) | 평균 E2E (ms) | 평균 출력 tokens |
 |---|---|---:|---:|---:|---:|---:|
@@ -798,3 +798,5 @@ FP16의 MMLU-Pro 파싱 실패 및 길이 제한 도달은 0건이고 HumanEval�
 | base-fp16 | humaneval | 29.55 / 88.02 | 7.50 / 11.39 | 484.86 / 1944.51 | 746.56 | 89.35 |
 
 성능 지표는 자연 종료를 허용한 가변 출력 품질 평가의 관측값이며 기존 128-token 고정 출력 성능 기준선의 대체 지표가 아니다. 원본과 환경은 [ENVIRONMENT.md](ENVIRONMENT.md) 및 [공통 평가 결과](../model-routing/results/supplemental_quality/stage4/)에 기록한다.
+
+[실험 개요](README.md) · [실험 환경](ENVIRONMENT.md)

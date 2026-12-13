@@ -1,0 +1,52 @@
+{
+  "reference_commit": "8e6126bc924ec15a3ac72db8520f11dfcf8214f9",
+  "source_documents": {
+    "README.md": "916790be5e3be7e47a81c0eabf49497c2d0c6c64",
+    "ENVIRONMENT.md": "50a7615b96a58df579e084bc2830048521fd3390",
+    "RESULTS.md": "0c731286bf926b525b31d8c0b56af5cd46d17ff2"
+  },
+  "source_matches_reference": {
+    "README.md": true,
+    "ENVIRONMENT.md": true,
+    "RESULTS.md": true
+  },
+  "reproducibility": [
+    {
+      "document": "ENVIRONMENT.md",
+      "line": 17,
+      "original": "| 이미지 ID | `sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016` |"
+    },
+    {
+      "document": "ENVIRONMENT.md",
+      "line": 23,
+      "original": "| 1.5B | Qwen/Qwen2.5-1.5B-Instruct-AWQ | 3ecffa0ceb27851800f45519bab9c457a04405e1 | 8001 |"
+    },
+    {
+      "document": "ENVIRONMENT.md",
+      "line": 24,
+      "original": "| 3B | Qwen/Qwen2.5-3B-Instruct-AWQ | 3559b226e8ce77211e2c1bd7ddfb7686fec4d6dd | 8002 |"
+    },
+    {
+      "document": "ENVIRONMENT.md",
+      "line": 25,
+      "original": "| 7B | Qwen/Qwen2.5-7B-Instruct-AWQ | b25037543e9394b818fdfca67ab2a00ecc7dd641 | 8003 |"
+    },
+    {
+      "document": "ENVIRONMENT.md",
+      "line": 31,
+      "original": "| TIGER-Lab/MMLU-Pro | `3373e0b32277875b8db2aa555a333b78a08477ea` | Validation 28 (분야별 2) | Test 70 (분야별 5) |"
+    },
+    {
+      "document": "ENVIRONMENT.md",
+      "line": 32,
+      "original": "| openai/openai_humaneval | `7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544` | Test 중 최종 표본 제외 10 | Test 20 |"
+    },
+    {
+      "document": "ENVIRONMENT.md",
+      "line": 34,
+      "original": "Seed 42, HumanEval calibration seed 43. 128문항의 ID 및 prompt 중복이 분할 간 없다. 입력+생성 한도 최대 1,079 tokens. 파일 `data/mmlu_humaneval_routing.json` SHA-256: `d4809bcc284a91f23b1324c09fc2aaffae23c660536de549878755a9089032a9`. 기존 ModelEvaluation과 동일 표본 추출 구현을 사용하나 과거 원본 표본과 해시 일치는 별도 검증 대상이다."
+    }
+  ],
+  "source": "사용자 첨부 LLMInference.zip",
+  "source_archive_sha256": "1ac436b1bc993c9a2a707dad7d12d970ebd8be37de229f141cd5a6cd3318160a"
+}

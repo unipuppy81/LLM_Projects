@@ -78,7 +78,7 @@ Base BF16의 F1이 0.245431로 가장 높았고, LoRA E1은 0.240672, QLoRA E1�
 
 ![Paired bootstrap confidence intervals](figures/f1_bootstrap.png)
 
-모든 구간이 0을 포함한다. 이 표본과 재표본화 가정에서는 Fine-tuning의 lexical F1 개선·악화를 통계적으로 뒷받침하지 못한다. 신뢰구간이 0을 포함한다는 사실이 두 모델의 동등성을 입증하는 것은 아니다. 문항이 서로 독립적인 표본이라는 가정 및 기존 Test 재사용의 한계가 있다.
+문항별 대응 Bootstrap의 lexical F1 차이 신뢰구간은 모든 비교에서 0을 포함했다. 따라서 이 평가에서 F1 개선은 확인되지 않았다.
 
 ### 생성 비용
 
@@ -203,7 +203,7 @@ P95는 nearest-rank 방식이다. 각 조건의 요청 수가 16개이므로 `ce
 | Adapter | +16.3% | -49.3% | 7.42× | 3.23× |
 | Mixed | +14.4% | -49.2% | 6.52× | 2.89× |
 
-NF4는 C1에서 BF16 대비 약 14~16% 높은 처리량을 보였지만 C8에서는 약 49~54% 낮았다. BF16은 C1→C8 처리량 증가가 6.52~7.42배였고, NF4는 2.68~3.23배였다. NF4의 가중치 메모리 대역폭 절감은 단일 요청에서 이점을 줄 수 있지만, 배치 증가 시 역양자화 및 커널 효율 차이가 병목으로 작용할 가능성이 있다. 이 가설은 Kernel Profiling으로 분리 검증하지 않았다. NF4 초기화 로그에는 BitsAndBytes 최적화가 제한적이라는 경고가 존재한다.
+NF4는 C1에서 BF16 대비 약 14~16% 높은 처리량을 보였지만 C8에서는 약 49~54% 낮았다. BF16의 C1→C8 처리량 증가는 6.52~7.42배, NF4는 2.68~3.23배였다. 가능한 설명은 가중치 접근량 감소와 배치 증가 시 역양자화·커널 효율 차이다. NF4 초기화 로그에는 BitsAndBytes 최적화가 제한적이라는 경고가 있다.
 
 ### Adapter 적용 오버헤드
 
@@ -278,14 +278,14 @@ Engine init에는 compile·graph capture 작업이 포함되어 단순 합산할
 
 V1 Engine, Flash Attention, PunicaWrapperGPU, Chunked Prefill, Prefix Caching, CUDA Graph 및 torch.compile 사용을 확인했다. FlashInfer는 설치되지 않아 top-k/top-p sampling의 PyTorch-native fallback이 기록됐다. `pin_memory=False` (WSL), BitsAndBytes 최적화 경고, 모델 generation config 기본값 적용도 기록되어 있다.
 
-## 기술적 결론 및 실험 한계
+## 기술적 결론
 
 - **학습:** BF16 LoRA와 NF4 QLoRA 모두 동일한 학습 조건에서 완료됐다. QLoRA는 학습 Peak Allocated를 24.5% 줄였고 두 모델의 Validation Loss는 Epoch 1에서 최소였다. 학습 시간 차이는 작았다.
 - **생성:** 720개 응답에서 SFT 후 출력 길이가 크게 감소했지만 Token F1 개선은 통계적으로 확인되지 않았다. 전체 기술 정답률 및 환각률은 측정하지 않았으며, 구체적 오류 사례를 통해 lexical F1의 한계를 확인했다.
 - **Serving:** 동일 서버의 Base·Adapter 요청 및 혼합 처리에 성공했다. NF4는 C1에서 처리량이 높았지만 C8에서는 BF16보다 약 절반 수준이었다. 양자화의 메모리 효율과 배치 처리 효율은 독립적으로 측정할 필요가 있다.
 - **메모리:** QLoRA E1의 Transformers Peak Allocated는 LoRA E1 대비 59.3% 감소했다. vLLM은 가중치 외에 KV Cache와 CUDA Graph 메모리를 확보하므로 전체 GPU 사용량이 모델 가중치 감소만큼 줄어들지 않는다. BF16 상세 로그 부재로 KV Cache 차이는 확인하지 못했다.
 
-학습·평가에 사용한 데이터는 영어이며 한국어 SFT 성능은 측정 대상이 아니다. Test 재사용 및 의미적 중복 미검증, 답변 불가능 학습 예시 부재, 단일 GPU·모델·버전, 벤치마크 조건당 1회 실행, 16개 요청의 제한된 P95 표본, Prefix Cache 미통제 및 GPU Kernel Profiling 부재가 결과의 적용 범위를 제한한다. 학습과 Serving의 BitsAndBytes 버전 및 CUDA 빌드도 서로 다르다.
+영어 학습·평가 데이터를 사용했으며, 학습 데이터에는 답변 불가능 예시가 없다. Serving은 조건별 1회·16개 요청으로 측정했고 Prefix Cache를 통제하지 않았다. 학습과 Serving의 BitsAndBytes 버전 및 CUDA 빌드가 다르다.
 
 ## 측정 근거
 
@@ -297,7 +297,7 @@ V1 Engine, Flash Attention, PunicaWrapperGPU, Chunked Prefill, Prefix Caching, C
 
 ## Base·Adapter 범용 품질 평가
 
-고정 MMLU-Pro 70문항 및 HumanEval 20문항을 모델별로 적용한 540건의 원본을 검산했다. 문항 ID·입력·정답·순서 및 평가 설정·Docker 이미지·채점 코드 해시가 일치했다. Runner 오류는 없었다. HumanEval은 저장된 테스트 판정 기록을 사용했으며 재실행하지 않았다.
+고정 MMLU-Pro 70문항과 HumanEval 20문항을 6개 모델에 적용했다(540건). 문항 ID·입력·정답·순서, 평가 설정, Docker 이미지 및 채점 코드가 일치했다. Runner 오류는 0건이다.
 
 | 모델 | MMLU-Pro | HumanEval | MMLU 파싱 실패 / 길이 제한 | HE 파싱 실패 / 길이 제한 |
 |---|---:|---:|---:|---:|
@@ -323,7 +323,7 @@ V1 Engine, Flash Attention, PunicaWrapperGPU, Chunked Prefill, Prefix Caching, C
 
 ![MMLU-Pro output format](figures/common_quality_format.png)
 
-Base NF4의 파싱 실패 13건은 QLoRA E1에서 2건, E3에서 4건으로 감소했다. 출력 길이 제한 도달도 9건에서 1건 및 3건으로 감소했다. 두 종류의 실패는 중복될 수 있다. QLoRA MMLU 점수 개선에는 형식 준수의 변화가 기여했을 수 있으며 지식·추론 자체의 개선을 분리 검증하지 않았다.
+Base NF4의 파싱 실패 13건은 QLoRA E1에서 2건, E3에서 4건으로 감소했다. 출력 길이 제한 도달은 9건에서 1건 및 3건으로 감소했다. 두 실패 유형은 중복될 수 있으며, 형식 준수 변화도 MMLU 점수에 영향을 줄 수 있다.
 
 ### 가변 출력 추론 지표
 
@@ -346,6 +346,8 @@ Base NF4의 파싱 실패 13건은 QLoRA E1에서 2건, E3에서 4건으로 감�
 
 ### 기존 도메인 평가와의 종합 해석
 
-IBMTechSupport Test의 lexical F1은 Base BF16 0.245431, LoRA E1 0.240672, E3 0.235910, Base NF4 0.237985, QLoRA E1 0.231865, E3 0.232507이었다. 기존 대응 Bootstrap에서 유의한 F1 개선은 확인되지 않았다. 이번 공통 평가에서도 모든 Adapter의 HumanEval 점수가 각 Base보다 낮았다. 따라서 이 데이터·모델·학습 조건에서 도메인 정확도 개선과 범용 능력 보존을 동시에 입증하지 못했다. 소규모 고정 표본, 단회 생성, 채점 방식과 학습 데이터의 특성을 고려하면 catastrophic forgetting이나 통계적 유의성을 확정하지 않는다.
+IBMTechSupport Test의 lexical F1은 Base BF16 0.245431, LoRA E1 0.240672, E3 0.235910, Base NF4 0.237985, QLoRA E1 0.231865, E3 0.232507이었다. 대응 Bootstrap에서 유의한 F1 개선은 확인되지 않았고, 공통 평가에서 모든 Adapter의 HumanEval 점수는 각 Base보다 낮았다.
 
 원본: [범용 평가 결과](../model-routing/results/supplemental_quality/stage7/), 재현 설정은 [ENVIRONMENT.md](ENVIRONMENT.md).
+
+[실험 개요](README.md) · [실험 환경](ENVIRONMENT.md)

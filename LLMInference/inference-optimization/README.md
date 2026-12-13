@@ -21,7 +21,7 @@ FlashAttention은 KV Cache 자체의 압축이 아니며, Prefix Caching은 KV C
 | Prefix Caching | 2,048 토큰 공통 Prefix, 두 번째 요청 TTFT 중앙값 | 212.77 → 44.34 ms (4.80배) |
 | Speculative Decoding | Draft 최대 16, 실제 반환 토큰 기준 평균 | 122.50 → 154.97 tok/s (+26.50%) |
 
-Speculative Decoding에서 45개 Draft 요청 중 30개는 기준 출력보다 마지막 2개 토큰이 짧았다. 공통 구간은 모두 동일했지만 전체 출력의 무손실성은 입증되지 않았다.
+Speculative Decoding의 45개 Draft 요청 중 15개는 기준 출력과 완전히 일치했고, 30개는 공통 254개 토큰이 동일하며 마지막 2개 토큰이 누락됐다.
 
 ## 문서 및 데이터
 

@@ -1,0 +1,32 @@
+{
+  "reference_commit": "8e6126bc924ec15a3ac72db8520f11dfcf8214f9",
+  "source_documents": {
+    "README.md": "ce7322875887386a18b7f7f676e050dc4924ba49",
+    "ENVIRONMENT.md": "8f9f36ea985f0511737a8913a406ef463f4ae7d4",
+    "RESULTS.md": "1117295fe6de08a590d425ef96095fac89f81e8e"
+  },
+  "source_matches_reference": {
+    "README.md": true,
+    "ENVIRONMENT.md": true,
+    "RESULTS.md": true
+  },
+  "reproducibility": [
+    {
+      "document": "ENVIRONMENT.md",
+      "line": 10,
+      "original": "| GPU 총 메모리 | 12 GiB (12,884,377,600 bytes; CUDA 조회) |"
+    },
+    {
+      "document": "ENVIRONMENT.md",
+      "line": 11,
+      "original": "| 초기 GPU 가용 메모리 | 11,607,736,320 bytes (약 10.81 GiB) |"
+    },
+    {
+      "document": "ENVIRONMENT.md",
+      "line": 47,
+      "original": "| Revision | `66285546d2b821cf421d4f5eb2576359d3770cd3` |"
+    }
+  ],
+  "source": "사용자 첨부 LLMInference.zip",
+  "source_archive_sha256": "1ac436b1bc993c9a2a707dad7d12d970ebd8be37de229f141cd5a6cd3318160a"
+}

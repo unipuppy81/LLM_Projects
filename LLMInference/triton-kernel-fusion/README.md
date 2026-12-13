@@ -96,43 +96,13 @@ Nsight Systems는 CUDA Profiler API와 NVTX를 통해 워밍업 이후의 커널
 | `results/derived/` | 분석 스크립트가 생성한 집계 데이터 |
 | `images/` | 실측 데이터 기반 PNG |
 
-## 재현 방법
+## 주요 결과
 
-VS Code + WSL2의 프로젝트 루트에서 기존 PyTorch/Triton 환경을 활성화한다. 원본 측정 파일을 보호하려면 별도 복사본에서 `results/`를 새로 구성한다. 벤치마크 스크립트는 기존 출력 디렉터리가 있으면 중단하며, 수치 검증 스크립트는 같은 이름의 파일을 덮어쓸 수 있다. 전력 제한 및 라이브러리 버전은 [ENVIRONMENT.md](ENVIRONMENT.md)를 참고한다.
+사전 할당 기준 P50 Speedup은 Residual Add + RMSNorm 최대 1.9108배, Q/K RMSNorm + RoPE 최대 2.0227배다. 커널 호출 수는 50% 감소했고 BF16 Q/K M=4096의 DRAM 트래픽은 47.63% 감소했다.
 
-```bash
-python scripts/check_environment.py
-python scripts/kernel_fusion.py
-python scripts/benchmark_fusion.py
-```
+## 실행 및 재현
 
-Q/K 실험에서 기본 TorchInductor 설정의 수치 실패를 재현할 때는 `--mode check`를 실행한다. 기본 설정의 실패 기록은 별도로 보존한다. 최종 수치 검증 및 성능 측정에는 중간 정밀도 변환 보존 옵션을 적용한다.
-
-```bash
-TORCHINDUCTOR_EMULATE_PRECISION_CASTS=1 python scripts/benchmark_norm_rope.py --mode check
-TORCHINDUCTOR_EMULATE_PRECISION_CASTS=1 python scripts/benchmark_norm_rope.py --mode benchmark
-```
-
-Nsight Systems 프로파일링은 BF16, M=1·4096, 20회 반복을 사용한다.
-
-```bash
-nsys profile --trace=cuda,nvtx --sample=none --cpuctxsw=none --capture-range=cudaProfilerApi -o results/fusion_profile python scripts/profile_fusion.py
-TORCHINDUCTOR_EMULATE_PRECISION_CASTS=1 nsys profile --trace=cuda,nvtx --sample=none --cpuctxsw=none --capture-range=cudaProfilerApi -o results/norm_rope_profile python scripts/benchmark_norm_rope.py --mode profile --dtype bfloat16 --rows 1 4096 --repeats 20
-```
-
-잔차 실험의 Nsight Compute는 `profile_fusion.py`에 `--dtype bfloat16 --hidden-size 1536 --rows 1 --method triton_fused_prealloc --repeats 3`을 전달한다. `--rows`는 1·4096, `--method`는 `triton_unfused_prealloc`·`triton_fused_prealloc`을 각각 사용한다. NCU 옵션은 `--profile-from-start off --metrics dram__bytes_read.sum,dram__bytes_write.sum,gpu__time_duration.sum --export <출력 경로>`이며, 리포트에서 `ncu --import <리포트> --page raw --csv --print-units base`로 CSV를 추출한다.
-
-Q/K 실험은 동일한 NCU 조건을 자동화한 보조 스크립트를 사용할 수 있다. 기존 리포트가 있으면 재사용한다. 보존된 GPU 원본 결과는 개별 CLI 명령으로 측정한 것이며, 이 보조 스크립트로 재실행한 결과는 아니다.
-
-```bash
-bash scripts/profile_norm_rope_ncu.sh
-```
-
-원본 결과에서 집계 및 그래프를 재생성하려면 Matplotlib이 설치된 분석 환경에서 실행한다. GPU 실행은 필요 없다.
-
-```bash
-python analysis/analyze.py
-```
+실행 명령과 상세 설정은 [ENVIRONMENT.md](ENVIRONMENT.md)를 참조한다.
 
 ## 참고 자료
 

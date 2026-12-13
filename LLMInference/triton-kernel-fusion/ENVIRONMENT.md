@@ -62,12 +62,56 @@
 | Nsight Systems | BF16, H=1536, M=1·4096, 20회 | BF16, D=128, M=1·4096, 20회 |
 | Nsight Compute | BF16, M=1·4096, 사전 할당, 3회 | 동일 |
 
-Nsight Compute는 GPU 성능 카운터 접근 권한이 필요하다. WSL2 호스트 NVIDIA 제어판에서 접근 권한을 허용한 뒤 측정에 성공했다. 초기 권한 오류는 대화에 기록되었으나 원본 압축의 해당 로그는 성공 실행 로그로 교체되어 있다. NCU는 기본 캐시 및 클럭 제어 조건을 사용하므로 일반 벤치마크와 환경이 완전히 동일하지 않다. 실제 전력 소비량은 별도 측정하지 않았다.
+Nsight Compute의 GPU 성능 카운터 접근 권한을 Windows 호스트에서 허용했다. NCU는 기본 캐시 및 클럭 제어 조건을 사용한다.
 
 ## 원본 환경 기록
 
-- [Triton 환경 검증 로그](results/environment_check.log)
+- Triton 환경 검증 로그 (`results/environment_check.log`)
 - [nvidia-smi 스냅샷](results/nvidia-smi.txt)
 - [잔차 벤치마크 메타데이터](results/benchmark/metadata.json)
 - [Q/K 벤치마크 메타데이터](results/norm_rope_benchmark/metadata.json)
 - [TorchInductor 정밀도 보존 설정](results/norm_rope_benchmark/inductor_config.txt)
+
+## 실행 및 재현
+
+VS Code + WSL2의 프로젝트 루트에서 기존 PyTorch/Triton 환경을 활성화한다. 원본 측정 파일을 보호하려면 별도 복사본에서 `results/`를 새로 구성한다. 벤치마크 스크립트는 기존 출력 디렉터리가 있으면 중단하며, 수치 검증 스크립트는 같은 이름의 파일을 덮어쓸 수 있다. 전력 제한 및 라이브러리 버전은 [ENVIRONMENT.md](ENVIRONMENT.md)를 참고한다.
+
+```bash
+python scripts/check_environment.py
+python scripts/kernel_fusion.py
+python scripts/benchmark_fusion.py
+```
+
+Q/K 실험에서 기본 TorchInductor 설정의 수치 실패를 재현할 때는 `--mode check`를 실행한다. 기본 설정의 실패 기록은 별도로 보존한다. 최종 수치 검증 및 성능 측정에는 중간 정밀도 변환 보존 옵션을 적용한다.
+
+```bash
+TORCHINDUCTOR_EMULATE_PRECISION_CASTS=1 python scripts/benchmark_norm_rope.py --mode check
+TORCHINDUCTOR_EMULATE_PRECISION_CASTS=1 python scripts/benchmark_norm_rope.py --mode benchmark
+```
+
+Nsight Systems 프로파일링은 BF16, M=1·4096, 20회 반복을 사용한다.
+
+```bash
+nsys profile --trace=cuda,nvtx --sample=none --cpuctxsw=none --capture-range=cudaProfilerApi -o results/fusion_profile python scripts/profile_fusion.py
+TORCHINDUCTOR_EMULATE_PRECISION_CASTS=1 nsys profile --trace=cuda,nvtx --sample=none --cpuctxsw=none --capture-range=cudaProfilerApi -o results/norm_rope_profile python scripts/benchmark_norm_rope.py --mode profile --dtype bfloat16 --rows 1 4096 --repeats 20
+```
+
+잔차 실험의 Nsight Compute는 `profile_fusion.py`에 `--dtype bfloat16 --hidden-size 1536 --rows 1 --method triton_fused_prealloc --repeats 3`을 전달한다. `--rows`는 1·4096, `--method`는 `triton_unfused_prealloc`·`triton_fused_prealloc`을 각각 사용한다. NCU 옵션은 `--profile-from-start off --metrics dram__bytes_read.sum,dram__bytes_write.sum,gpu__time_duration.sum --export <출력 경로>`이며, 리포트에서 `ncu --import <리포트> --page raw --csv --print-units base`로 CSV를 추출한다.
+
+Q/K 실험의 NCU 수집은 동일 조건의 보조 스크립트로 자동화할 수 있다.
+
+```bash
+bash scripts/profile_norm_rope_ncu.sh
+```
+
+원본 결과에서 집계 및 그래프를 재생성하려면 Matplotlib이 설치된 분석 환경에서 실행한다. GPU 실행은 필요 없다.
+
+```bash
+python analysis/analyze.py
+```
+
+## 재현성 메타데이터
+
+[모델·데이터 리비전 및 체크섬](document_metadata.json)
+
+[실험 개요](README.md) · [측정 결과](RESULTS.md)

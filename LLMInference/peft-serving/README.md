@@ -65,7 +65,7 @@ BF16 Base + LoRA와 NF4 Base + QLoRA는 각각 별도 서버 실행에서 비교
 
 ![Serving throughput](figures/serving_throughput.png)
 
-NF4는 PyTorch allocated 메모리를 크게 줄였으나, vLLM에서 동시 요청이 증가할 때 BF16보다 낮은 처리량을 보였다. 학습은 응답 길이를 줄였으나 어휘 일치도 개선은 통계적으로 확인되지 않았다. 정답률의 의미 기반 전수 채점은 수행하지 않았으므로 기술적 정확도의 상승·하락은 확정하지 않는다.
+NF4는 PyTorch allocated 메모리를 줄였고, 동시 요청 증가 시 BF16보다 낮은 처리량을 기록했다. 학습은 응답 길이를 줄였지만 대응 Bootstrap에서 어휘 F1 개선은 확인되지 않았다. 품질 비교는 어휘 F1 및 고정 범용 평가를 사용했다.
 
 ## 문서 및 실험 코드
 
@@ -76,11 +76,11 @@ NF4는 PyTorch allocated 메모리를 크게 줄였으나, vLLM에서 동시 요
 - `scripts/benchmark_lora_serving.py`: BF16 Streaming API 벤치마크
 - `scripts/benchmark_qlora_serving.py`: 동일 스크립트의 NF4 모델 ID 및 결과 경로 변경본
 
-코드 및 원본 산출물 경로는 실제 실험 작업공간 기준이며 이 문서 묶음에는 문서와 그래프만 포함한다. 비교 범위는 영어 IBM 기술지원 QA, 단일 RTX 3080 Ti, Qwen2.5-1.5B 및 해당 Backend에 한정된다.
+영어 IBM 기술지원 QA와 Qwen2.5-1.5B를 단일 RTX 3080 Ti에서 평가했다.
 
 ## 범용 능력 평가
 
-기존 IBMTechSupport 도메인 생성 평가와 별도로 동일한 Base·Adapter 6종에 MMLU-Pro 70문항과 HumanEval 20문항을 적용했다. BF16 LoRA는 E1·E3 모두 범용 지표가 하락했다. NF4 QLoRA는 MMLU-Pro가 개선됐으나 HumanEval은 하락했다. NF4의 객관식 파싱 실패 감소도 점수 변화에 기여할 수 있으므로 지식 자체의 향상으로 단정하지 않는다.
+도메인 생성 평가와 별도로 Base·Adapter 6종을 MMLU-Pro 70문항과 HumanEval 20문항에서 평가했다. BF16 LoRA의 E1·E3는 범용 지표가 하락했고, NF4 QLoRA의 MMLU-Pro는 상승했지만 HumanEval은 하락했다. NF4의 객관식 파싱 실패도 감소했다.
 
 ![General quality by adapter](figures/common_quality_peft.png)
 

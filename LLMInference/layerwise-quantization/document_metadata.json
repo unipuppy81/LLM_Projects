@@ -1,0 +1,42 @@
+{
+  "reference_commit": "8e6126bc924ec15a3ac72db8520f11dfcf8214f9",
+  "source_documents": {
+    "README.md": "0b677139f8508ee0f3a58a5b1ec752c051d76da2",
+    "ENVIRONMENT.md": "e9c7693b5472ba943f529a16b08e253e7f859480",
+    "RESULTS.md": "18e72449828afc88957228db057162c172176bf1"
+  },
+  "source_matches_reference": {
+    "README.md": true,
+    "ENVIRONMENT.md": true,
+    "RESULTS.md": true
+  },
+  "reproducibility": [
+    {
+      "document": "ENVIRONMENT.md",
+      "line": 48,
+      "original": "모델 구조 확인 시 FP16으로 별도 로딩한 적이 있으나 본 비교 실험은 GPTQModel의 BF16 로딩 정밀도에 맞춰 BF16 기준선을 사용했다. 원본 모델은 `snapshot_download(..., local_files_only=True)`로 선택한 동일한 로컬 Hugging Face 스냅샷에서 로딩했다. 원본 calibration 및 벤치마크 JSON에 기록된 모델 스냅샷 리비전은 `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`이다."
+    },
+    {
+      "document": "ENVIRONMENT.md",
+      "line": 96,
+      "original": "- Calibration SHA256: `975a4922cdc8902ffa05a7318573a6dff561e9153d65927ab79ddadabd0f3926`"
+    },
+    {
+      "document": "ENVIRONMENT.md",
+      "line": 98,
+      "original": "Early, Middle, Late, Full 양자화 로그에서 위 SHA256이 모두 일치했다. 평가용 test 표본은 calibration 입력에 직접 포함하지 않았다. WikiText 데이터 리비전은 `b08601e04326c79dfdd32d625aee71d232d685c3`이다."
+    },
+    {
+      "document": "ENVIRONMENT.md",
+      "line": 110,
+      "original": "고정 데이터 파일은 `~/llm-workspace/model-routing/data/mmlu_humaneval_routing.json`이다. MMLU-Pro 리비전은 `3373e0b32277875b8db2aa555a333b78a08477ea`이며 기존 평가 모듈과의 일치를 검사했다. 평가 데이터 SHA256은 `d4809bcc284a91f23b1324c09fc2aaffae23c660536de549878755a9089032a9`이며 5개 모델에서 일치한다. HumanEval 리비전은 원본 평가 데이터 파일이 포함되지 않아 확인할 수 없다."
+    },
+    {
+      "document": "ENVIRONMENT.md",
+      "line": 125,
+      "original": "| Docker 이미지 ID (확인값) | `sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016` |"
+    }
+  ],
+  "source": "사용자 첨부 LLMInference.zip",
+  "source_archive_sha256": "1ac436b1bc993c9a2a707dad7d12d970ebd8be37de229f141cd5a6cd3318160a"
+}

@@ -25,14 +25,13 @@
 | accelerate | 미설치 |
 | Nsight Systems | 2025.6.3 |
 
-근거: [환경 원본 JSON](results/environment.json), [패키지 목록](constraints.txt), [프로파일 명령](results/topk_profile/commands.json). CPU 모델, 시스템 RAM, 별도 CUDA Toolkit 버전은 본 실험 원본에서 확인되지 않아 기재하지 않는다.
+[환경 원본 JSON](results/environment.json), [패키지 목록](constraints.txt), [프로파일 명령](results/topk_profile/commands.json).
 
 ## 모델 설정
 
 | 항목 | 실제 설정 |
 |---|---|
 | 모델 | `ibm-granite/granite-3.0-1b-a400m-instruct` |
-| Revision | `ffec3c35bdfd97a06f0b4cd5fcc92cd9b1584445` |
 | 전체 파라미터 수 | 1,334,628,352 (실제 로딩 모델의 numel 합) |
 | 정밀도 | BF16, 양자화 없음 |
 | 레이어 | 24 |
@@ -63,4 +62,30 @@ Nsight 실제 수집 옵션은 `--trace=cuda,nvtx --sample=none --cpuctxsw=none 
 
 ## 분석 환경
 
-원본 측정 환경과 별도로 CPU 환경에서 Python 분석 코드를 실행하였다. 사용한 NumPy, pandas, Matplotlib 버전은 [analysis/requirements.txt](analysis/requirements.txt)에 기록한다. GPU 재실행은 분석 과정에 포함되지 않는다.
+CPU 분석 환경의 NumPy, pandas, Matplotlib 버전은 [analysis/requirements.txt](analysis/requirements.txt)에 기록한다.
+
+## 재현성 메타데이터
+
+[모델·데이터 리비전 및 체크섬](document_metadata.json)
+
+## 실행 및 재현
+
+기존 CUDA BF16 환경 및 모델 캐시를 사용한다. 재현 환경은 [ENVIRONMENT.md](ENVIRONMENT.md), 측정값은 [RESULTS.md](RESULTS.md)를 참조한다. 아래 명령은 프로젝트 루트에서 실행하며 기존 결과와 분리된 작업공간을 사용한다.
+
+```bash
+python scripts/inspect_moe.py
+python scripts/measure_moe_routing.py --revision ffec3c35bdfd97a06f0b4cd5fcc92cd9b1584445
+python scripts/benchmark_moe.py
+python scripts/check_moe_determinism.py
+python scripts/check_routing_determinism.py
+python scripts/benchmark_moe_topk.py
+python scripts/profile_moe_topk.py
+```
+
+수집된 원본 데이터를 분석하는 데 GPU나 모델 다운로드는 필요하지 않다. 분석 환경의 NumPy, pandas, Matplotlib 요구 버전은 [analysis/requirements.txt](analysis/requirements.txt)에 분리하였다. 원본 패키지에서 아래 명령으로 그래프와 파생 통계를 다시 생성할 수 있다.
+
+```bash
+python analysis/analyze.py
+```
+
+초기 Nsight 수집은 종료 코드 143이 발생했다. 기존 리포트에서 통계를 복구하고 수집 옵션에 `--capture-range-end=stop`, `--kill=none`을 추가했다.

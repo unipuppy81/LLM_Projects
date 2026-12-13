@@ -1,0 +1,16 @@
+{
+  "reference_commit": "8e6126bc924ec15a3ac72db8520f11dfcf8214f9",
+  "source_documents": {
+    "README.md": "23893255316268604d4a2f91a6359d82c4448ee0",
+    "ENVIRONMENT.md": "59cab9872adee8b59505182afaecbde408d90d01",
+    "RESULTS.md": "e7a3fad2597c31081573c753619d3fd269ee12ab"
+  },
+  "source_matches_reference": {
+    "README.md": true,
+    "ENVIRONMENT.md": true,
+    "RESULTS.md": true
+  },
+  "reproducibility": [],
+  "source": "사용자 첨부 LLMInference.zip",
+  "source_archive_sha256": "1ac436b1bc993c9a2a707dad7d12d970ebd8be37de229f141cd5a6cd3318160a"
+}

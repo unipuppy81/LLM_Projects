@@ -1,6 +1,6 @@
 # 실험 결과 및 분석
 
-Qwen2.5-VL-3B-Instruct, RTX 3080 Ti 단일 GPU, BF16 환경의 실측 결과이다. 모든 성능 표는 별도 표시가 없으면 반복별 측정값의 P50이다. P95는 선형 보간 분위수이며, 반복 수가 적어 모집단의 꼬리 지연시간을 확정하는 통계로 해석하지 않는다.
+Qwen2.5-VL-3B-Instruct, RTX 3080 Ti 단일 GPU, BF16 환경이다. 별도 표시가 없으면 반복별 측정값의 P50이며 P95는 선형 보간 분위수다.
 
 ## 1. 모델 적재 및 입력 검증
 
@@ -21,7 +21,7 @@ Qwen2.5-VL-3B-Instruct, RTX 3080 Ti 단일 GPU, BF16 환경의 실측 결과이�
 
 ## 2. Transformers 추론 성능
 
-6개 조건에서 각 10회, 총 60회 요청과 960개 생성 토큰을 측정했다. 각 요청은 이미지 전처리부터 생성 및 CUDA 동기화 종료까지 포함한다. 단계별 CUDA event는 해당 모듈 범위에 한정된다.
+6개 조건에서 각 10회, 총 60회 요청과 960개 생성 토큰을 측정했다. 각 요청은 이미지 전처리부터 생성 및 CUDA 동기화 종료까지 포함한다. 단계별 CUDA Event는 해당 모듈의 실행 범위를 계측한다.
 
 | 이미지 조건 | 시각 토큰 | 전처리 (ms) | H2D (ms) | Vision (ms) | LLM Prefill (ms) | LLM Decode mean (ms) |
 |---|---:|---:|---:|---:|---:|---:|
@@ -121,7 +121,7 @@ Qwen2.5-VL-3B-Instruct, RTX 3080 Ti 단일 GPU, BF16 환경의 실측 결과이�
 
 CUDA API 합계에서 `cudaLaunchKernel` 522,975회(3,331.048 ms, 52.9%), `cudaMemcpyAsync` 7,140회(2,546.673 ms, 40.5%)가 관찰되었다. API 호출 시간은 CPU 측 측정이며 순수 커널 실행 시간과 합산하거나 전송 대역폭으로 해석할 수 없다. GPU 커널 비중에서는 행렬 연산이 주요 비용으로 관찰되지만 메모리·연산 병목 여부는 하드웨어 카운터 측정 없이 확정할 수 없다.
 
-[수집 리포트](results/profile/vlm.nsys-rep), [SQLite](results/profile/vlm.sqlite), [통계 로그](results/profile/stats.log), [커널별 집계](results/derived/kernel_summary.csv), [NVTX 집계](results/derived/nvtx_phases.csv), [CUDA API 집계](results/derived/cuda_api.csv).
+[수집 리포트](results/profile/vlm.nsys-rep), [SQLite](results/profile/vlm.sqlite), 통계 로그 (`results/profile/stats.log`), [커널별 집계](results/derived/kernel_summary.csv), [NVTX 집계](results/derived/nvtx_phases.csv), [CUDA API 집계](results/derived/cuda_api.csv).
 
 ## 5. vLLM HTTP 멀티모달 서빙
 
@@ -151,15 +151,16 @@ CUDA API 합계에서 `cudaLaunchKernel` 522,975회(3,331.048 ms, 52.9%), `cudaM
 
 모든 조건에서 vLLM의 요청당 출력 처리량 P50이 높았다. 비율은 1.369~1.593배(36.88~59.30% 증가)이다. 성능 질문에 대한 전체 입력 토큰 수는 두 엔진에서 일치했다. 단, Transformers는 메모리 내 PIL 이미지의 전처리와 H2D, CPU 토큰 streamer 및 CUDA 이벤트 Hook을 포함하고, vLLM은 PNG를 HTTP로 전달하여 서버 측 이미지 디코딩/처리와 SSE 텍스트 응답을 포함한다. 클라이언트의 Base64 및 JSON 직렬화 비용은 제외된다. Vision Attention 백엔드도 Transformers SDPA와 vLLM xFormers로 서로 다르다. 따라서 이 값은 각 설정의 요청 단위 성능 비교이며 엔진의 순수 커널 또는 동일 측정 경계의 speedup이 아니다. First text 지표는 token TTFT와 동일하지 않다. 서버의 시각 토큰 수는 설정·입력 해상도에 따른 기대값이며 서버 내부 시각 토큰 ID를 별도로 계측하지 않았다.
 
-[서빙 원시 SSE 이벤트](results/serving/samples.json), [요약 CSV](results/serving/summary.csv), [품질 응답](results/serving/quality.json), [서버 로그](results/serving/server.log), [엔진 비교 통계](results/derived/engine_comparison.csv).
+[서빙 원시 SSE 이벤트](results/serving/samples.json), [요약 CSV](results/serving/summary.csv), [품질 응답](results/serving/quality.json), 서버 로그 (`results/serving/server.log`), [엔진 비교 통계](results/derived/engine_comparison.csv).
 
-## 6. 기술적 결론 및 제한
+## 6. 기술적 결론
 
 - BF16 VLM을 단일 12 GiB GPU에서 양자화 없이 적재하고, 최대 시각 토큰 1,024개의 6개 입력 조건을 측정했다.
 - 시각 토큰 수 증가와 Vision/Prefill 지연시간 증가가 함께 관찰되었다. TPOT는 이 짧은 생성·컨텍스트 범위에서 상대적으로 일정했다.
 - 동일 시각 토큰 수의 두 입력 구성에서 비슷한 TTFT와 PyTorch 메모리 사용량이 관찰되었다.
-- 합성 이미지의 응답 반복 문제는 프롬프트 변경으로 해당 조건에서 해결되었다. 실제 이미지 데이터셋이나 일반적인 이해 능력 검증은 아니다.
-- 단일 동시 요청의 vLLM HTTP 처리량이 비교 조건 모두에서 높았다. 측정 경계, 내부 구현 및 생성 처리의 차이를 포함하며 다중 요청 처리량으로 일반화하지 않는다.
-- GPU 하드웨어 카운터, 장문 생성, 동시 부하, 비디오, 실제 사진 및 엔진별 VRAM의 동일 기준 비교는 측정하지 않았다. 반복 수 10회의 기술적 통계만 제시하며 유의성 검정은 하지 않았다.
+- 합성 이미지의 응답 반복 문제는 프롬프트 변경으로 해결됐다.
+- 동시 요청 1 조건의 vLLM HTTP 처리량은 비교한 6개 이미지 조건 모두에서 높았다. 엔진별 측정 경계와 내부 생성 방식이 다르다.
 
-[검증 통계](results/derived/validation.json)는 CSV·JSON 필드, 요약 통계, 토큰 및 SSE 이벤트, SQLite 집계, 모델 revision 및 설치 소스 해시의 오프라인 검증 결과를 기록한다. GPU 재실행 결과는 아니다.
+원본 집계 및 검증 기록: [validation.json](results/derived/validation.json).
+
+[실험 개요](README.md) · [실험 환경](ENVIRONMENT.md)

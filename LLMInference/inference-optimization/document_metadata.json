@@ -1,0 +1,32 @@
+{
+  "reference_commit": "8e6126bc924ec15a3ac72db8520f11dfcf8214f9",
+  "source_documents": {
+    "README.md": "82ba3e955fec47b6916f9e802009da64beac7784",
+    "ENVIRONMENT.md": "9385000d2c00228e9f51c9a4c5b7ccc8948290ad",
+    "RESULTS.md": "2956d8c3a0728940e8543ed4e6e0c2965124f79a"
+  },
+  "source_matches_reference": {
+    "README.md": true,
+    "ENVIRONMENT.md": true,
+    "RESULTS.md": true
+  },
+  "reproducibility": [
+    {
+      "document": "ENVIRONMENT.md",
+      "line": 11,
+      "original": "| llama.cpp | b7100, `c49daff5baf34cabe41b70f99cc42a9dec87c8ae` |"
+    },
+    {
+      "document": "ENVIRONMENT.md",
+      "line": 22,
+      "original": "| Snapshot | `989aa7980e4cf806f80c7fef2b1adb7bc71aa306` | `7ae557604adf67be50417f59c2c2f167def9a775` |"
+    },
+    {
+      "document": "ENVIRONMENT.md",
+      "line": 29,
+      "original": "| GGUF SHA-256 | `e17dc0c9a36c393a79cd00ba0d5409bda7e599e0cce52465f09131fd30100ba2` | `5faa8f06848d0b07963cd8578ffdd3979669184137d8a2b8dc595adaf2b35ee2` |"
+    }
+  ],
+  "source": "사용자 첨부 LLMInference.zip",
+  "source_archive_sha256": "1ac436b1bc993c9a2a707dad7d12d970ebd8be37de229f141cd5a6cd3318160a"
+}

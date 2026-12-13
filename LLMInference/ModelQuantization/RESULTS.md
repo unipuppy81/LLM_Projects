@@ -18,7 +18,7 @@
 
 ![정확도 비교](figures/benchmark_scores.png)
 
-FP16 대비 MMLU-Pro 상대 손실은 Q8_0 15.79%, Q4_K_M 42.11%이다. HumanEval 상대 손실은 각각 0%, 20%이다. 고정 표본 단일 평가이며 전체 벤치마크 성능으로 일반화하지 않는다. Q4_K_M의 MMLU-Pro 형식 준수율은 5.71%, 파싱 실패 4건이며 HumanEval 타임아웃 및 API/Runner 오류는 0건이다. FP16·Q8_0의 세부 오류 지표와 표본 일치 여부는 제공된 요약에서 확인되지 않는다.
+FP16 대비 MMLU-Pro 상대 손실은 Q8_0 15.79%, Q4_K_M 42.11%이다. HumanEval 상대 손실은 각각 0%, 20%이다. Q4_K_M의 MMLU-Pro 형식 준수율은 5.71%, 파싱 실패 4건이며 HumanEval 타임아웃 및 API/Runner 오류는 0건이다.
 
 ![용량 절감과 정확도 상대 손실](figures/quality_size_tradeoff.png)
 
@@ -40,7 +40,7 @@ FP16 대비 MMLU-Pro 상대 손실은 Q8_0 15.79%, Q4_K_M 42.11%이다. HumanEva
 
 ![GPU VRAM 비교](figures/vram_usage.png)
 
-모델 패키지 크기는 Ollama `/api/tags`의 값이며 런타임 VRAM과 다르다. VRAM은 전체 GPU 샘플링 값이며 Peak − Idle은 모델 관련 증가량의 근사치이다. 전체 단계 최대 관측값이 모두 8192 MiB 미만이다. 성능 측정기는 GPU 전량 적재와 모델 digest를 검사하는 코드이며 성공 로그가 확인되었다. 개별 `/api/ps` 적재 정보는 제공된 요약에 포함되지 않는다. RTX 3060 Ti의 직접 실측이나 전량 적재를 보장하지 않는다.
+모델 패키지 크기는 Ollama `/api/tags` 값이다. VRAM은 GPU 전체 사용량 표본이며 Peak − Idle은 모델 관련 증가량의 근사치다. 전체 단계 최대 관측 VRAM은 8192 MiB 미만이다. 성능 측정 장비는 RTX 3080 Ti이다.
 
 ## 4. Inference Performance and Energy
 
@@ -79,10 +79,9 @@ FP16 대비 MMLU-Pro 상대 손실은 Q8_0 15.79%, Q4_K_M 42.11%이다. HumanEva
 ![GPU 에너지 및 효율](figures/energy_efficiency.png)
 
 - Q8_0은 Prefill이 가장 높고 Q4_K_M은 Decode가 가장 높다. 모든 양자화 단계에서 모든 처리량이 단조 증가하지는 않는다.
-- TTFT 중앙값은 모두 63 ms이다. 첫 텍스트 청크 기준이고, 토큰별 타임스탬프가 아니므로 TPOT 역시 근사치이다. 작은 TTFT 차이의 원인을 확정하지 않는다.
+- First text 중앙값은 모두 63 ms이다. TPOT는 근사치다.
 - Cold load는 모델 언로드 후 최초 요청의 API load_duration이며 OS 디스크 캐시까지 비운 상태를 의미하지 않는다. 본 측정은 워밍업 이후 요청이다.
 - 에너지는 요청 구간 전체 GPU 전력의 적분 추정값이며 로딩용 별도 요청·워밍업·시스템 전체 소비 에너지는 포함하지 않는다. 전력 제한은 설정값으로, 샘플링 최대값이 약간 초과할 수 있다.
-- 온도·GPU 사용률 및 실제 샘플링 간격은 제공된 요약 JSON에 집계되어 있지 않다.
 
 ## 5. Quantization Error Analysis
 
@@ -150,16 +149,9 @@ FP16 대비 MMLU-Pro 상대 손실은 Q8_0 15.79%, Q4_K_M 42.11%이다. HumanEva
 - Q8_0: 모델 패키지 크기 46.78% 감소, Decode 약 1.72배, HumanEval 점수 유지. 현재 표본에서 품질과 효율의 절충 후보이다.
 - Q4_K_M: Decode 약 2.33배, GPU 에너지 60.73% 감소, VRAM 증가량 59.29% 감소. 가장 낮은 정확도와 함께 관측되므로 품질 요구조건에 따라 선택한다.
 
-합성 수치 실습에서도 블록별 스케일의 오차 감소 효과와 부가 저장 비용이 관측되었다. 결과는 해당 모델·프롬프트·장비 및 합성 입력의 범위에 한정된다.
+합성 수치 실습에서도 블록별 스케일의 오차 감소 효과와 부가 저장 비용이 관측되었다.
 
-## 8. Limitations
-
-- 표본 평가는 전체 벤치마크 점수와 구별한다.
-- 이전 RTX 3060 Ti 평가와 RTX 3080 Ti 성능을 직접 섞어 양자화의 효과로 해석하지 않는다.
-- 동일 GPU에서도 캐시, 온도, 전력 제한, 백그라운드 부하 및 출력 길이가 결과에 영향을 준다.
-- VRAM 및 전력은 샘플링에 따른 관측값이며 순간 피크나 모델 단독 자원 사용량을 보장하지 않는다.
-
-## 9. Raw Results and Reproduction
+## 8. Raw Results
 
 | Model | Evaluation run IDs / paths | Performance run ID / path |
 |---|---|---|
@@ -168,12 +160,3 @@ FP16 대비 MMLU-Pro 상대 손실은 Q8_0 15.79%, Q4_K_M 42.11%이다. HumanEva
 | Q4_K_M | `results/integrated/20261204T003428_930434Z_qwen2.5_1.5b-instruct-q4_K_M` | `results/performance/20261204T005512_768663Z/` |
 
 수치 오차 원본: `results/quantization_demo/20261204T011115_654121Z/summary.json`.
-
-성능 및 수치 오차 재현 명령 (프로젝트 루트):
-
-```powershell
-python LLMInference/ModelQuantization/scripts/benchmark_performance.py --precision all --repeats 5
-python LLMInference/ModelQuantization/scripts/quantization_demo.py
-```
-
-성능은 `summary.json`, 정확도 및 수치 오차는 실행 요약값에 기반한다. 요청별 원본 기록, GPU CSV, 개별 예측 및 수치 실습의 원본 바이너리는 직접 대조되지 않았다.

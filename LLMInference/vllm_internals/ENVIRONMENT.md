@@ -27,7 +27,6 @@ Nsight Systems 2024.6.2에서는 CUDA API는 수집되었으나 GPU Kernel 기�
 |---|---|
 | Repository | `https://github.com/vllm-project/vllm` |
 | Tag | `v0.10.2` |
-| Commit | `01efc7ef781391e744ed08c3292817a773d654e6` |
 | 설치 방식 | Editable source build (`pip install -e .`) |
 | 빌드 옵션 | `--no-build-isolation --no-deps` |
 | CMake Build Type | `RelWithDebInfo` |
@@ -60,7 +59,7 @@ Nsight Systems 2024.6.2에서는 CUDA API는 수집되었으나 GPU Kernel 기�
 | Max Output Tokens | 5 | 예비 5·128 / 기준선 128 |
 | Temperature / Ignore EOS | 0.0 / True | 0.0 / True (요청 코드) |
 
-공식 기준선 JSON에는 실제 전송한 Sampling 파라미터 전체와 서버 구성 텍스트가 보존되어 있지 않다. 재현 명령 및 스크립트 설정을 기록하되, 동일 Sampling 조건이라고 단정하지 않는다. 예비 5토큰 출력과 128토큰 기준선 출력의 앞부분이 일부 다르다.
+기준선의 전체 Sampling 설정 및 서버 구성은 기록되지 않았다. 예비 5토큰 출력과 128토큰 기준선 출력의 앞부분이 일부 다르다.
 
 ## GPU 메모리 할당 (RTX 3080 Ti)
 
@@ -111,7 +110,7 @@ WSL에서는 `pin_memory=False`가 적용되었고 FlashInfer 미설치에 따�
 | 답변 공개 방식 | 검증 통과 후 최종 SSE 응답 |
 | 질문 | `Does StoredIQ support TLS 1.2?` |
 
-생성 필드별 제약 및 `max_new_tokens`는 `LocalModels.plan()` 내부에서 결정되며, 벤치마크의 공통 `output_tokens=128` 값은 IBM의 생성 길이 제한이 아니다. Transformers 버전은 별도 출력이 없어 확정하지 않는다.
+생성 필드별 `max_new_tokens`는 `LocalModels.plan()`에서 결정한다. 벤치마크의 `output_tokens=128`은 vLLM 측정 조건이다.
 
 ## 서빙 벤치마크 환경 및 재현 명령
 
@@ -224,7 +223,7 @@ VLLM_USE_V1=1 vllm serve Qwen/Qwen2.5-1.5B-Instruct \
 
 ## FP16 공통 품질 평가 환경
 
-MMLU-Pro Test 70문항(14개 범주별 5개)과 HumanEval Test 20문항을 Model Routing의 고정 Test에서 그대로 재사용했다. Calibration 문항은 평가에서 제외한다. 데이터셋 SHA-256은 `d4809bcc284a91f23b1324c09fc2aaffae23c660536de549878755a9089032a9`이다. 데이터셋 revision은 MMLU-Pro `3373e0b32277875b8db2aa555a333b78a08477ea`, HumanEval `7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544`이며 seed 42 고정 표본이다. MMLU-Pro는 선택지 문자/선택지 텍스트 파싱 후 Accuracy, HumanEval은 생성 코드 추출 및 공식 테스트 통과 여부의 pass@1을 사용한다. 파싱 실패는 오답으로 처리한다. HumanEval은 네트워크·호스트 마운트 없이 제한된 Docker 컨테이너에서 실행하며 코드 제한 시간은 5초다. 기록된 Docker 이미지 ID는 `sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016`이다.
+MMLU-Pro Test 70문항(14개 범주별 5개)과 HumanEval Test 20문항을 Model Routing의 고정 Test에서 재사용한다. Calibration 제외, seed 42, 선택지 파싱 Accuracy 및 공식 테스트 pass@1을 사용한다. 파싱 실패는 오답이며 HumanEval은 네트워크·호스트 마운트 없이 제한된 Docker 컨테이너에서 5초 timeout으로 실행한다.
 
 | 요청 설정 | 값 |
 |---|---|
@@ -238,7 +237,7 @@ MMLU-Pro Test 70문항(14개 범주별 5개)과 HumanEval Test 20문항을 Model
 
 TTFT는 요청 시작부터 첫 비어 있지 않은 content 수신까지, E2E는 SSE 종료까지이며 Docker 채점 시간은 제외한다. TPOT는 첫·마지막 content 수신 시간 차를 생성 토큰 수-1로 나눈 근사값이다. 짧은 응답이 한 chunk로 수신되면 0이 될 수 있으므로 물리적 decode 시간이 0이라는 뜻이 아니다. 가변 출력 길이이므로 기존 고정 출력 벤치마크와 분리한다. Prefix Cache·GPU 상태는 별도 통제하지 않았다.
 
-공통 평가 코드는 [benchmark_common_quality.py](../model-routing/scripts/benchmark_common_quality.py), 데이터와 원본은 [model-routing](../model-routing/)에 위치한다. 채점 코드는 `ModelEvaluation/scripts/evaluate_mmlu_pro.py`와 `evaluate_humaneval.py`를 사용하며 기록된 SHA-256은 각각 `b8c9d536ee08d7384e9ea20ba177103f27826d478d93ce37516f1157246b355f`, `93579bb2f4db39c8cdda560d74411a425f1ce154e1c5fa9ef33843ea5fd1308d`이다.
+공통 평가: [benchmark_common_quality.py](../model-routing/scripts/benchmark_common_quality.py), 데이터: [model-routing](../model-routing/). 채점 코드는 `ModelEvaluation/scripts/evaluate_mmlu_pro.py`와 `evaluate_humaneval.py`를 사용한다.
 
 | 서버 설정 | 값 |
 |---|---|
@@ -268,3 +267,9 @@ python scripts/benchmark_common_quality.py --stage stage4 --summary
 ```
 
 원본: `../model-routing/results/stage4_fp16_server.log`, `../model-routing/results/supplemental_quality/stage4/`.
+
+## 재현성 메타데이터
+
+[모델·데이터 리비전 및 체크섬](document_metadata.json)
+
+[실험 개요](README.md) · [측정 결과](RESULTS.md)

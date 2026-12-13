@@ -18,7 +18,7 @@ MMLU-Pro Test 정확도 21.43% / 31.43% / 48.57%, HumanEval 35% / 65% / 75% (1.5
 ## 구성
 
 - [ENVIRONMENT.md](ENVIRONMENT.md): 모델 revision, 설정, 평가 및 재현 명령
-- [RESULTS.md](RESULTS.md): 원본 검산, 측정표, 그래프, 기술적 결론
+- [RESULTS.md](RESULTS.md): 측정표, 그래프, 기술적 결론
 - `scripts/`: 평가·Router·부하 측정 구현
 - `configs/`, `data/`, `results/`: 실행 설정, 고정 표본, 문항별 원본 및 서버 로그
 - `figures/`: 원본 JSON 기반 그래프
@@ -27,4 +27,4 @@ MMLU-Pro Test 정확도 21.43% / 31.43% / 48.57%, HumanEval 35% / 65% / 75% (1.5
 
 ## 공통 품질 기준선 연계
 
-동일한 고정 Test 90문항으로 [LLMInference FP16](../LLMInference/RESULTS.md)과 [PEFT Base·Adapter](../peft-serving/RESULTS.md)의 품질을 평가했다. 공통 스크립트 `scripts/benchmark_common_quality.py`, 원본 `results/supplemental_quality/` 및 서버 로그를 함께 보존한다.
+동일한 고정 Test 90문항으로 [vLLM FP16](../vllm_internals/RESULTS.md)과 [PEFT Base·Adapter](../peft-serving/RESULTS.md)의 품질을 평가했다. 공통 스크립트 `scripts/benchmark_common_quality.py`, 원본 `results/supplemental_quality/` 및 서버 로그를 함께 보존한다.

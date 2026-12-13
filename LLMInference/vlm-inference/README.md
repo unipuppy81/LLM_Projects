@@ -65,27 +65,13 @@ Transformers와 vLLM 측정 순서는 반복별로 seed 42를 사용해 섞는�
 
 CUDA event와 CPU wall time은 측정 범위가 다르므로 단계별 중앙값을 단순 합산해 TTFT를 재구성하지 않는다. NVTX GPU projection은 최초~마지막 관련 GPU 작업의 투영 범위이고 순수 커널 실행 시간 합계가 아니다. SSE 텍스트 청크는 토큰과 일대일 대응하지 않아 vLLM의 토큰 단위 TTFT/TPOT는 측정하지 않는다.
 
-## 실행 및 데이터 재현
+## 주요 결과
 
-[환경 및 설정](ENVIRONMENT.md), [실측 결과](RESULTS.md)를 참조한다. GPU 실험은 기존 가상환경과 모델 캐시를 사용한다. 분석에는 GPU나 모델 가중치가 필요 없다.
+시각 토큰 64~1,024개에서 Vision·Prefill 지연 증가를 확인했다. 동시 요청 1의 vLLM HTTP 요청당 출력 처리량 P50은 Transformers 대비 1.369–1.593배였다. 엔진별 전처리 및 측정 경계는 다르다.
 
-원본 결과가 있는 이 패키지에서는 다음 명령으로 분석 통계와 PNG를 다시 생성한다. 분석용 `matplotlib`, `numpy`는 [별도 요구사항](analysis/requirements.txt)에 기록한다.
+## 실행 및 재현
 
-```bash
-python analysis/analyze.py
-```
-
-GPU 재실험은 원본 패키지의 별도 복사본에서 `results/`를 보존한 뒤 새 결과 경로를 사용한다. 전체 실험을 처음부터 재현할 경우에는 복사본의 기존 `results/`를 다른 이름으로 이동하고 프로젝트 루트에서 아래 스크립트를 순서대로 실행한다. `inspect_vlm.py`는 환경 파일과 constraints를 갱신하므로 원본 폴더에서 실행하지 않는다. 캐시의 모델 revision은 환경 문서의 값과 동일해야 한다. 초기 캐시가 없다면 `inspect_vlm.py --download` 옵션으로 다운로드할 수 있으나, 최초 캐시 탐색은 main 기준이므로 revision 확인이 필요하다.
-
-```bash
-python scripts/inspect_vlm.py
-python scripts/benchmark_vlm.py
-python scripts/check_vlm_quality.py
-python scripts/profile_vlm.py
-python scripts/benchmark_vlm_serving.py
-```
-
-원본 Nsight 리포트만 재집계할 경우 `python scripts/profile_vlm.py --stats-only`를 사용한다. 이 옵션은 추가 통계 로그를 생성한다. 측정 명령과 원본 리포트는 [프로파일 설정](results/profile/commands.json)과 [프로파일 결과](results/profile/)에 보존한다.
+실행 명령과 상세 설정은 [ENVIRONMENT.md](ENVIRONMENT.md)를 참조한다.
 
 ## 프로젝트 구성
 
@@ -101,3 +87,8 @@ python scripts/benchmark_vlm_serving.py
 | [analysis/analyze.py](analysis/analyze.py) | 원시 데이터 검증 및 그래프 재생성 |
 | [images/](images/) | 실측 기반 그래프 |
 | [SHA256SUMS.txt](SHA256SUMS.txt) | 패키지 파일 해시(해시 목록 자체 제외) |
+
+## 상세 문서
+
+- [실험 환경](ENVIRONMENT.md)
+- [측정 결과](RESULTS.md)

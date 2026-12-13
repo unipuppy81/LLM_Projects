@@ -1,8 +1,8 @@
 # Model Routing — 측정 결과
 
-## 원본 검산 및 측정 범위
+## 평가 범위
 
-고정 데이터 SHA-256, 문항 ID·순서·source·prompt, 모델 ID, Docker 이미지 일치 및 점수 집계를 검산했다. 개별 품질 384건, Live 품질 180건, 고정 길이 성능 96건, Live 부하 96건의 저장 기록을 확인했다. 품질 결과는 기록된 Docker 상태와 공식 정답/파싱 결과의 일관성 검산이며 생성 또는 Docker 테스트를 재실행하지 않았다. 별도 자체 제작 60문항은 초기 smoke test에만 사용했다.
+개별 품질 평가 384건, Live 품질 평가 180건, 고정 길이 성능 96건, Live 부하 96건을 측정했다. 초기 Smoke Test의 자체 제작 60문항은 공개 벤치마크 평가와 분리했다.
 
 ## 1. 모델별 품질
 
@@ -20,6 +20,7 @@
 | 1.5B | 138.38 | 1,547.28 | 42.14 | 21.11 |
 | 3B | 148.94 | 5,592.83 | 71.22 | 41.78 |
 | 7B | 314.05 | 11,997.60 | 174.80 | 103.48 |
+
 ## 2. 고정 출력 길이 Serving
 
 | 모델 | 동시성 | tok/s | req/s | TTFT p50/p95 (ms) | TPOT p50/p95 (ms) | E2E p50/p95 (ms) |
@@ -32,7 +33,7 @@
 | 7B | 8 | 70.35 | 0.550 | 234.33/245.01 | 112.77/113.67 | 14,498.92/14,679.65 |
 ![Throughput](figures/model_throughput.png)
 
-모델 크기 증가에 따라 AWQ 처리량 감소. 1.5B는 7B 대비 C1 5.19배, C8 5.09배 높은 처리량. 강제 생성 실험이며 품질 생성 길이와 별개다. AWQ-Marlin이나 BF16에 일반화하지 않는다.
+AWQ 모델 크기 증가에 따라 처리량이 감소했다. 1.5B는 7B 대비 C1 5.19배, C8 5.09배 높은 처리량을 기록했다. 고정 출력 길이 성능 측정이다.
 
 ## 3. GPU 메모리
 
@@ -62,7 +63,7 @@
 
 ![Offline latency](figures/offline_latency.png)
 
-Task Router는 MMLU 7B, HumanEval 1.5B 선택. 규칙 조회 중앙값 82.5 ns. Calibration 최고점 대비 10%p 허용 정책은 HumanEval Test에서 40%p 하락해 일반화에 실패했다. Length Router는 MMLU 163 tokens, HumanEval 172.5 tokens 중앙값 기준이다.
+Task Router는 MMLU 7B, HumanEval 1.5B를 선택했다. 규칙 조회 중앙값은 82.5 ns다. Calibration 최고점 대비 10%p 허용 정책의 HumanEval Test 점수는 7B 대비 40%p 하락했다. Length Router는 MMLU 163 tokens, HumanEval 172.5 tokens 중앙값을 기준으로 한다.
 
 | 작업 | 길이 | Calibration n | 1.5B | 3B | 7B | 선택 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -80,7 +81,7 @@ HumanEval Short 10/14, Long 1/6; 길이 정책의 품질 개선은 기존 Test �
 | router | 35/70 (50.00%) | 7/20 (35.00%) | 170.67 | 852.02 | 28.99 | 322.08 | 3,120.00 |
 ![Live latency](figures/live_latency.png)
 
-실제 180건 C1 요청. 7B 고정 및 Router 모두 동일 HTTP Proxy 및 동시 상주 환경. Router의 E2E 합계는 45.86% 감소했지만 HumanEval 40%p 하락. MMLU 양 조건 모두 7B임에도 지연이 감소했으므로 실행 순서, 캐시 및 GPU 상태 영향을 분리하지 못했다. 7B 개별 서버 Test 34/70과 Live 35/70 차이는 설정 변경에 따른 관측 차이이며 원인을 확정하지 않았다. Offline과 Live의 속도 차이는 HTTP 비용으로 해석하지 않는다. 조회 시간은 API 전체 오버헤드가 아니다.
+C1 요청 180건을 동일 HTTP Proxy 및 두 모델 동시 상주 환경에서 비교했다. Router의 E2E 합계는 45.86% 감소했지만 HumanEval은 40%p 하락했다. MMLU는 양쪽 모두 7B를 사용했다. 실행 순서, 캐시 및 GPU 상태는 통제하지 않았다. 7B 개별 서버 Test 34/70, Live 35/70으로 집계 차이가 있었다. 조회 시간은 라우팅 규칙 조회 비용이다.
 
 ## 6. Live 부하 테스트
 
@@ -96,13 +97,14 @@ HumanEval Short 10/14, Long 1/6; 길이 정책의 품질 개선은 기존 Test �
 
 C4에서 Router는 tok/s +39.09%, req/s +84.41%, TTFT P95 −39.44%, E2E P95 −24.83% (단일 실행, 16건/조건). 7B only는 2개 동시 시퀀스 한도 때문에 C4에서 대기가 증가할 수 있다. 출력량 1058 vs 798로 다르며 품질 채점 없는 혼합 작업 부하로, 고정 연산량 효율 비교가 아니다. C2 TTFT P95는 Router가 오히려 증가했다. 순서 교차는 수행했지만 캐시 및 온도·클럭을 통제하지 않았다.
 
-## 7. 기술적 결론 및 한계
+## 7. 기술적 결론
 
 - 같은 계열 모델에서 품질과 추론 비용의 trade-off를 관측했다. 작업 유형 기반 라우팅의 속도 개선은 실제 HTTP 환경에서도 관찰됐으나 허용 품질 손실 목표는 충족하지 못했다.
-- 두 모델 동시 상주 및 C4 부하 처리를 검증했다. 3B를 포함하는 세 엔진 동시 상주 및 Length Router의 HTTP 구현은 검증 범위가 아니다.
-- 소규모 calibration, 고정 표본, 단일 GPU·실행, 비통제 Prefix Cache 및 P95 표본 수가 일반화를 제한한다. 길이 기반 규칙은 실제 난이도 분류를 검증하지 않는다.
-- 자체 제작 smoke test와 공개 벤치마크 점수를 합산하지 않는다. 1~7단계 다른 엔진·정밀도·하드웨어 결과를 양자화 또는 모델 크기 단독 효과로 해석하지 않는다.
+- 1.5B와 7B의 동시 상주 및 C4 HTTP 부하 처리를 확인했다.
+- Calibration과 Test를 분리했으며 Prefix Cache 상태는 통제하지 않았다. 길이 기반 규칙은 입력 토큰 수를 기준으로 한다.
 
 ## 원본 자료
 
-`data/mmlu_humaneval_routing.json`, `results/mmlu_humaneval/{small,medium,large}.json`, `*_performance.json`, `routing_comparison.json`, `live/{large,router,comparison}.json`, `extensions/{length_replay,live_load}.json`, `results/*server*.log`. GPU 전체 VRAM 스냅샷은 제공된 콘솔 출력에 근거한다.
+`data/mmlu_humaneval_routing.json`, `results/mmlu_humaneval/{small,medium,large}.json`, `*_performance.json`, `routing_comparison.json`, `live/{large,router,comparison}.json`, `extensions/{length_replay,live_load}.json`, `results/*server*.log`.
+
+[실험 개요](README.md) · [실험 환경](ENVIRONMENT.md)

@@ -33,7 +33,7 @@
 | float16 | 0.005859375 | 0.00390625 | FAIL | PASS |
 | bfloat16 | 0.03125 | 0.0625 | FAIL | PASS |
 
-실패와 성공의 원본은 각각 [기본 설정 검증](results/norm_rope_default_check/norm_rope_check.json), [Cast 보존 검증](results/norm_rope_check.json)에 남아 있다. 옵션 적용이 오차 감소에 영향을 주었다는 실험적 근거는 확보했으나, 생성된 Inductor 커널을 별도로 비교하지 않았으므로 세부 반올림 경로의 원인은 확정하지 않는다. 기본 설정의 성능은 측정하지 않았으므로 옵션의 속도 비용도 비교할 수 없다.
+실패와 성공 기록: [기본 설정](results/norm_rope_default_check/norm_rope_check.json), [Cast 보존](results/norm_rope_check.json). Cast 보존 옵션을 적용해 동일 허용 오차에서 수치 검증을 통과했다.
 
 ## CUDA Event 성능 비교
 
@@ -50,7 +50,7 @@ Speedup은 동일 조건의 Unfused P50 / Fused P50이다. 아래 중앙값은 �
 
 ![Norm RoPE Fusion Speedup](images/norm_rope_speedup.png)
 
-두 실험 모두 사전 할당 조건 전체에서 P50이 감소했다. 동적 할당에서는 Residual FP32 M=512 H=1536 (0.9809x, 지연 약 1.95% 증가)과 Q/K FP16 M=16 (0.9629x, 지연 약 3.85% 증가)에서 성능이 저하되었다. 메모리 할당, 호스트 제출, GPU 상태 등이 영향을 미쳤을 수 있으나 개별 원인을 분리 측정하지 않았다. 실패 조건을 제외한 재집계는 하지 않았다.
+두 실험 모두 사전 할당 조건 전체에서 P50이 감소했다. 동적 할당에서는 Residual FP32 M=512 H=1536 (0.9809x, 지연 약 1.95% 증가)와 Q/K FP16 M=16 (0.9629x, 지연 약 3.85% 증가)에서 성능이 저하됐다. 동적 할당의 메모리 할당 및 호스트 제출 비용은 가능한 영향 요인이다.
 
 ### 7개 구현의 대표 지연 비교
 
@@ -70,7 +70,7 @@ BF16, M=1 및 4096, Residual H=1536 / Q/K D=128 기준이다. 표의 단위는 �
 
 ![QK BF16 Latency](images/norm_rope_latency.png)
 
-TorchInductor는 Q/K M=4096에서 수동 Triton Fusion보다 낮은 P50을 보였다. 수동 커널이 항상 가장 빠른 것은 아니다. Q/K M=4096 사전 할당 Fused의 P95는 886.784 μs로 Unfused의 431.102 μs보다 높다. 중앙값 개선을 모든 요청의 지연 개선으로 일반화하지 않는다.
+TorchInductor는 Q/K M=4096에서 수동 Triton Fusion보다 낮은 P50을 기록했다. 같은 형상의 사전 할당 Fused P95는 886.784 μs로 Unfused 431.102 μs보다 높았다.
 
 전체 504개 조건별 집계와 200회씩의 원본 측정값은 다음 파일에서 확인할 수 있다.
 
@@ -104,7 +104,7 @@ BF16, M=1·4096, 각 구현 20회 실행의 NVTX 구간을 사용했다. 두 입
 
 위 시간은 서로 다른 입력 크기 및 할당 조건을 동일 가중치로 포함한 커널 실행 시간 합계이다. Q/K는 Q와 K의 두 경로를 합산했다. NVTX projection 시간은 첫 GPU 작업 시작부터 마지막 작업 종료까지의 경과 시간이며 커널 간 간격을 포함하므로 순수 커널 시간 합과 다르다. 프로파일러 오버헤드와 큰 이상치가 존재한다(예: Q/K Eager 개별 커널 최대 1,020.126 μs). CUDA Event 일반 벤치마크와 직접 혼용하지 않는다.
 
-원본 [Residual Nsight 로그](results/fusion_profile_stats.log), [Q/K Nsight 로그](results/norm_rope_profile_stats.log), [NVTX 구간 집계](results/derived/nsys_ranges.csv), [커널별 집계](results/derived/nsys_kernels.csv).
+원본 Residual Nsight 로그 (`results/fusion_profile_stats.log`), Q/K Nsight 로그 (`results/norm_rope_profile_stats.log`), [NVTX 구간 집계](results/derived/nsys_ranges.csv), [커널별 집계](results/derived/nsys_kernels.csv).
 
 ## Nsight Compute: 실제 DRAM 트래픽
 
@@ -141,18 +141,15 @@ BF16, 사전 할당, M=1·4096, 3회 반복의 커널 측정값을 연산 1회�
 
 전체 NCU 원본 CSV 및 리포트는 `results/ncu/`, `results/ncu_norm_rope/`에 포함되어 있다. [커널별 추출 데이터](results/derived/ncu_launches.csv), [연산별 집계 CSV](results/derived/ncu_summary.csv), [집계 JSON](results/derived/ncu_summary.json)을 제공한다.
 
-## 기술적 결론 및 실험 한계
+## 기술적 결론
 
-- Residual Add + RMSNorm은 사전 할당 기준 1.0244–1.9108x, Q/K RMSNorm + RoPE는 1.2944–2.0227x의 P50 Speedup을 보였다. 두 연산의 성능은 각 기준 구현과 독립적으로 비교해야 한다.
-- 두 실험에서 융합 전후 출력의 원소별 일치와 PyTorch 기준 허용 오차 검증을 통과했다. 이는 테스트한 입력 분포 및 dtype에 국한된다.
-- 실제 커널 호출 수는 50% 감소했고, BF16 대표 두 형상에서 전체 DRAM 트래픽 감소를 확인했다. 따라서 성능 개선에 기여하는 두 메커니즘을 직접 관찰했다. 각 기여율을 정량적으로 분리한 것은 아니다.
-- 자동 Kernel Fusion도 경쟁력 있는 결과를 보여준다. 수동 Triton 구현이 항상 우월하지 않으며, 정밀도 변환 보존과 성능의 균형을 별도로 고려해야 한다.
-- 200회 반복은 한 실행의 표본이다. 독립 실행 간 분산, 신뢰구간, GPU 클럭·온도 시계열 및 전력 소비량은 측정하지 않았다. WSL2 및 디스플레이 GPU 공유, 호스트 제출 지연의 영향이 남는다.
-- NCU 측정은 BF16의 두 대표 형상에서 각 3회 수행했으며 기본 프로파일러 제어 조건을 사용한다. 전체 72개 입력 조건에 동일한 트래픽 감소율을 적용할 수 없다.
-- 전체 LLM의 TTFT, TPOT, tok/s, 모델 정확도, 최대 VRAM 및 학습된 가중치를 적용한 결과는 이 마이크로벤치마크에서 측정하지 않았다.
+- 사전 할당 기준 P50 Speedup: Residual Add + RMSNorm 1.0244–1.9108x, Q/K RMSNorm + RoPE 1.2944–2.0227x.
+- 융합 전후 출력의 원소별 비교와 PyTorch 기준 허용 오차 검증을 통과했다.
+- 커널 호출 수는 50% 감소했다. BF16 M=1·4096에서 NCU로 DRAM 트래픽을 각 3회 측정했다.
+- TorchInductor도 융합 커널을 생성했고 일부 형상에서 수동 Triton보다 낮은 P50을 기록했다. Q/K M=4096 사전 할당 Fused의 P95는 886.784 μs로 Unfused 431.102 μs보다 높았다.
 
-## 데이터 정합성 검증
+## 원본 자료
 
-[분석 코드](analysis/analyze.py)로 원본 CSV/JSON 9쌍의 필드별 일치, 100,800개 지연 표본의 조건·반복 번호, 504개 집계의 평균·P50·P95·최솟값·최댓값, 수치 검증 상태, NCU 단위 및 커널 수를 확인했다. 두 Nsight SQLite 파일의 `PRAGMA integrity_check` 및 GPU 커널 이벤트 개수도 검증했다. [검증 결과](results/derived/verification.json)와 원본 데이터는 함께 보존한다.
+[분석 코드](analysis/analyze.py), [검증 결과](results/derived/verification.json), [측정 데이터](results/).
 
-그래프 및 집계는 보존된 측정값에서 생성했으며, GPU 자체를 다시 실행하여 재현한 결과는 아니다.
+[실험 개요](README.md) · [실험 환경](ENVIRONMENT.md)

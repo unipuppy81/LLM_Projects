@@ -74,7 +74,7 @@ Qwen2.5-1.5B-Instruct의 GQA(12 Query Heads, 2 KV Heads), FP16, 28개 Layer에�
 - VS Code Python Debugger로 `EngineCore.step()`과 하위 모델 실행 경로를 추적하였다. 첫 Scheduler 출력에서 요청 ID `0`에 대해 6개 토큰이 스케줄링되었다.
 - Nsight Systems의 CUDA API 및 GPU 활동 추적으로 Kernel 실행 횟수, 누적 시간 및 메모리 전송을 수집하였다.
 - CUDA Profiler API로 초기화와 워밍업을 제외한 `llm.generate()` 구간을 수집하였다.
-- NVTX로 `EngineCore.step()` 내부 모델 실행 위임 구간을 표시하였다. 토큰 수 기준 Prefill/Decode 구분은 단일 요청·6토큰 입력·Speculative Decoding 미사용 조건에 한정된다.
+- NVTX로 `EngineCore.step()` 내부 모델 실행 위임 구간을 표시했다. Prefill/Decode 구분은 단일 요청, 입력 6토큰, Speculative Decoding OFF 조건을 사용했다.
 - 온라인 서빙은 HTTP/SSE 클라이언트에서 각 토큰 또는 상태 이벤트의 수신 시각을 기록하였다. 워밍업 5회 이후 순차 요청 30회를 측정하였다.
 - IBM 내부 생성 경로에는 Streamer 기반 계측을 추가하여 각 `model.generate()` 호출의 첫 토큰 및 후속 토큰 수신 시각을 기록하였다. 워밍업 1회와 본 측정 1회를 분리하였다.
 
@@ -115,7 +115,7 @@ IBM의 Controller는 행동과 인자를 필드 단위로 생성한다. 한 번�
 
 vLLM의 전체 출력 처리량은 90.499 tokens/s이다. IBM의 첫 상태 이벤트는 평균 2.709 ms, 검증 통과 이벤트는 요청 시작 후 평균 12.043초에 수신하였다. IBM 내부 별도 계측에서는 본 측정 서비스 요청 1회에서 Controller 7회, 모델 생성 21회, 평균 TTFT 103.491 ms, 평균 TPOT 30.448 ms/token을 기록하였다. 모델 생성 누적 시간은 7.031초로 전체 7.500초의 93.74%였다.
 
-서빙 지표는 서로 다른 입력 길이, 출력 길이, 실행 환경 및 계측 범위에서 측정되었으므로 엔진 간 성능 우열을 의미하지 않는다. IBM 내부 계측은 서비스 요청 1회의 관찰값이며 Streamer CPU 전달 비용을 포함한다.
+서빙 지표의 입력·출력 길이와 측정 경계는 엔진별로 다르다. IBM 내부 계측은 서비스 요청 1회이며 Streamer CPU 전달 비용을 포함한다.
 
 ### 동시 요청 및 Long Context 결과
 
@@ -130,17 +130,17 @@ vLLM의 전체 출력 처리량은 90.499 tokens/s이다. IBM의 첫 상태 이�
 | 전체 GPU VRAM (MiB) | 5개 문맥 조건 전체 샘플 | 10,817–10,865 |
 | Needle Exact Match | 2K~32K, 10/50/90% 위치 | 75/75 (100%) |
 
-동시 요청 상한이 증가하면서 전체 처리량은 증가했으나 개별 지연도 증가하였다. Long Context의 비용은 이번 측정에서 주로 TTFT에 나타났으며, KV Pool 내부 사용량은 증가해도 전체 GPU 메모리 점유량은 거의 일정하였다. 이는 사전 할당된 Block Pool 구조와 일치한다. Waiting의 정확한 원인과 GPU 병목은 별도 프로파일링 없이 확정하지 않는다. Needle 결과는 혼동 정보가 없는 합성 문서에서의 단일 정보 회상이며 일반적인 장문 이해 능력을 보장하지 않는다.
+동시 요청 상한이 증가하면서 전체 처리량과 개별 지연이 증가했다. Long Context의 비용은 주로 TTFT에 나타났다. KV Pool 내부 사용량은 증가했지만 GPU 전체 점유량은 거의 일정했다. 이는 사전 할당된 Block Pool 구조와 일치한다. Needle은 혼동 정보가 없는 합성 문서의 단일 정보 회상 실험이다.
 
 ![Output throughput by concurrency](figures/concurrency_throughput.png)
 
 ![KV allocation and total GPU VRAM](figures/context_vram_vs_kv.png)
 
-실험 환경은 [ENVIRONMENT.md](ENVIRONMENT.md), 상세 비교표와 그래프는 [RESULTS.md](RESULTS.md)에 정리하였다. `scripts/`에는 디버깅·CUDA 연산 검증·프로파일링 및 서빙 재현용 코드가 있으며, `data/`에는 기존 기준선의 측정 원본을 저장한다. 추가 동시 요청·장문 실험의 수치는 제공된 실행 로그와 집계 출력에 근거하며, 해당 실험의 로컬 원본 CSV·JSON은 이 압축본에 포함되어 있지 않다.
+실험 환경은 [ENVIRONMENT.md](ENVIRONMENT.md), 상세 비교표와 그래프는 [RESULTS.md](RESULTS.md)에 정리했다. `scripts/`는 디버깅·CUDA 연산 검증·프로파일링 및 서빙 재현 코드이며, `data/`는 기준선 측정 데이터다.
 
 ## 공통 범용 품질 평가
 
-Qwen2.5-1.5B-Instruct FP16의 vLLM 온라인 생성 품질을 고정 MMLU-Pro 70문항과 HumanEval 20문항에서 평가했다. Accuracy 19/70(27.14%), pass@1 10/20(50%)로 기존 Ollama FP16 집계 점수와 동일했다. AWQ 1.5B는 각각 15/70(21.43%), 7/20(35%)였다. 정밀도 외 엔진 설정 및 실행 환경이 다르므로 양자화만의 인과 효과로 해석하지 않는다.
+Qwen2.5-1.5B-Instruct FP16의 vLLM 온라인 생성 품질은 MMLU-Pro 70문항에서 19/70(27.14%), HumanEval 20문항에서 10/20(50%)로 Ollama FP16 집계와 동일했다. AWQ 1.5B는 각각 15/70(21.43%), 7/20(35%)였다. FP16과 AWQ의 엔진 설정도 다르다.
 
 ![Common quality baseline](figures/common_quality_fp16.png)
 

@@ -36,25 +36,13 @@ Prefill은 입력 토큰의 KV를 생성하고, decode는 이를 참조하여 �
 
 첫 텍스트 시간과 TPOT는 네트워크·클라이언트 처리 및 SSE 청크 경계의 영향을 포함한다. 실제 GPU 토큰별 실행 시간과 동일하지 않다. VRAM은 백그라운드 점유량을 포함하며 순간 최대치의 하한이다.
 
-## 실행 및 분석
+## 주요 결과
 
-[실험 환경](ENVIRONMENT.md)에 기록된 공용 가상환경, 모델 캐시, llama.cpp 바이너리와 SGLang 전용 환경이 필요하다. 기존 환경을 사용하는 WSL 작업 디렉터리에서 아래 명령을 실행한다. `setup_sglang.py`는 전용 환경이 필요한 경우에만 사용한다. 스크립트는 로컬 인벤토리와 서버 검증 입력을 참조한다. 재실험은 원본 기록과 분리한 복사본에서 수행한다.
+입력 512·출력 128토큰에서 C1/C32 전체 처리량은 vLLM 89.14/1,375.11, llama.cpp 109.80/644.64, SGLang 67.94/1,204.12 tok/s였다. 4,096토큰 입력에서 공유 Prefix 3,968토큰을 재사용했다.
 
-```bash
-python scripts/inspect_engines.py
-python scripts/check_engine_servers.py
-python scripts/setup_sglang.py
-python scripts/benchmark_engines.py --smoke
-python scripts/benchmark_engines.py
-python scripts/benchmark_prefix_cache.py --smoke
-python scripts/benchmark_prefix_cache.py
-```
+## 실행 및 재현
 
-GPU 없이 원본 집계를 검증하고 그래프를 재생성할 수 있다. 분석 의존성은 `analysis/requirements.txt`에 기록하였다.
-
-```bash
-python analysis/analyze.py
-```
+실행 명령과 상세 설정은 [ENVIRONMENT.md](ENVIRONMENT.md)를 참조한다.
 
 ## 파일 구성
 

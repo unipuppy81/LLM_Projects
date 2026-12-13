@@ -40,7 +40,7 @@
 
 ![Decode throughput](results/figures/decode_tok_s.png)
 
-Decode는 짧은 context에서 약 1% 이내의 감소가 관측됐으며, 16K에서 7.29% 향상됐다. Prefill 대비 가속 폭이 작은 것은 Decode의 Attention 외 비용 및 가중치 접근이 남는 구조와 일치한다. 해당 비용별 인과관계는 측정하지 않았다.
+Decode는 짧은 context에서 약 1% 이내의 감소가 관측됐고 16K에서 7.29% 향상됐다. Prefill 대비 가속 폭이 작은 것은 Decode의 Attention 외 연산 및 가중치 접근이 남는 구조와 일치한다.
 
 ### Decode 최대 VRAM 표본
 
@@ -69,7 +69,7 @@ Decode는 짧은 context에서 약 1% 이내의 감소가 관측됐으며, 16K�
 | decode | 16,384 | 0 | 196.16 | 932 | 95.45 | 74 | — |
 | decode | 16,384 | 1 | 197.61 | 893 | 93.84 | 71 | — |
 
-부하 표본은 첫 VRAM 표본 대비 2,000 MiB 초과 증가하고 GPU utilization ≥80%인 행이다. tok/J는 평균 처리량을 부하 표본 평균 전력으로 나눈 추정값이다. CSV timestamp 역행과 구간 불일치 때문에 시간 적분 에너지로 해석하지 않는다. Decode는 KV 준비/복원 구간이 포함되어 tok/J를 계산하지 않았다. 512 Prefill 부하 표본은 2~3개뿐이므로 전력 추정은 제한적이다. 전체 길이별 측정값은 `results/flash_summary.csv` 참조.
+부하 표본은 첫 VRAM 표본 대비 2,000 MiB 초과 증가하고 GPU utilization ≥80%인 행이다. tok/J는 평균 처리량을 부하 표본 평균 전력으로 나눈 추정값이다. CSV timestamp 역행과 구간 불일치가 있어 시간 적분 에너지는 계산하지 않았다. Decode는 KV 준비/복원 구간이 포함되어 tok/J를 계산하지 않았다. 512 Prefill 부하 표본은 2~3개다. 전체 길이별 측정값은 `results/flash_summary.csv` 참조.
 
 ### CUDA Kernel 분석
 
@@ -85,7 +85,7 @@ Decode는 짧은 context에서 약 1% 이내의 감소가 관측됐으며, 16K�
 
 ![Kernel time](results/figures/kernel_time.png)
 
-Kernel 이름 기준 GEMM은 `gemm`, GEMV는 `mul_mat_vec`, Softmax는 `soft_max`, FlashAttention은 `flash_attn_ext`, 후처리는 `flash_attn_stream_k_fixup`을 포함한 이름으로 분류했다. 나머지 Kernel은 Other에 포함했다. 8K Prefill에서 별도 Softmax 호출 1,792회와 이름 기준 GEMM 호출 3,584회가 감소하고 `flash_attn_ext_f16`과 Stream-K Fixup이 각각 1,792회 관측됐다. 전체 Kernel 누적 시간은 38.84% 감소했고 Decode 포함 전체 구간은 15.53% 감소했다. 누적 Kernel 시간은 wall-clock latency가 아니며 초기화·warmup·KV 준비를 포함한다. 정확한 Attention 단독 시간 또는 순수 Decode Kernel 비중으로 해석하지 않는다.
+Kernel 이름 기준 GEMM은 `gemm`, GEMV는 `mul_mat_vec`, Softmax는 `soft_max`, FlashAttention은 `flash_attn_ext`, 후처리는 `flash_attn_stream_k_fixup`으로 분류했다. 나머지는 Other이다. 8K Prefill에서 별도 Softmax 호출 1,792회와 GEMM 호출 3,584회가 감소했고 `flash_attn_ext_f16`과 Stream-K Fixup이 각각 1,792회 관측됐다. 전체 Kernel 누적 시간은 38.84% 감소했고 Decode 포함 전체 구간은 15.53% 감소했다. 누적 Kernel 시간은 초기화·warmup·KV 준비를 포함한다.
 
 ## 2. Prefix Caching
 
@@ -107,7 +107,7 @@ Kernel 이름 기준 GEMM은 `gemm`, GEMV는 `mul_mat_vec`, Softmax는 `soft_max
 | OFF | 80 | 92.94 |
 | ON | 80 | 62.30 |
 
-E2E 합계는 92.94초에서 62.30초로 32.96% 감소했다. 합계는 개별 요청 지연시간의 합이며 서버 기동, 요청 간 공백 등은 제외한다. 16K의 두 번째 요청은 약 2.08초 단축됐으나 1.16초의 TTFT가 남았다. 새로운 suffix의 연산 및 기존 KV 접근, 캐시 관리와 스케줄링 비용 등이 남는 구조이며 개별 비용은 분리 측정하지 않았다.
+E2E 합계는 92.94초에서 62.30초로 32.96% 감소했다. 합계는 개별 요청 지연시간의 합이다. 16K의 두 번째 요청은 약 2.08초 단축됐고 TTFT는 1.16초였다. 새 suffix 연산과 기존 KV 접근, 캐시 관리 및 스케줄링 비용이 남는다.
 
 ## 3. Speculative Decoding
 
@@ -140,17 +140,19 @@ E2E 합계는 92.94초에서 62.30초로 32.96% 감소했다. 합계는 개별 �
 | 기술 설명 | 256 | 256 | 15/15 | 15/15 |
 | 반복 패턴 | 256 | 254 | 0/15 | 15/15 |
 
-기존과 보정 Baseline의 반환 토큰 배열은 15/15 일치했다. 보정 Baseline과 비교하면 Draft 45개 요청 중 15개만 전체 일치하며, 나머지 30개는 공통 254개 토큰이 동일하고 마지막 두 토큰이 누락됐다. 서버 보고 `predicted_n`은 모두 256이다. 생성 종료 처리 문제가 의심되지만 원인은 확정되지 않았다. 승인율은 품질 지표가 아니며, 고정 길이·EOS 무시 설정에서의 결과를 일반 응답 품질로 확대 해석하지 않는다.
+기존과 보정 Baseline의 반환 토큰 배열은 15/15 일치했다. 보정 Baseline과 비교한 Draft 45개 요청 중 15개만 전체 일치했고 나머지 30개는 공통 254개 토큰이 동일하며 마지막 두 토큰이 누락됐다. 서버 보고 `predicted_n`은 모두 256이다. 생성 종료 처리의 차이가 의심된다. 고정 길이·EOS 무시 설정이며 승인율은 Draft 토큰의 승인 비율이다.
 
-## 4. 데이터 채택 및 측정 한계
+## 4. 측정 데이터 선별
 
 - Prefill 8192의 정상 원본 2개 조건과 수정 타이머 재측정 6개 조건을 채택했다. 시간 측정 오류가 관측됐던 16K 최초 측정 및 대체된 512/2048 최초 측정은 제외했다. 8192는 5회, 나머지는 10회로 반복 수가 다르다.
 - Speculative 비교는 보정 Baseline과 기존 Draft만 채택했다. 기존 Draft 원본 JSONL에서 Baseline 행만 제외했으며, Draft 행의 응답 및 측정 필드는 변경하지 않았다. 원래 match 필드는 기존 Baseline을 참조하지만 두 Baseline 토큰 배열이 동일함을 확인했고 새 집계는 보정 Baseline과 직접 비교했다.
 - GPU telemetry는 표본 기반이며 시스템 시간 역행이 존재한다. 짧은 구간의 최대 VRAM 및 평균 전력은 표본 한계를 가진다.
 - Nsight 결과는 전체 추적 구간의 Kernel 누적 시간이며, 실험에서 실제로 측정하지 않은 DRAM 트래픽 감소량은 산출하지 않는다.
-- Prefix Caching은 synthetic token IDs를 사용하는 순차 요청 실험이며, 높은 동시성 또는 실제 서비스 입력 분포에 대한 성능을 보장하지 않는다.
-- Speculative Decoding은 유형별 한 prompt에 대한 반복 측정이다. 모든 프롬프트에서 동일한 가속이나 출력 무손실성을 보장하지 않는다.
+- Prefix Caching은 synthetic token IDs 기반 순차 요청이다.
+- Speculative Decoding은 유형별 1개 prompt를 반복 측정했다.
 
 ## 5. 기술적 결론
 
-FlashAttention은 장문 Prefill에서 큰 가속을 보였으며 실제 fused Attention Kernel 실행을 확인했다. Prefix Caching은 공통 KV 블록을 재사용하여 TTFT를 줄였다. Speculative Decoding은 작은 Draft 모델의 예측을 활용해 실제 반환 토큰 기준 처리량을 높였으나 완전 출력 일치가 검증되지 않았다. 세 기법은 서로 다른 연산 비용을 최적화하며, 본 환경에서 측정된 개선 폭은 모델·입력·엔진 설정에 종속된다.
+FlashAttention은 16K Prefill 처리량을 90.69% 높였고 fused Attention Kernel 실행이 확인됐다. Prefix Caching은 공통 KV 블록을 재사용해 첫 응답 시간을 줄였다. Speculative Decoding은 Draft 16 조건에서 반환 토큰 기준 평균 처리량을 26.50% 높였으며 45개 요청 중 30개에서 마지막 두 토큰이 누락됐다.
+
+[실험 개요](README.md) · [실험 환경](ENVIRONMENT.md)

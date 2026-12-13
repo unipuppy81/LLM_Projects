@@ -62,11 +62,11 @@ HumanEval은 Docker 격리 환경에서 채점했다. 모델별 입력, 출력 �
 | Late INT4 | 25.71 | 35.00 | 52.54 | 2,479.24 |
 | Full INT4 | 10.00 | 20.00 | 52.85 | 1,232.81 |
 
-전체 Decoder 양자화에서 모델 크기는 62.76%, 최대 GPU 할당 메모리는 59.56% 감소했다. 반면 단일 요청 추론에서 모든 양자화 모델의 Decode 속도는 BF16보다 낮았다. 부분 양자화의 정확도 변화는 평가 작업에 따라 달랐다. MMLU-Pro에서는 Early, HumanEval에서는 Middle 구간의 점수 감소가 부분 양자화 구성 중 가장 컸다. 이는 고정 표본에서 관찰된 결과로 일반적인 레이어 민감도 순위를 확정하지 않는다.
+전체 Decoder 양자화에서 모델 크기는 62.76%, 최대 GPU 할당 메모리는 59.56% 감소했다. 단일 요청 Decode 속도는 모든 양자화 모델에서 BF16보다 낮았다. MMLU-Pro에서는 Early, HumanEval에서는 Middle의 점수 감소가 부분 양자화 구성 중 가장 컸다.
 
 상세 측정값, 그래프, 해석 및 실험 한계는 [RESULTS.md](RESULTS.md)에 기록한다.
 
-## 실험 코드 및 실행 명령
+## 구현 코드
 
 | 파일 | 구현 내용 |
 |---|---|
@@ -77,20 +77,9 @@ HumanEval은 Docker 격리 환경에서 채점했다. 모델별 입력, 출력 �
 | [`scripts/benchmark_layerwise.py`](scripts/benchmark_layerwise.py) | Greedy 평가, Docker 채점, streamer 성능 측정, 정확도 결과 복구 |
 | [`constraints.txt`](constraints.txt) | 핵심 라이브러리 버전 제약 |
 
-실험 루트에서 실행하는 명령은 다음과 같다. 기존 고정 평가 데이터, 채점 모듈, Docker 이미지 및 모델 스냅샷이 필요하며 위치는 [ENVIRONMENT.md](ENVIRONMENT.md)에 기록한다. 결과와 모델이 이미 존재하는 경우 덮어쓰지 않는다.
+## 실행 및 재현
 
-```bash
-python scripts/inspect_model.py
-python scripts/test_partial_quantization.py
-python scripts/prepare_calibration.py
-set -o pipefail
-for group in early middle late full; do
-    python -u scripts/quantize_layerwise.py "$group" 2>&1 | tee "results/${group}_quantization.log" || break
-done
-for group in baseline early middle late full; do
-    python -u scripts/benchmark_layerwise.py "$group" 2>&1 | tee "results/${group}_benchmark.log" || break
-done
-```
+실행 명령과 상세 설정은 [ENVIRONMENT.md](ENVIRONMENT.md)를 참조한다.
 
 ## 원본 결과 및 분석 코드
 
@@ -98,7 +87,7 @@ done
 |---|---|
 | [`results/calibration.json`](results/calibration.json) | 고정 calibration 입력 294개 |
 | [Baseline](results/baseline_benchmark.json) · [Early](results/early_benchmark.json) · [Middle](results/middle_benchmark.json) · [Late](results/late_benchmark.json) · [Full](results/full_benchmark.json) | 모델별 원본 응답, 채점 결과, 요청별 지연 및 메모리 |
-| [Early](results/early_quantization.log) · [Middle](results/middle_quantization.log) · [Late](results/late_quantization.log) · [Full](results/full_quantization.log) | GPTQ 모듈별 loss 및 양자화 로그 |
+| Early (`results/early_quantization.log`) · Middle (`results/middle_quantization.log`) · Late (`results/late_quantization.log`) · Full (`results/full_quantization.log`) | GPTQ 모듈별 loss 및 양자화 로그 |
 | [실측 집계 CSV](results/measured_summary.csv) · [JSON](results/measured_summary.json) | 전체 모델의 측정 지표 |
 | [모듈별 loss CSV](results/module_loss.csv) | 네 양자화 구성의 모듈별 GPTQ loss 385건 |
 | [문항 대응 비교 CSV](results/paired_accuracy.csv) | BF16 기준 문항별 정오 변화 |

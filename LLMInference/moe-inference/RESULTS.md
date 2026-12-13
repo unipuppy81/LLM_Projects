@@ -148,15 +148,17 @@ GEMM/GEMV 및 split-K 관련 커널이 합산 시간의 가장 큰 부분을 차
 
 직접 구현은 M=1,K=1에서 순수 커널 수가 더 적으며 나머지 5개 조건에서는 더 많다. NVTX `Total GPU Ops`에는 커널 이외 작업이 포함된다. 예를 들어 M=512,K=8에서 NVTX GPU Ops는 호출당 113/175개(Transformers/직접 구현)이지만 순수 커널은 92/153개이다. 일반 성능 측정은 CPU 벽시계 기준, Nsight는 계측된 GPU 실행 구간 합산이므로 절대값이 직접 일치하지 않는다.
 
-원본: [프로파일 통계 로그](results/topk_profile/stats.log), [실제 명령](results/topk_profile/commands.json), [SQLite](results/topk_profile/moe_topk.sqlite), [원본 리포트](results/topk_profile/moe_topk.nsys-rep). 재산출: [조건별 커널 집계](results/derived/profile_cases.csv), [커널별 통계](results/derived/profile_kernels.csv).
+원본: 프로파일 통계 로그 (`results/topk_profile/stats.log`), [실제 명령](results/topk_profile/commands.json), [SQLite](results/topk_profile/moe_topk.sqlite), [원본 리포트](results/topk_profile/moe_topk.nsys-rep). 재산출: [조건별 커널 집계](results/derived/profile_cases.csv), [커널별 통계](results/derived/profile_kernels.csv).
 
-## 6. 기술적 결론 및 제한
+## 6. 기술적 결론
 
-- 실제 학습된 Router는 Expert에 균등하게 토큰을 배분하지 않는다. 관측 범위는 짧은 입력 6개에 한정되며 대규모 데이터셋을 대표하지 않는다.
-- 토큰당 Top-K와 요청 전체의 활성 Expert 수는 다른 지표이다. 고정 합성 입력의 단일 블록 성능을 전체 모델 품질 또는 서빙 처리량으로 일반화할 수 없다.
-- 결정적 알고리즘 설정은 반복 생성 재현성을 향상했지만 상당한 지연시간 비용이 관찰되었다. 개별 설정의 인과 효과는 분리되지 않았다.
-- 직접 구현은 모든 조건에서 수치적으로 정확했지만 대부분의 조건에서 Transformers보다 느렸다. 커널 수와 행렬 연산 시간은 관련 비용을 설명하는 관측 지표이며 단독 병목 원인을 확정하지 않는다.
-- 메모리 지표는 PyTorch allocator 기준이며 실제 DRAM 트래픽, SM 점유율, 메모리 대역폭은 측정하지 않았다. 단일 GPU 실험이므로 분산 통신 성능에 관한 결론을 도출하지 않는다.
-- Nsight 수집 종료 코드 143 이후 기존 리포트를 복구했다. 12개 조건과 원시 커널 데이터는 확인되었으나 수정된 수집 스크립트의 GPU 재실행 및 프로파일러 자체의 모든 이벤트 누락 여부는 확인하지 않았다.
+- 입력 6개의 Expert 할당 분포에서 불균형을 관측했다.
+- 토큰당 Top-K와 요청 전체의 활성 Expert 수는 별개 지표다. Top-K 성능은 합성 입력의 단일 블록에서 측정했다.
+- 결정적 알고리즘 설정은 반복 생성 재현성을 높였고 지연시간도 증가시켰다.
+- 직접 구현은 모든 조건에서 수치 검증을 통과했지만 대부분의 조건에서 Transformers보다 느렸다.
+- 메모리 지표는 PyTorch allocator의 allocated/reserved 값이다.
+- Nsight 수집 종료 코드 143 이후 기존 리포트에서 12개 조건의 커널 통계를 복구했다.
 
-전체 재산출 및 검증 통계: [summary.json](results/derived/summary.json). 원본 스크립트와 측정 파일은 보존했으며 CPU 분석만 추가 수행하였다.
+원본 집계: [summary.json](results/derived/summary.json).
+
+[실험 개요](README.md) · [실험 환경](ENVIRONMENT.md)

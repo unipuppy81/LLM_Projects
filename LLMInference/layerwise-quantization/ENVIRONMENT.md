@@ -25,7 +25,7 @@
 
 별도 Python 가상환경(`~/llm-workspace/layerwise-quantization/.venv`)에서 실행했다. 기존 vLLM 환경은 측정 경로에 사용하지 않았다. `pip check` 결과 의존성 오류가 없었으며 PyTorch CUDA 가용성 및 GPU 인식이 확인됐다.
 
-CUDA 13.3은 드라이버가 표시한 지원 버전이며 실제 사용한 Toolkit 및 PyTorch 빌드의 CUDA 버전은 12.8이다. CPU, 시스템 RAM 등 확인되지 않은 하드웨어 사양은 기재하지 않는다.
+CUDA 13.3은 드라이버 지원 버전이며 Toolkit 및 PyTorch 빌드의 CUDA 버전은 12.8이다.
 
 ## 모델 구조
 
@@ -45,7 +45,7 @@ CUDA 13.3은 드라이버가 표시한 지원 버전이며 실제 사용한 Tool
 | 기본 정밀도 | BF16 |
 | KV Cache | 활성화 |
 
-모델 구조 확인 시 FP16으로 별도 로딩한 적이 있으나 본 비교 실험은 GPTQModel의 BF16 로딩 정밀도에 맞춰 BF16 기준선을 사용했다. 원본 모델은 `snapshot_download(..., local_files_only=True)`로 선택한 동일한 로컬 Hugging Face 스냅샷에서 로딩했다. 원본 calibration 및 벤치마크 JSON에 기록된 모델 스냅샷 리비전은 `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`이다.
+본 비교는 동일한 로컬 Hugging Face 스냅샷의 BF16 가중치를 기준으로 한다.
 
 | Linear 모듈 | 가중치 형상 (out, in) |
 |---|---:|
@@ -93,9 +93,8 @@ GPTQModel 로그의 추정 4.2875 bits/weight는 양자화 설정에 대한 추�
 - 평균 길이: 471.4422 tokens
 - GPTQ 로그의 입력 토큰 수: 138,604
 - Calibration 파일: `results/calibration.json`
-- Calibration SHA256: `975a4922cdc8902ffa05a7318573a6dff561e9153d65927ab79ddadabd0f3926`
 
-Early, Middle, Late, Full 양자화 로그에서 위 SHA256이 모두 일치했다. 평가용 test 표본은 calibration 입력에 직접 포함하지 않았다. WikiText 데이터 리비전은 `b08601e04326c79dfdd32d625aee71d232d685c3`이다.
+Early, Middle, Late, Full은 동일 calibration 데이터 294개를 사용했다. 평가용 Test 표본은 calibration 입력에 직접 포함하지 않았다.
 
 ## 정확도 평가 설정
 
@@ -107,7 +106,7 @@ Early, Middle, Late, Full 양자화 로그에서 위 SHA256이 모두 일치했�
 | 점수 | Accuracy | pass@1 (문항당 1회 생성) |
 | 채점 | 선지 파싱 및 정답 비교 | 코드 추출 후 Docker 단위 테스트 |
 
-고정 데이터 파일은 `~/llm-workspace/model-routing/data/mmlu_humaneval_routing.json`이다. MMLU-Pro 리비전은 `3373e0b32277875b8db2aa555a333b78a08477ea`이며 기존 평가 모듈과의 일치를 검사했다. 평가 데이터 SHA256은 `d4809bcc284a91f23b1324c09fc2aaffae23c660536de549878755a9089032a9`이며 5개 모델에서 일치한다. HumanEval 리비전은 원본 평가 데이터 파일이 포함되지 않아 확인할 수 없다.
+평가 데이터: [Model Routing 고정 표본](../model-routing/data/mmlu_humaneval_routing.json). 5개 모델은 동일 평가 표본을 사용한다.
 
 MMLU-Pro 파싱 실패는 오답에 포함한다. HumanEval의 테스트 제한 시간은 5초이며 채점 인프라 오류는 최대 3회 시도하도록 구성했다. 생성 코드의 호스트 직접 실행 대신 기존 `evaluate_humaneval.docker_check()`를 사용한다.
 
@@ -122,7 +121,6 @@ MMLU-Pro 파싱 실패는 오답에 포함한다. HumanEval의 테스트 제한 
 | Batch Size | 1 |
 | 동시 요청 | 1 |
 | Docker 이미지 | `python:3.12-slim` |
-| Docker 이미지 ID (확인값) | `sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016` |
 
 ## 성능 측정 조건
 
@@ -155,3 +153,26 @@ MMLU-Pro 파싱 실패는 오답에 포함한다. HumanEval의 테스트 제한 
 기존 평가 모듈은 `/mnt/c/Projects/LLM_Projects/LLMInference/ModelEvaluation/scripts`에서 참조했다. `scripts/`, `results/` 및 `constraints.txt`의 원본 파일은 실험 환경에서 수집한 내용을 그대로 보존했다. `analysis/summarize_results.py`는 원본 JSON과 로그를 읽어 집계 CSV/JSON, 문항별 대응 비교표 및 추가 그래프를 생성한다. 분석에는 NumPy 및 Matplotlib가 필요하며 GPU는 필요하지 않다.
 
 독립 실행에는 위 경로의 기존 채점 모듈(`evaluate_mmlu_pro.py`, `evaluate_humaneval.py`), 고정 평가 입력 파일, 원본 모델 스냅샷, 양자화 모델 가중치 또는 이를 생성할 수 있는 실행 환경, Docker 이미지가 필요하다. 이들 외부 의존성 및 모델 가중치는 패키지에 포함하지 않는다. Calibration JSON은 포함되므로 동일 calibration 입력을 보존할 수 있다. 기존 결과 파일과 모델 경로는 덮어쓰지 않는 코드이므로 재현 실행은 별도 실험 디렉터리에서 수행한다.
+
+## 실행 및 재현
+
+실험 루트에서 실행하는 명령은 다음과 같다. 기존 고정 평가 데이터, 채점 모듈, Docker 이미지 및 모델 스냅샷이 필요하며 위치는 [ENVIRONMENT.md](ENVIRONMENT.md)에 기록한다. 결과와 모델이 이미 존재하는 경우 덮어쓰지 않는다.
+
+```bash
+python scripts/inspect_model.py
+python scripts/test_partial_quantization.py
+python scripts/prepare_calibration.py
+set -o pipefail
+for group in early middle late full; do
+    python -u scripts/quantize_layerwise.py "$group" 2>&1 | tee "results/${group}_quantization.log" || break
+done
+for group in baseline early middle late full; do
+    python -u scripts/benchmark_layerwise.py "$group" 2>&1 | tee "results/${group}_benchmark.log" || break
+done
+```
+
+## 재현성 메타데이터
+
+[모델·데이터 리비전 및 체크섬](document_metadata.json)
+
+[실험 개요](README.md) · [측정 결과](RESULTS.md)

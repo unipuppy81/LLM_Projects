@@ -40,7 +40,6 @@ CUDA UMD 버전은 드라이버 지원 환경을 나타내며 PyTorch 빌드의 
 | 항목 | 설정 |
 |---|---|
 | 원본 모델 | `unsloth/Qwen2.5-1.5B-Instruct` |
-| Snapshot revision | `b2e27ed8774d78eb2ee474cfe99d2d3b5fae11e5` |
 | 데이터 | 기존 IBMTechSupport 영어 QA |
 | 학습 방식 | Closed-book SFT, 외부 문서·검색 미사용 |
 | 필드 | `id`, `question`, `answer`, `is_impossible`, `contexts` |
@@ -53,15 +52,9 @@ CUDA UMD 버전은 드라이버 지원 환경을 나타내며 PyTorch 빌드의 
 
 학습 데이터에는 질문 문자열 기준 중복 10건(고유 질문 538개)이 있으며 비교 조건 유지를 위해 포함했다. 분할 간 동일 ID·정규화 질문 중복이 없다는 기존 점검 결과가 있으나 의미적 중복 제거는 수행하지 않았다. Test는 기존 프로젝트에서 재사용한 세트로, 새로 수집한 독립 평가셋이 아니다. 답변 불가능 학습 예시는 포함하지 않았다.
 
-### 데이터 SHA-256
+### 데이터 식별 정보
 
-```text
-train_clean_ver2.json  e219212d32442ed13c0847b2c0712b19dcb3f360d1c38eb8c35e13178f792aba
-val_106.json          51740842406b7f8e6814dc5a57c57d09da4b72fc0c94e62b430e8cf8ccfb45ae
-test_fresh_120.json   b8258ce0fede666ac1b7714c6c3b2c83a41950e29bc8ca7215bcd560bf76ab34
-```
-
-Train/Validation 해시는 학습 코드의 강제 검증값이며, Test 해시는 실제 제공된 원본 파일에서 재계산해 일치를 확인했다.
+[학습·검증·테스트 데이터 체크섬](document_metadata.json)
 
 ## SFT 설정
 
@@ -231,7 +224,7 @@ python scripts/benchmark_qlora_serving.py
 
 ## Base·Adapter 공통 범용 평가 환경
 
-MMLU-Pro Test 70문항(14개 범주별 5개)과 HumanEval Test 20문항을 Model Routing의 고정 Test에서 그대로 재사용했다. Calibration 문항은 평가에서 제외한다. 데이터셋 SHA-256은 `d4809bcc284a91f23b1324c09fc2aaffae23c660536de549878755a9089032a9`이다. 데이터셋 revision은 MMLU-Pro `3373e0b32277875b8db2aa555a333b78a08477ea`, HumanEval `7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544`이며 seed 42 고정 표본이다. MMLU-Pro는 선택지 문자/선택지 텍스트 파싱 후 Accuracy, HumanEval은 생성 코드 추출 및 공식 테스트 통과 여부의 pass@1을 사용한다. 파싱 실패는 오답으로 처리한다. HumanEval은 네트워크·호스트 마운트 없이 제한된 Docker 컨테이너에서 실행하며 코드 제한 시간은 5초다. 기록된 Docker 이미지 ID는 `sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016`이다.
+MMLU-Pro Test 70문항(14개 범주별 5개)과 HumanEval Test 20문항을 Model Routing의 고정 Test에서 재사용한다. Calibration 제외, seed 42, 선택지 파싱 Accuracy 및 공식 테스트 pass@1을 사용한다. 파싱 실패는 오답이며 Docker에서 코드 제한 시간은 5초다.
 
 | 요청 설정 | 값 |
 |---|---|
@@ -245,11 +238,11 @@ MMLU-Pro Test 70문항(14개 범주별 5개)과 HumanEval Test 20문항을 Model
 
 TTFT는 요청 시작부터 첫 비어 있지 않은 content 수신까지, E2E는 SSE 종료까지이며 Docker 채점 시간은 제외한다. TPOT는 첫·마지막 content 수신 시간 차를 생성 토큰 수-1로 나눈 근사값이다. 짧은 응답이 한 chunk로 수신되면 0이 될 수 있으므로 물리적 decode 시간이 0이라는 뜻이 아니다. 가변 출력 길이이므로 기존 고정 출력 벤치마크와 분리한다. Prefix Cache·GPU 상태는 별도 통제하지 않았다.
 
-공통 평가 코드는 [benchmark_common_quality.py](../model-routing/scripts/benchmark_common_quality.py), 데이터와 원본은 [model-routing](../model-routing/)에 위치한다. 채점 코드는 `ModelEvaluation/scripts/evaluate_mmlu_pro.py`와 `evaluate_humaneval.py`를 사용하며 기록된 SHA-256은 각각 `b8c9d536ee08d7384e9ea20ba177103f27826d478d93ce37516f1157246b355f`, `93579bb2f4db39c8cdda560d74411a425f1ce154e1c5fa9ef33843ea5fd1308d`이다.
+공통 평가: [benchmark_common_quality.py](../model-routing/scripts/benchmark_common_quality.py), 데이터: [model-routing](../model-routing/). 채점: `ModelEvaluation/scripts/evaluate_mmlu_pro.py`, `evaluate_humaneval.py`.
 
 | 설정 | BF16 서버 | NF4 서버 |
 |---|---|---|
-| Base | `unsloth/Qwen2.5-1.5B-Instruct` revision `b2e27ed8774d78eb2ee474cfe99d2d3b5fae11e5` | 동일 |
+| Base | `unsloth/Qwen2.5-1.5B-Instruct` | 동일 |
 | dtype / quantization / load-format | BF16 / 없음 / auto | BF16 / bitsandbytes / bitsandbytes |
 | Base ID | `base-bf16` | `base-nf4` |
 | Adapter ID | `lora-e1`, `lora-e3` | `qlora-e1`, `qlora-e3` |
@@ -299,3 +292,9 @@ python scripts/benchmark_common_quality.py --stage stage7 --summary
 ```
 
 원본: `../model-routing/results/stage7_bf16_server.log`, `stage7_nf4_server.log`, `supplemental_quality/stage7/`.
+
+## 재현성 메타데이터
+
+[모델·데이터 리비전 및 체크섬](document_metadata.json)
+
+[실험 개요](README.md) · [측정 결과](RESULTS.md)

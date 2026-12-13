@@ -10,7 +10,7 @@
 | GPU 전력 제한 | 200 W |
 | 기본 Power Limit | 350 W (Windows에서 조회) |
 | CUDA Toolkit | 12.8, nvcc 12.8.93 (기존 빌드 설정) |
-| llama.cpp | b7100, `c49daff5baf34cabe41b70f99cc42a9dec87c8ae` |
+| llama.cpp | b7100 |
 | 빌드 유형 | RelWithDebInfo |
 | CUDA Backend | ON |
 | CUDA Graphs | OFF |
@@ -23,16 +23,14 @@
 | CPU Thread 설정 | `-t 14` |
 | Batch / Microbatch | 512 / 512 |
 
-GPU 종류, CC, 빌드 축약 SHA, 모델 크기, `ngl`, batch는 원본 벤치마크 로그에 나타난다. Power Limit는 모든 GPU CSV에서 검증했다. 나머지 빌드·모델 설정은 동일 실행 환경을 구성할 때의 설정이며, 이번 측정에서 드라이버 버전·CUDA Toolkit 버전을 별도로 다시 수집하지 않았다.
+GPU 전력 제한은 200 W이며 GPU CSV 전 표본에서 확인했다.
 
 ## 모델 및 소스 재현 정보
 
 - 소스: [ggml-org/llama.cpp b7100](https://github.com/ggml-org/llama.cpp/tree/c49daff5baf34cabe41b70f99cc42a9dec87c8ae)
 - 원본 모델: [Qwen/Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/tree/989aa7980e4cf806f80c7fef2b1adb7bc71aa306)
 - 모델 파일: `qwen2.5-1.5b-f16.gguf`, `qwen2.5-1.5b-bf16.gguf`
-- GGUF SHA-256 (변환 당시 기록값; 이번 수집에서 재해시하지 않음):
-  - FP16: `e17dc0c9a36c393a79cd00ba0d5409bda7e599e0cce52465f09131fd30100ba2`
-  - BF16: `518bf0ded551089ef94fc71ee3a18b81010bbf2147103a567d54ec850615d2cd`
+- [모델 체크섬 및 소스 리비전](document_metadata.json)
 
 ## 벤치마크 설정
 
@@ -41,7 +39,7 @@ GPU 종류, CC, 빌드 축약 SHA, 모델 크기, `ngl`, batch는 원본 벤치�
 | Prefill (`pp512`) | 512 | 0 | 400 | 독립 프롬프트 처리 |
 | Decode (`tg128`) | 0 | 128 | 20 | 독립 토큰 생성 |
 
-기본 Warmup을 유지한다. `tg128`은 별도 프롬프트가 없는 합성 생성 벤치마크로, 실제 서비스의 TTFT·E2E latency·생성 품질을 측정하는 것은 아니다. 두 정밀도에서 같은 파라미터를 사용한다.
+기본 Warmup을 유지한다. `tg128`은 별도 프롬프트가 없는 합성 생성 벤치마크다. 두 정밀도에서 같은 파라미터를 사용한다.
 
 ## 측정 절차
 
@@ -94,4 +92,10 @@ nvidia-smi --query-gpu=power.limit --format=csv
 - 추정 에너지 효율은 평균 처리량(tok/s) / 부하 평균 전력(W). 실제 추론 구간의 시간 적분값이 아니다.
 - 데이터 유효성: Power Limit가 전 표본에서 200 W인지 검증하고, Timestamp 역행 횟수를 확인한다. Timestamp 보정이나 시간 적분은 하지 않는다.
 
-GPU 모니터링은 프로세스 단독이 아니라 GPU 전체 상태를 관측한다. WSL의 측정 지원 범위와 센서 갱신 주기 때문에 표본이 실제 순간 전력과 일대일로 대응한다고 가정하지 않는다.
+GPU 모니터링은 장치 전체 상태를 표본으로 수집한다.
+
+## 재현성 메타데이터
+
+[모델·데이터 리비전 및 체크섬](document_metadata.json)
+
+[실험 개요](README.md) · [측정 결과](RESULTS.md)

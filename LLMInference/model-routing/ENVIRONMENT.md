@@ -14,24 +14,23 @@
 | datasets | 3.6.0 |
 | Docker | Desktop 29.9.3 엔진, Linux x86_64 |
 | 채점 이미지 | `python:3.12-slim` |
-| 이미지 ID | `sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016` |
 
 ## 모델 및 고정 데이터
 
-| 모델 | Repo | Snapshot revision | Port |
-| --- | --- | --- | --- |
-| 1.5B | Qwen/Qwen2.5-1.5B-Instruct-AWQ | 3ecffa0ceb27851800f45519bab9c457a04405e1 | 8001 |
-| 3B | Qwen/Qwen2.5-3B-Instruct-AWQ | 3559b226e8ce77211e2c1bd7ddfb7686fec4d6dd | 8002 |
-| 7B | Qwen/Qwen2.5-7B-Instruct-AWQ | b25037543e9394b818fdfca67ab2a00ecc7dd641 | 8003 |
+| 모델 | Repo | Port |
+| --- | --- | --- |
+| 1.5B | Qwen/Qwen2.5-1.5B-Instruct-AWQ | 8001 |
+| 3B | Qwen/Qwen2.5-3B-Instruct-AWQ | 8002 |
+| 7B | Qwen/Qwen2.5-7B-Instruct-AWQ | 8003 |
 
 모델은 FP16 연산, AWQ 가중치 양자화로 실행했다. 서버 로그에 AWQ-Marlin 사용 가능 안내가 있으나 비교를 위해 AWQ를 명시했다.
 
-| 데이터셋 | Revision | Calibration | Test |
-|---|---|---:|---:|
-| TIGER-Lab/MMLU-Pro | `3373e0b32277875b8db2aa555a333b78a08477ea` | Validation 28 (분야별 2) | Test 70 (분야별 5) |
-| openai/openai_humaneval | `7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544` | Test 중 최종 표본 제외 10 | Test 20 |
+| 데이터셋 | Calibration | Test |
+| --- | ---: | ---: |
+| TIGER-Lab/MMLU-Pro | Validation 28 (분야별 2) | Test 70 (분야별 5) |
+| openai/openai_humaneval | Test 중 최종 표본 제외 10 | Test 20 |
 
-Seed 42, HumanEval calibration seed 43. 128문항의 ID 및 prompt 중복이 분할 간 없다. 입력+생성 한도 최대 1,079 tokens. 파일 `data/mmlu_humaneval_routing.json` SHA-256: `d4809bcc284a91f23b1324c09fc2aaffae23c660536de549878755a9089032a9`. 기존 ModelEvaluation과 동일 표본 추출 구현을 사용하나 과거 원본 표본과 해시 일치는 별도 검증 대상이다.
+Seed 42, HumanEval calibration seed 43. 128문항의 ID 및 prompt 중복은 분할 간 없다. 입력+생성 한도 최대 1,079 tokens. 데이터: [mmlu_humaneval_routing.json](data/mmlu_humaneval_routing.json).
 
 ## 평가 및 계측
 
@@ -64,7 +63,7 @@ Live 최초 1.5B 자동 KV 할당은 −1.08 GiB로 실패했다. 성공 구성�
 
 ## 재현 명령
 
-작업공간 `~/llm-workspace/model-routing`에서 실행한다. `configs/models.json` 경로는 실행 호스트에 맞춰야 한다. 완료 결과 파일은 보존하고 별도 작업공간에서 재실행한다.
+`configs/models.json`의 모델 경로를 실행 호스트에 맞춘 뒤 별도 작업공간에서 실행한다.
 
 ```bash
 source ~/llm-workspace/.venv/bin/activate
@@ -95,3 +94,9 @@ python scripts/live_model_router.py --benchmark router
 python scripts/live_model_router.py --summary
 python scripts/evaluate_routing_extensions.py --load
 ```
+
+## 재현성 메타데이터
+
+[모델·데이터 리비전 및 체크섬](document_metadata.json)
+
+[실험 개요](README.md) · [측정 결과](RESULTS.md)
